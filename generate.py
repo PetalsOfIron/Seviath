@@ -499,14 +499,13 @@ CV_WORK = [
 ]
 
 CV_EDU = [
-    ("Jenkins for Beginners", "KodeKloud, offered through Coursera (online course)",
-     "28/11/2026", "Remote, Rīga, Latvia",
-     ["Jenkins continuous integration basics"], "Verified: coursera.org/verify/CVCGP8BOZLXZ",
-     ("Coursera-KodeKloud-Jenkins-for-Beginners-Certificate.pdf", "Open certificate")),
-    ("Git Basics for DevOps", "KodeKloud, offered through Coursera (online course)",
-     "22/11/2026", "Remote, Rīga, Latvia",
-     ["Git version control basics for DevOps work"], "Verified: coursera.org/verify/VLVK2HSZD7M1",
-     ("Coursera-KodeKloud-Git-Basics-for-DevOps-Certificate.pdf", "Open certificate")),
+    ("DevOps Mastery (specialization)", "Coursera, courses by KodeKloud",
+     "03/11/2026 – present", "Remote, Rīga, Latvia",
+     ["DevOps Prerequisite Course (completed 06/11/2026)", "Git Basics for DevOps (completed 22/11/2026)",
+      "Jenkins for Beginners (completed 28/11/2026)", "Docker Basics for DevOps (in progress)",
+      "Kubernetes Basics for DevOps (in progress)", "Ansible for the Absolute Beginners (in progress)",
+      "Terraform for the Absolute Beginner with Hands-on Labs (in progress)", "Python for the Absolute Beginner (in progress)"],
+     "coursera.org/organizations/latviannva/specializations/devops-mastery", None),
     ("DevOps Implementation and Change Management: Theory and Practice", "Vidzeme University of Applied Sciences (lifelong learning project)",
      "01/09/2026 – 29/10/2026", "Remote, Rīga, Latvia",
      ["Modern definitions of DevOps and how they have evolved", "Benefits of DevOps for organizational efficiency",

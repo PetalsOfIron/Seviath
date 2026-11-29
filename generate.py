@@ -499,6 +499,10 @@ CV_WORK = [
 ]
 
 CV_EDU = [
+    ("Jenkins for Beginners", "KodeKloud, offered through Coursera (online course)",
+     "28/11/2026", "Remote, Rīga, Latvia",
+     ["Jenkins continuous integration basics"], "Verified: coursera.org/verify/CVCGP8BOZLXZ",
+     ("Coursera-KodeKloud-Jenkins-for-Beginners-Certificate.pdf", "Open certificate")),
     ("Git Basics for DevOps", "KodeKloud, offered through Coursera (online course)",
      "22/11/2026", "Remote, Rīga, Latvia",
      ["Git version control basics for DevOps work"], "Verified: coursera.org/verify/VLVK2HSZD7M1",
@@ -541,6 +545,7 @@ CV_PROJECTS = [
 ]
 
 CV_CERTS = [
+    ("Coursera-KodeKloud-Jenkins-for-Beginners-Certificate.pdf", "Jenkins for Beginners (Nov 2026)", "Coursera / KodeKloud"),
     ("Vidzeme-University-DevOps-Certificate.pdf", "DevOps Implementation and Change Management", "Vidzeme University of Applied Sciences"),
     ("Coursera-KodeKloud-Git-Basics-for-DevOps-Certificate.pdf", "Git Basics for DevOps (Nov 2026)", "Coursera / KodeKloud"),
     ("Coursera-KodeKloud-DevOps-Prerequisite-Certificate.pdf", "DevOps Prerequisite", "Coursera / KodeKloud"),

@@ -310,6 +310,13 @@
    "group": "Illustration",
    "type": "image",
    "href": "images/Illustration/Monster.png"
+  },
+  {
+   "title": "Elf warrior",
+   "section": "art-3D",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/Illustration/girl.png"
   }
  ]
 }

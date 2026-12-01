@@ -451,6 +451,7 @@ def contacts_body(site):
             <div class="btn-grid">
                 <a class="proj-btn" href="mailto:{esc(site["email"])}">&#9993; {esc(site["email"])}</a>
                 <a class="proj-btn" href="{esc(site["linkedin"])}" target="_blank" rel="me noopener">LinkedIn</a>
+                <a class="proj-btn" href="https://x.com/SMadNa5" target="_blank" rel="me noopener">X (Twitter)</a>
             </div>
         </div>
     </section>"""
@@ -792,7 +793,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
 <meta name="keywords" content="{esc(keywords)}">
 <meta name="author" content="{esc(site["name"])}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#dcc9c3">
+<meta name="theme-color" content="#0d120b">
 <meta name="google-site-verification" content="-VESzpDQaNiR5GDgM3UvPcG7iRlC5MFL0xVJqkBSi84">
 <link rel="canonical" href="{esc(url)}">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -837,15 +838,15 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
 
 CSS = """
 :root {
-    --ink: #2a2427;
-    --burgundy: #7a1a2b;
-    --burgundy-dark: #5a1120;
+    --ink: #eef2e6;
+    --burgundy: #8cf023;
+    --burgundy-dark: #b9f76c;
     --gold: #a88b52;
     --cream: #f3ebe4;
-    --blush: #dcc9c3;
-    --btn-bg: #7a1a2b;
-    --btn-text: #f6eee8;
-    --panel: rgba(243, 235, 228, 0.86);
+    --blush: #0d120b;
+    --btn-bg: #1b2a10;
+    --btn-text: #f4f6ee;
+    --panel: rgba(9, 13, 7, 0.82);
 }
 
 * { box-sizing: border-box; }
@@ -864,9 +865,12 @@ body::before {
     content: "";
     position: fixed;
     inset: 52px 0 0 0; /* starts right under the slim bar so the logo is not cut */
-    background-image: url('images/petals-background.png');
-    background-size: cover;
-    background-position: center;
+    background-image:
+        linear-gradient(to bottom, rgba(13, 18, 11, 0.2) 0%, rgba(13, 18, 11, 0.55) 45%, #0d120b 90%),
+        url('images/seviath-banner.png'),
+        linear-gradient(100deg, #050705 0%, #3a3426 55%, #5b7d1a 100%);
+    background-size: 100% 100%, 100% auto, 100% 100%;
+    background-position: center, top center, center;
     background-repeat: no-repeat;
     z-index: -1;
 }
@@ -898,8 +902,8 @@ a { color: var(--burgundy); }
     border: 1px solid var(--burgundy);
     transition: background 0.15s ease, color 0.15s ease;
 }
-.nav a:hover { background: var(--burgundy); color: var(--btn-text); }
-.nav a[aria-current="page"] { background: var(--burgundy); color: var(--btn-text); }
+.nav a:hover { background: var(--burgundy); color: #0d120b; }
+.nav a[aria-current="page"] { background: var(--burgundy); color: #0d120b; }
 
 /* content blocks float over the banner as cream panels */
 .hero, .section {
@@ -908,13 +912,13 @@ a { color: var(--burgundy); }
     padding: 32px;
     border-radius: 16px;
     background: var(--panel);
-    border: 1px solid rgba(122, 26, 43, 0.35);
-    box-shadow: 0 8px 24px rgba(42, 36, 39, 0.15);
+    border: 1px solid rgba(140, 240, 35, 0.4);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 .hero { text-align: center; }
 /* leave the banner's logo visible above the first panel on big screens */
-main > .hero:first-child { margin-top: 20vh; }
+main > .hero:first-child { margin-top: 14vh; }
 
 .hero-name {
     font-family: 'Fraunces', serif;
@@ -959,16 +963,17 @@ main > .hero:first-child { margin-top: 20vh; }
     text-decoration: none;
     padding: 22px 18px;
     border-radius: 10px;
-    border: 1px solid var(--burgundy-dark);
+    border: 1px solid var(--burgundy);
     transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    box-shadow: 0 2px 0 rgba(42, 36, 39, 0.3);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
     overflow-wrap: anywhere;
 }
 
 .proj-btn:hover {
-    background: var(--burgundy-dark);
+    background: var(--burgundy);
+    color: #0d120b;
     transform: translateY(-3px);
-    box-shadow: 0 6px 14px rgba(42, 36, 39, 0.3);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
 }
 
 .download-btn { font-size: 18px; }
@@ -997,18 +1002,18 @@ main > .hero:first-child { margin-top: 20vh; }
 .tag-list li {
     padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(122, 26, 43, 0.12);
-    border: 1px solid rgba(122, 26, 43, 0.35);
+    background: rgba(140, 240, 35, 0.12);
+    border: 1px solid rgba(140, 240, 35, 0.4);
     color: var(--burgundy-dark);
 }
-code { background: rgba(122, 26, 43, 0.12); padding: 1px 6px; border-radius: 4px; }
+code { background: rgba(140, 240, 35, 0.12); padding: 1px 6px; border-radius: 4px; }
 .tool-card { margin-top: 8px; }
 .gallery-title { font-family: 'Fraunces', serif; font-size: 22px; margin: 32px 0 14px; color: var(--burgundy-dark); }
 .gallery-sub { font-family: 'Space Grotesk', sans-serif; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 18px 0 8px; color: var(--burgundy); opacity: .8; }
 .section-intro { margin: -12px 0 20px; line-height: 1.5; }
 .feature-list { padding-left: 20px; margin: 0; }
 .feature-list li { margin-bottom: 6px; }
-.cv-item { padding: 0 0 18px; margin: 0 0 18px; border-bottom: 1px solid rgba(122, 26, 43, 0.18); }
+.cv-item { padding: 0 0 18px; margin: 0 0 18px; border-bottom: 1px solid rgba(140, 240, 35, 0.2); }
 .cv-item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
 .cv-meta { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--burgundy); margin: 0 0 4px; }
 .cv-title { font-family: 'Fraunces', serif; font-size: 19px; margin: 0 0 2px; color: var(--burgundy-dark); }

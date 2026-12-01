@@ -91,6 +91,42 @@ def abs_url(site, href):
 LICENSE_URL = "https://seviath.art/license.html"
 
 
+def yt_id(href):
+    m = re.search(r"[?&]v=([^&]+)", href)
+    return m.group(1) if m else ""
+
+
+def video_thing(site, p):
+    vid = yt_id(p.get("href", ""))
+    return {"@type": "VideoObject", "name": p["title"],
+            "description": f'{p["title"]} - a 3D project video by Seviath.',
+            "thumbnailUrl": [f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg", f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"],
+            "uploadDate": p.get("uploadDate", ""), "duration": p.get("duration", ""),
+            "embedUrl": f"https://www.youtube.com/embed/{vid}", "contentUrl": p["href"],
+            "url": site["url"].rstrip("/") + "/videos.html",
+            "creator": {"@id": site["url"].rstrip("/") + "/#person"}}
+
+
+def videos_body(site, videos):
+    cards = "\n".join(
+        f"""            <div class="card">
+                <h2 class="section-title">{esc(v["title"])}</h2>
+                <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{yt_id(v["href"])}" title="{esc(v["title"])}" loading="lazy" allowfullscreen></iframe></div>
+                <p>{esc(v["title"])} &ndash; a 3D project video by Seviath.</p>
+            </div>""" for v in videos)
+    return f"""<header class="hero">
+        <h1 class="hero-name">Videos</h1>
+        <p class="hero-tagline">Seviath &ndash; 3D and game projects</p>
+    </header>
+
+    <section class="section">
+{cards}
+        <div class="btn-grid">
+            <a class="proj-btn" href="https://www.youtube.com/@PetalsOfIron" target="_blank" rel="me noopener">Seviath on YouTube</a>
+        </div>
+    </section>"""
+
+
 def section_ld(site, topic, sid, items):
     """schema.org ItemList so Google understands what each section contains."""
     elems = []
@@ -99,7 +135,7 @@ def section_ld(site, topic, sid, items):
         if sid == "programming-grid":
             thing = {"@type": "SoftwareSourceCode", "name": p["title"], "codeRepository": url}
         elif p.get("type", "image") == "video":
-            thing = {"@type": "VideoObject", "name": p["title"], "url": url, "contentUrl": url}
+            thing = video_thing(site, p)
         else:
             thing = {"@type": "ImageObject", "name": p["title"], "contentUrl": url,
                      "creator": {"@id": site["url"].rstrip("/") + "/#person"},
@@ -1029,7 +1065,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
         "jobTitle": "Digital Artist, Graphic Designer & Illustrator",
         "image": image,
         "logo": f"{base}/images/seviath-logo.png",
-        "sameAs": [site["linkedin"], site["github"], "https://petalsofiron.github.io/Seviath/", "https://x.com/SMadNa5", "https://www.etsy.com/shop/Seviath", "https://petalsofiron.gumroad.com/", "https://petalsofiron.itch.io/seviathseo"],
+        "sameAs": [site["linkedin"], site["github"], "https://petalsofiron.github.io/Seviath/", "https://x.com/SMadNa5", "https://www.etsy.com/shop/Seviath", "https://petalsofiron.gumroad.com/", "https://petalsofiron.itch.io/seviathseo", "https://www.youtube.com/@PetalsOfIron"],
         "knowsAbout": ["Graphic design", "Twitch design", "Illustration", "DevOps", "Learning software development"],
     }
     graph = [person, {
@@ -1089,7 +1125,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
     {body}
     </main>
 
-    <footer class="footer">&copy; Seviath &ndash; {esc(site["name"])} &middot; <a href="contacts.html?v={BUILD}">Contacts</a> &middot; <a href="license.html?v={BUILD}">License</a></footer>
+    <footer class="footer">&copy; Seviath &ndash; {esc(site["name"])} &middot; <a href="contacts.html?v={BUILD}">Contacts</a> &middot; <a href="videos.html?v={BUILD}">Videos</a> &middot; <a href="license.html?v={BUILD}">License</a></footer>
 
 </body>
 </html>
@@ -1305,6 +1341,8 @@ code { background: rgba(140, 240, 35, 0.12); padding: 1px 6px; border-radius: 4p
 .cv-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
 .cv-facts span { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--burgundy); }
 
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 12px 0; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 12px; }
 .footer {
     max-width: 1100px;
     margin: 28px auto 28px;
@@ -1375,6 +1413,14 @@ def main():
             description="Seviath license for all products: use for streaming, business and client work, no reselling or redistribution.",
             keywords="Seviath license, usage rights, commercial use, streaming",
             body=license_body(site)),
+        "videos.html": layout(
+            site, filename="videos.html",
+            title=f"Videos - {name} (Seviath) | 3D and game projects",
+            description="Videos by Seviath: 3D Unity projects, environments and game scenes.",
+            keywords="Seviath videos, 3D Unity, game environment, 3D dragon, glass city",
+            body=videos_body(site, [p for p in projects if p.get("type") == "video"]),
+            extra_ld={"@type": "CollectionPage", "name": f"Videos - {name} (Seviath)", "url": f"{base}/videos.html",
+                      "about": {"@id": f"{base}/#person"}}),
         "shops.html": layout(
             site, filename="shops.html",
             title=f"Shops - {name} (Seviath) | Gumroad and Etsy",
@@ -1469,7 +1515,7 @@ def main():
         (ROOT / fname).write_text(content, encoding="utf-8")
         print(f"Generated: {fname}")
 
-    urls = [f"{base}/", f"{base}/cv.html", f"{base}/shops.html", f"{base}/apps.html", f"{base}/license.html", f"{base}/seviathstudio.html", f"{base}/usefultools.html"]
+    urls = [f"{base}/", f"{base}/cv.html", f"{base}/shops.html", f"{base}/apps.html", f"{base}/license.html", f"{base}/videos.html", f"{base}/seviathstudio.html", f"{base}/usefultools.html"]
     # image entries help Google Images find the illustrations and designs
     img_xml = "".join(
         f"    <image:image><image:loc>{esc(abs_url(site, p['href']))}</image:loc>"

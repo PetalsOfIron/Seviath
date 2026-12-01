@@ -843,7 +843,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
     {body}
     </main>
 
-    <footer class="footer">&copy; {esc(site["name"])} &middot; <a href="contacts.html?v={BUILD}">Contacts</a></footer>
+    <footer class="footer">&copy; Seviath &ndash; {esc(site["name"])} &middot; <a href="contacts.html?v={BUILD}">Contacts</a></footer>
 
 </body>
 </html>

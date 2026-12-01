@@ -10,6 +10,7 @@ Seviathstudio download link, then run:
 
     python3 generate.py
 """
+import base64
 import datetime
 import hashlib
 import json
@@ -488,6 +489,32 @@ def portfolio_body(site, projects):
 
 # ----------------------------------------------------------------- contacts
 
+def mail_token(site):
+    return base64.b64encode(site["email"][::-1].encode("utf-8")).decode("ascii")
+
+
+EMAIL_SCRIPT = """<script>
+(function(){
+  var t0 = Date.now();
+  document.querySelectorAll('.email-reveal').forEach(function(b){
+    b.addEventListener('click', function(ev){
+      if (!ev.isTrusted || Date.now() - t0 < 1500) return;
+      var a = atob(b.getAttribute('data-e')).split('').reverse().join('');
+      var l = document.createElement('a');
+      l.className = b.className.replace('email-reveal', '').trim();
+      l.href = 'mailto:' + a;
+      l.textContent = a;
+      b.replaceWith(l);
+    });
+  });
+})();
+</script>"""
+
+
+def email_button(site, cls="proj-btn"):
+    return f'<button type="button" class="{cls} email-reveal" data-e="{mail_token(site)}">&#9993; Show email</button>'
+
+
 def contacts_body(site):
     roles = "".join(f"<li>{esc(r)}</li>" for r in site["roles"])
     return f"""<header class="hero">
@@ -504,12 +531,14 @@ def contacts_body(site):
             <ul class="tag-list">{roles}</ul>
             <h3 class="card-sub">Get in touch</h3>
             <div class="btn-grid">
-                <a class="proj-btn" href="mailto:{esc(site["email"])}">&#9993; {esc(site["email"])}</a>
+                {email_button(site)}
                 <a class="proj-btn" href="{esc(site["linkedin"])}" target="_blank" rel="me noopener">LinkedIn</a>
-                <a class="proj-btn" href="https://x.com/SMadNa5" target="_blank" rel="me noopener">X (Twitter)</a>
+                <a class="proj-btn" href="https://x.com/SMadNa5" target="_blank" rel="me noopener">X &ndash; art (@SMadNa5)</a>
+                <a class="proj-btn" href="https://x.com/SnakeSeviath" target="_blank" rel="me noopener">X &ndash; apps (@SnakeSeviath)</a>
             </div>
         </div>
-    </section>"""
+    </section>
+    {EMAIL_SCRIPT}"""
 
 
 def shops_body(site):
@@ -683,7 +712,7 @@ def cv_body(site):
                 <div><span>Nationality</span>Latvian</div>
                 <div><span>Gender</span>Female</div>
                 <div><span>Languages</span>Latvian (mother tongue), English B2</div>
-                <div><span>Email</span><a href="mailto:{esc(site["email"])}">{esc(site["email"])}</a></div>
+                <div><span>Email</span>{email_button(site, "cv-email")}</div>
             </div>
         </div>
     </section>
@@ -815,7 +844,7 @@ def tools_body(site):
 NAV = [("index.html", "Portfolio"), ("contacts.html", "Contacts"), ("cv.html", "CV"), ("shops.html", "Shops"), ("apps.html", "Apps")]
 
 
-def layout(site, *, filename, title, description, body, keywords, extra_ld=None, og_type="website"):
+def layout(site, *, filename, title, description, body, keywords, extra_ld=None, og_type="website", robots="index, follow, max-image-preview:large"):
     base = site["url"].rstrip("/")
     url = f"{base}/" if filename == "index.html" else f"{base}/{filename}"
     image = f"{base}/images/petals-background.png"
@@ -831,7 +860,6 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
         "familyName": "Neilande",
         "nationality": "Latvian",
         "url": f"{base}/",
-        "email": f'mailto:{site["email"]}',
         "alternateName": ["Seviath", "Santa Neilande", "Madara Neilande", "Santa Madara"],
         "description": "Santa Madara Neilande is a graphic designer, Twitch designer and illustrator from Latvia, also known as Seviath.",
         "mainEntityOfPage": {"@id": f"{base}/#website"},
@@ -861,7 +889,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
 <meta name="description" content="{esc(description)}">
 <meta name="keywords" content="{esc(keywords)}">
 <meta name="author" content="{esc(site["name"])}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#0d120b">
 <meta name="google-site-verification" content="-VESzpDQaNiR5GDgM3UvPcG7iRlC5MFL0xVJqkBSi84">
 <link rel="canonical" href="{esc(url)}">
@@ -1046,6 +1074,9 @@ main > .hero:first-child { margin-top: 14vh; }
 }
 
 .download-btn { font-size: 18px; }
+button.proj-btn { cursor: pointer; font-family: inherit; }
+.cv-email { background: none; border: 1px solid var(--burgundy); color: var(--burgundy); border-radius: 8px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.cv-email:hover { background: var(--burgundy); color: #0d120b; }
 
 /* a card lives inside a section panel, so it adds no second box */
 .card {
@@ -1128,6 +1159,7 @@ BUILD = hashlib.md5(b"".join(p.read_bytes() for p in (Path(__file__), PROJECTS_F
 
 def main():
     site = load(SITE_FILE)
+    site["email"] = base64.b64decode(site.pop("email_b64")).decode("utf-8")[::-1]
     projects = load(PROJECTS_FILE).get("projects", [])
     name = site["name"]
     base = site["url"].rstrip("/")
@@ -1148,10 +1180,10 @@ def main():
             extra_ld=[{"@type": "CollectionPage", "name": f"{name} - Portfolio", "url": f"{base}/",
                        "about": {"@id": f"{base}/#person"}}] + port_lds),
         "contacts.html": layout(
-            site, filename="contacts.html",
+            site, filename="contacts.html", robots="noindex, nofollow",
             title=f"Contacts - {name} (Seviath) | Designer & Illustrator",
             description=(f"Contact {name} (Seviath) - graphic designer, Twitch designer and illustrator. "
-                         f"Email {site['email']} or find me on LinkedIn."),
+                         "Get in touch through LinkedIn or X."),
             keywords=f"{name}, contact, hire designer, twitch designer, illustrator, LinkedIn, email",
             body=contacts_body(site),
             extra_ld={"@type": "ContactPage", "name": f"Contacts - {name}", "url": f"{base}/contacts.html",
@@ -1249,7 +1281,7 @@ def main():
         (ROOT / fname).write_text(content, encoding="utf-8")
         print(f"Generated: {fname}")
 
-    urls = [f"{base}/", f"{base}/contacts.html", f"{base}/cv.html", f"{base}/shops.html", f"{base}/apps.html", f"{base}/seviathstudio.html", f"{base}/usefultools.html"]
+    urls = [f"{base}/", f"{base}/cv.html", f"{base}/shops.html", f"{base}/apps.html", f"{base}/seviathstudio.html", f"{base}/usefultools.html"]
     # image entries help Google Images find the illustrations and designs
     img_xml = "".join(
         f"    <image:image><image:loc>{esc(abs_url(site, p['href']))}</image:loc>"
@@ -1263,7 +1295,7 @@ def main():
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + entries + "</urlset>\n")
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /contacts.html\nDisallow: /commissions.html\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     (ROOT / "style.css").write_text(CSS, encoding="utf-8")
     print("Generated: sitemap.xml, robots.txt, style.css")
 

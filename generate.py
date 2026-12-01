@@ -634,11 +634,11 @@ def commissions_body(site):
                 <h2 class="section-title">1. What do you need?</h2>
                 <p class="section-intro">Tick everything you need. You can choose several things from both sections.</p>
                 {sections}
-                <p class="form-error" id="err-assets" hidden>Please choose at least one thing.</p>
+                <p class="form-error" id="err-assets" hidden>Please choose at least one thing (required).</p>
                 <h2 class="section-title">2. Details</h2>
-                <div class="f-row"><label for="f-name">Account or company name the work is for</label><input id="f-name" name="account_name" type="text" required maxlength="80" autocomplete="off" placeholder="Channel, account or company name"><p class="form-error" id="err-name" hidden>Please tell me which account or company it is for.</p></div>
+                <div class="f-row"><label for="f-name">Account or company name the work is for (required)</label><input id="f-name" name="account_name" type="text" required maxlength="80" autocomplete="off" placeholder="Channel, account or company name"><p class="form-error" id="err-name" hidden>Please tell me which account or company it is for.</p></div>
                 <div class="f-row"><label for="f-email">Your email (required, I reply here)</label><input id="f-email" name="email" type="email" required maxlength="120" autocomplete="off"><p class="form-error" id="err-email" hidden>Please enter a valid email so I can answer you.</p></div>
-                <div class="f-row"><label for="f-what">Describe what you need</label><textarea id="f-what" name="message" rows="6" required maxlength="3000"></textarea><p class="form-error" id="err-what" hidden>Please tell me what you need.</p></div>
+                <div class="f-row"><label for="f-what">Describe what you need (required)</label><textarea id="f-what" name="message" rows="6" required maxlength="3000"></textarea><p class="form-error" id="err-what" hidden>Please tell me what you need.</p></div>
                 <div class="f-row"><label for="f-for">What is it for?</label><select id="f-for" name="purpose">{purposes}</select></div>
                 <div class="f-row"><label for="f-speed">How fast do you need it?</label><select id="f-speed" name="deadline">{speeds}</select></div>
                 <p class="notice">Reference images: do not paste links here. When I answer to your email you can send your pictures by replying to my message.</p>

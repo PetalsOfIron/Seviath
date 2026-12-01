@@ -88,7 +88,7 @@ def abs_url(site, href):
     return site["url"].rstrip("/") + "/" + quote(href)
 
 
-LICENSE_URL = "https://petalsofiron.gumroad.com/license"
+LICENSE_URL = "https://seviath.art/license.html"
 
 
 def section_ld(site, topic, sid, items):
@@ -676,6 +676,33 @@ def commission_pages(site, name, base):
         body=commissions_body(site))}
 
 
+def license_body(site):
+    return """<header class="hero">
+        <h1 class="hero-name">License</h1>
+        <p class="hero-tagline">Seviath &ndash; dark fantasy art &amp; design</p>
+    </header>
+
+    <section class="section">
+        <div class="card">
+            <h2 class="section-title">License for all products</h2>
+            <p>When you buy a product made by Seviath you get a license to use it. The same license applies to every product, in every shop.</p>
+            <h3 class="card-sub">You may</h3>
+            <p>Use the product for personal and commercial projects, including streaming, YouTube and other video platforms, social media, your brand,
+            your business or your company, and for client work where the product is part of a finished design. You may edit and customize the product for your own use.</p>
+            <h3 class="card-sub">You may not</h3>
+            <p>Resell, redistribute, share, sublicense or give away the product or its source files, alone or in a bundle, and you may not claim that you created it.
+            You may not upload it to a marketplace, a stock site or a file sharing site.</p>
+            <p>One purchase is one license for one streamer, brand or company.</p>
+            <h3 class="card-sub">Previews and copyright</h3>
+            <p>Products are only watermarked in the preview. You get unwatermarked files. All images on this website are previews and are copyright &copy; Seviath.
+            All rights reserved. The license can be updated for new products and applies as shown on the day of purchase.</p>
+            <div class="btn-grid">
+                <a class="proj-btn" href="shops.html">Where to buy</a>
+            </div>
+        </div>
+    </section>"""
+
+
 def shops_body(site):
     return f"""<header class="hero">
         <h1 class="hero-name">Shops</h1>
@@ -1062,7 +1089,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
     {body}
     </main>
 
-    <footer class="footer">&copy; Seviath &ndash; {esc(site["name"])} &middot; <a href="contacts.html?v={BUILD}">Contacts</a></footer>
+    <footer class="footer">&copy; Seviath &ndash; {esc(site["name"])} &middot; <a href="contacts.html?v={BUILD}">Contacts</a> &middot; <a href="license.html?v={BUILD}">License</a></footer>
 
 </body>
 </html>
@@ -1342,6 +1369,12 @@ def main():
             body=contacts_body(site),
             extra_ld={"@type": "ContactPage", "name": f"Contacts - {name}", "url": f"{base}/contacts.html",
                       "about": {"@id": f"{base}/#person"}}),
+        "license.html": layout(
+            site, filename="license.html",
+            title=f"License - {name} (Seviath)",
+            description="Seviath license for all products: use for streaming, business and client work, no reselling or redistribution.",
+            keywords="Seviath license, usage rights, commercial use, streaming",
+            body=license_body(site)),
         "shops.html": layout(
             site, filename="shops.html",
             title=f"Shops - {name} (Seviath) | Gumroad and Etsy",
@@ -1436,7 +1469,7 @@ def main():
         (ROOT / fname).write_text(content, encoding="utf-8")
         print(f"Generated: {fname}")
 
-    urls = [f"{base}/", f"{base}/cv.html", f"{base}/shops.html", f"{base}/apps.html", f"{base}/seviathstudio.html", f"{base}/usefultools.html"]
+    urls = [f"{base}/", f"{base}/cv.html", f"{base}/shops.html", f"{base}/apps.html", f"{base}/license.html", f"{base}/seviathstudio.html", f"{base}/usefultools.html"]
     # image entries help Google Images find the illustrations and designs
     img_xml = "".join(
         f"    <image:image><image:loc>{esc(abs_url(site, p['href']))}</image:loc>"

@@ -393,7 +393,7 @@ def portfolio_body(site, projects):
              '        <p class="hero-tagline">Graphic designer, Twitch designer &amp; illustrator</p>\n'
              '    </header>',
              '<section class="section" id="about"><div class="card"><h2 class="section-title">About Santa Madara Neilande</h2>'
-             '<p><strong>Santa Madara Neilande</strong> is a graphic designer and illustrator from Latvia. '
+             '<p><strong>Seviath is Santa Madara Neilande</strong>, a graphic designer and illustrator from Latvia. '
              'She holds a Bachelor&rsquo;s degree in Arts and Humanities from Liepāja University and a Digital Media Practitioner certificate '
              'from Baltic Computer Academy. Her work is graphic design: vector graphics, logos, posters, brochures, brand kits and Twitch / VTuber '
              'graphics such as banners, overlays and emotes, as well as digital character illustration.</p>'
@@ -1063,8 +1063,8 @@ def main():
     pages = {
         "index.html": layout(
             site, filename="index.html",
-            title=f"{name} - Graphic Designer, Twitch Designer & Illustrator",
-            description=(f"{name} is a graphic designer, Twitch designer and illustrator from Latvia. Official portfolio: graphic design, Twitch design (logos, banners, overlays), "
+            title=f"Seviath is {name} - Graphic Designer, Twitch Designer & Illustrator",
+            description=(f"Seviath is {name}, a graphic designer, Twitch designer and illustrator from Latvia. Official portfolio: graphic design, Twitch design (logos, banners, overlays), "
                          "character illustration and software projects. Also learning DevOps."),
             keywords=(f"{name}, {name} portfolio, {name} designer, {name} illustrator, Seviath, Santa Neilande, Madara Neilande, portfolio, graphic designer, twitch design, "
                       "twitch logo, twitch banner, twitch overlay, stream design, illustrator, character design, "

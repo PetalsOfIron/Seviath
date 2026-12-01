@@ -799,8 +799,8 @@ CV_WORK = [
     ("Sales Assistant", "Maxima Latvija", "13/07/2026 – 23/07/2026", "Latvia",
      "Monitored product expiry dates in display cabinets and ensured their proper arrangement. Sold fish and meat "
      "products according to customer orders. Also worked at the cash register, serving customers."),
-    ("Security Guard", "Mērsraga ostas pārvalde", "01/05/2023 – 10/06/2026", "Latvia",
-     "Ensured territory security at the Port of Mērsrags: worked with the Roger MT magnetic card identification "
+    ("Security Guard", "Ostas pārvalde", "01/05/2023 – 10/06/2026", "Latvia",
+     "Ensured territory security at the the port: worked with the Roger MT magnetic card identification "
      "system, carried out video surveillance and control at the barrier. Checked documents, vehicles and passengers. "
      "Performed patrols, monitored the territory and responded to incidents. Prepared documents, patrol logs and "
      "headcounts in Excel. Maintained confidentiality, communicated with people and resolved tense situations "
@@ -813,10 +813,10 @@ CV_WORK = [
      "Served customers in a wholesale store: advised on products, helped select suitable items and processed "
      "purchases. Covered the cash register during colleagues' lunch breaks, ensuring uninterrupted customer "
      "service. Monitored the sales floor orderliness and product availability."),
-    ("Leisure Attendant", "Mērsraga Invalīdu atbalsta centrs", "01/09/2021 – 28/02/2022", "Latvia",
+    ("Leisure Attendant", "Invalīdu atbalsta centrs", "01/09/2021 – 28/02/2022", "Latvia",
      "Prepared and organized documents and received payments for the centre's services. Provided administrative "
      "support for the centre's daily operations."),
-    ("Visual Arts Teacher", "Mersraga Mūzikas un mākslas skola", "01/10/2019 – 31/05/2020", "Latvia",
+    ("Visual Arts Teacher", "Mūzikas un mākslas skola", "01/10/2019 – 31/05/2020", "Latvia",
      "Taught children drawing, providing learning materials and explaining various drawing techniques and styles. "
      "Evaluated students' work according to their skill level. During the teaching period, students learned "
      "perspective and anatomy. During this time I also acquired in-depth drawing techniques, which later served as "
@@ -858,7 +858,7 @@ CV_EDU = [
     ("Digital Media Practitioner", "Baltijas Datoru Akadēmija", "08/09/2020 – 17/11/2020", "Rīga, Latvia",
      ["SEO and marketing", "Google Analytics", "Google Ads", "WordPress", "Design layout structure and sizes"],
      "Level in EQF: 3", ("Digital-Media-Practitioner-Certificate-BDA.pdf", "Open certificate")),
-    ("High School", "Mērsraga Vidusskola", "01/09/2004 – 31/12/2016", "Mērsrags, Latvia", "", "Level in EQF: 4", None),
+    ("High School", "Vidusskola", "01/09/2004 – 31/12/2016", "Latvia", "", "Level in EQF: 4", None),
 ]
 
 CV_PROJECTS = [

@@ -117,7 +117,7 @@
 </head>
 <body>
 
-    <nav class="nav" aria-label="Main"><a href="index.html?v=b63ac2c2">Portfolio</a><a href="contacts.html?v=b63ac2c2">Contacts</a><a href="cv.html?v=b63ac2c2" aria-current="page">CV</a><a href="shops.html?v=b63ac2c2">Shops</a><a href="apps.html?v=b63ac2c2">Apps</a></nav>
+    <nav class="nav" aria-label="Main"><a href="index.html?v=ce9fcd05">Portfolio</a><a href="contacts.html?v=ce9fcd05">Contacts</a><a href="cv.html?v=ce9fcd05" aria-current="page">CV</a><a href="shops.html?v=ce9fcd05">Shops</a><a href="apps.html?v=ce9fcd05">Apps</a></nav>
 
     <main>
     <header class="hero">
@@ -166,9 +166,25 @@
         <h2 class="section-title">Selected projects</h2>
         <div class="card"><ul class="feature-list"><li><strong>Seviath Studio</strong> – her own digital painting application written in Rust, with a brush designer, gradients, layers, filters and tablet support.</li><li><strong>SeviathsUsefultools</strong> – World of Warcraft addons for the Retail and Classic clients, published with download pages and releases.</li><li><strong>Twitch design and brand kits</strong> – complete streaming sets (alerts, panels, emotes, badges, overlays, logos) and company brand kits with posters.</li><li><strong>Portfolio website</strong> – self-built portfolio covering programming, design and illustration.</li></ul></div>
     </section>
+    <script>
+(function(){
+  var t0 = Date.now();
+  document.querySelectorAll('.email-reveal').forEach(function(b){
+    b.addEventListener('click', function(ev){
+      if (!ev.isTrusted || Date.now() - t0 < 1500) return;
+      var a = atob(b.getAttribute('data-e')).split('').reverse().join('');
+      var l = document.createElement('a');
+      l.className = b.className.replace('email-reveal', '').trim();
+      l.href = 'mailto:' + a;
+      l.textContent = a;
+      b.replaceWith(l);
+    });
+  });
+})();
+</script>
     </main>
 
-    <footer class="footer">&copy; Seviath &ndash; Santa Madara Neilande &middot; <a href="contacts.html?v=b63ac2c2">Contacts</a></footer>
+    <footer class="footer">&copy; Seviath &ndash; Santa Madara Neilande &middot; <a href="contacts.html?v=ce9fcd05">Contacts</a></footer>
 
 </body>
 </html>

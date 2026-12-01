@@ -875,7 +875,8 @@ def cv_body(site):
     <section class="section">
         <h2 class="section-title">Selected projects</h2>
         <div class="card"><ul class="feature-list">{projects}</ul></div>
-    </section>"""
+    </section>
+    {EMAIL_SCRIPT}"""
 
 
 # ------------------------------------------------------------ seviathstudio

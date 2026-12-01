@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /contacts.html
+Disallow: /commissions.html
 
 Sitemap: https://seviath.art/sitemap.xml

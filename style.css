@@ -140,6 +140,22 @@ main > .hero:first-child { margin-top: 14vh; }
 
 .download-btn { font-size: 18px; }
 button.proj-btn { cursor: pointer; font-family: inherit; }
+.notice { border: 1px solid var(--burgundy); border-radius: 10px; padding: 14px 18px; margin: 0 0 24px; background: rgba(140, 240, 35, 0.08); }
+.c-section { border: 1px solid rgba(140, 240, 35, 0.4); border-radius: 12px; padding: 14px 18px; margin: 0 0 14px; }
+.c-toggle { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.c-toggle small { display: block; opacity: .75; margin-top: 2px; }
+.c-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 18px; margin-top: 14px; }
+.opt { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.opt input, .c-toggle input { margin-top: 4px; accent-color: var(--burgundy); }
+.f-row { margin: 0 0 16px; display: flex; flex-direction: column; gap: 6px; }
+.f-row label { font-weight: 600; }
+.f-row input, .f-row textarea, .f-row select { background: rgba(0, 0, 0, 0.45); color: var(--ink); border: 1px solid rgba(140, 240, 35, 0.4); border-radius: 8px; padding: 10px 12px; font: inherit; }
+.f-row input:focus, .f-row textarea:focus, .f-row select:focus { outline: 2px solid var(--burgundy); }
+.form-error { color: #ff8a8a; margin: 4px 0 12px; }
+.form-ok { color: var(--burgundy-dark); font-weight: 600; margin: 12px 0 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.agree { margin: 6px 0 4px; }
+.h-captcha { margin: 14px 0; }
 .cv-email { background: none; border: 1px solid var(--burgundy); color: var(--burgundy); border-radius: 8px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
 .cv-email:hover { background: var(--burgundy); color: #0d120b; }
 

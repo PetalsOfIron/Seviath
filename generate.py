@@ -638,7 +638,7 @@ def commissions_body(site):
                 <div class="f-row"><label for="f-what">Describe what you need</label><textarea id="f-what" name="message" rows="6" required maxlength="3000"></textarea><p class="form-error" id="err-what" hidden>Please tell me what you need.</p></div>
                 <div class="f-row"><label for="f-for">What is it for?</label><select id="f-for" name="purpose">{purposes}</select></div>
                 <div class="f-row"><label for="f-speed">How fast do you need it?</label><select id="f-speed" name="deadline">{speeds}</select></div>
-                <div class="f-row"><label for="f-links">Reference links (optional)</label><input id="f-links" name="references" type="text" maxlength="400"></div>
+                <p class="notice">Reference images: do not paste links here. When I answer to your email you can send your pictures by replying to my message.</p>
                 <div class="f-row"><label for="f-more">Anything else (optional)</label><textarea id="f-more" name="other_info" rows="3" maxlength="1500"></textarea></div>
                 <label class="opt agree"><input type="checkbox" id="f-agree" name="agree" required><span>I understand that no payment happens here and this is only a request.</span></label>
                 <p class="form-error" id="err-agree" hidden>Please confirm this.</p>

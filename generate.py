@@ -866,12 +866,12 @@ body::before {
     position: fixed;
     inset: 52px 0 0 0; /* starts right under the slim bar so the logo is not cut */
     background-image:
-        linear-gradient(to bottom, rgba(13, 18, 11, 0.2) 0%, rgba(13, 18, 11, 0.55) 45%, #0d120b 90%),
-        url('images/seviath-banner.png'),
-        linear-gradient(100deg, #050705 0%, #3a3426 55%, #5b7d1a 100%);
-    background-size: 100% 100%, 100% auto, 100% 100%;
-    background-position: center, top center, center;
+        linear-gradient(to bottom, rgba(13, 18, 11, 0.1) 0%, rgba(13, 18, 11, 0.3) 100%),
+        url('images/seviath-banner.png');
+    background-size: 100% 100%, cover;
+    background-position: center, center;
     background-repeat: no-repeat;
+    background-color: #0d120b;
     z-index: -1;
 }
 

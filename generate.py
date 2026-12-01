@@ -879,7 +879,7 @@ CV_CERTS = [
 
 
 def cv_entry(title, org, dates, place, text="", extra="", link=None):
-    open_link = (f'<a class="cv-open" href="files/certificates/{esc(link[0])}" target="_blank" rel="noopener">{esc(link[1])} (PDF)</a>'
+    open_link = (f'<a class="cv-open" href="files/certificates/{esc(link[0])}" target="_blank" rel="noopener noreferrer nofollow">{esc(link[1])} (PDF)</a>'
                  if link else "")
     return (f'<article class="cv-item"><p class="cv-meta">{esc(dates)} · {esc(place)}</p>'
             f'<h3 class="cv-title">{esc(title)}</h3><p class="cv-org">{esc(org)}</p>'
@@ -895,7 +895,7 @@ def cv_body(site):
     edu = "".join(cv_entry(*e) for e in CV_EDU)
     projects = "".join(f"<li><strong>{esc(n)}</strong> – {esc(t)}</li>" for n, t in CV_PROJECTS)
     certs = "".join(
-        f'<a class="proj-btn" href="files/certificates/{esc(f)}" target="_blank" rel="noopener">{esc(t)}<br><small>{esc(o)} · PDF</small></a>'
+        f'<a class="proj-btn" href="files/certificates/{esc(f)}" target="_blank" rel="noopener noreferrer nofollow">{esc(t)}<br><small>{esc(o)} · PDF</small></a>'
         for f, t, o in CV_CERTS)
     return f"""<header class="hero">
         <h1 class="hero-name">CV</h1>
@@ -1530,7 +1530,14 @@ def main():
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + entries + "</urlset>\n")
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /contacts.html\nDisallow: /commissions.html\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+    ai_bots = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-Web", "anthropic-ai", "CCBot", "Google-Extended",
+               "PerplexityBot", "Perplexity-User", "Bytespider", "Applebot-Extended", "Amazonbot", "cohere-ai", "Meta-ExternalAgent",
+               "Meta-ExternalFetcher", "FacebookBot", "Diffbot", "ImagesiftBot", "Omgilibot", "YouBot", "DuckAssistBot", "MistralAI-User",
+               "PetalBot", "Timpibot", "AI2Bot", "Ai2Bot-Dolma", "Webzio"]
+    ai_rules = "".join(f"User-agent: {b}\nDisallow: /files/\n\n" for b in ai_bots)
+    robots = (f"{ai_rules}User-agent: *\nAllow: /\nDisallow: /contacts.html\nDisallow: /commissions.html\nDisallow: /files/certificates/\n\n"
+              f"Sitemap: {base}/sitemap.xml\n")
+    (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
     (ROOT / "style.css").write_text(CSS, encoding="utf-8")
     print("Generated: sitemap.xml, robots.txt, style.css")
 

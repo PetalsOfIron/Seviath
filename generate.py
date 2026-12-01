@@ -1420,7 +1420,8 @@ def main():
             keywords="Seviath videos, 3D Unity, game environment, 3D dragon, glass city",
             body=videos_body(site, [p for p in projects if p.get("type") == "video"]),
             extra_ld={"@type": "CollectionPage", "name": f"Videos - {name} (Seviath)", "url": f"{base}/videos.html",
-                      "about": {"@id": f"{base}/#person"}}),
+                      "about": {"@id": f"{base}/#person"},
+                      "hasPart": [video_thing(site, v) for v in projects if v.get("type") == "video"]}),
         "shops.html": layout(
             site, filename="shops.html",
             title=f"Shops - {name} (Seviath) | Gumroad and Etsy",

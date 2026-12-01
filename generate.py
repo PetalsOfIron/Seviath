@@ -541,6 +541,137 @@ def contacts_body(site):
     {EMAIL_SCRIPT}"""
 
 
+COMMISSION_SECTIONS = [
+    ("design", "Graphic design assets", "Logos, banners, stream graphics, brand kits and more", [
+        "Logo", "Channel banner (Twitch, YouTube, X)", "Twitch panels", "Stream screens (starting soon, be right back, offline)",
+        "Stream overlay and alerts", "Emotes and badges", "Brand kit (logo, colors, fonts, stationery)", "Business cards and letterheads",
+        "Poster or flyer", "Brochure or menu", "YouTube thumbnails", "Social media graphics", "Wallpaper", "Character illustration",
+        "VTuber character design (layered files)", "VRoid textures or items", "Clip Studio brushes", "Mockups",
+        "Something else in graphic design"]),
+    ("apps", "Apps made with AI and AI addons for games", "Small apps, tools and game addons built with AI assistance", [
+        "Desktop app or tool", "Game addon (for example World of Warcraft)", "Automation script", "Website or landing page",
+        "Changes to an existing app or addon", "Something else in apps or addons"]),
+]
+
+COMMISSION_PURPOSES = ["Twitch or YouTube channel", "Brand or business", "Game or app", "Personal use", "Something else"]
+COMMISSION_SPEED = ["As soon as possible", "Within a week", "Within two weeks", "Within a month", "No rush", "I have a date (write it below)"]
+
+COMMISSION_SCRIPT = """<script>
+(function(){
+  var form = document.getElementById('commission-form');
+  if (!form) return;
+  var t0 = Date.now();
+  var sent = false;
+  document.querySelectorAll('.sec-toggle').forEach(function(t){
+    t.addEventListener('change', function(){
+      var box = document.getElementById('opts-' + t.getAttribute('data-target'));
+      box.hidden = !t.checked;
+      if (!t.checked) box.querySelectorAll('input').forEach(function(i){ i.checked = false; });
+    });
+  });
+  function show(id, on){ document.getElementById(id).hidden = !on; }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (sent) return;
+    var assets = Array.prototype.map.call(form.querySelectorAll('input[name=asset]:checked'), function(i){ return i.value; });
+    var email = form.email.value.trim();
+    var acct = form.account_name.value.trim();
+    var what = form.message.value.trim();
+    var ok = true;
+    show('err-assets', !assets.length); if (!assets.length) ok = false;
+    var mailOk = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email);
+    show('err-email', !mailOk); if (!mailOk) ok = false;
+    show('err-name', acct.length < 2); if (acct.length < 2) ok = false;
+    show('err-what', what.length < 5); if (what.length < 5) ok = false;
+    show('err-agree', !form.agree.checked); if (!form.agree.checked) ok = false;
+    var cap = form.querySelector('[name=h-captcha-response]');
+    var capOk = !!(cap && cap.value);
+    show('err-captcha', !capOk); if (!capOk) ok = false;
+    show('f-fail', false);
+    if (!ok) return;
+    if (form.botcheck.checked) { show('f-ok', true); sent = true; return; }
+    if (!ev.isTrusted || Date.now() - t0 < 8000) { show('f-fail', true); return; }
+    form.selection.value = assets.join(', ');
+    var data = new FormData(form);
+    data.delete('asset');
+    var btn = document.getElementById('f-send');
+    btn.disabled = true;
+    fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && j.success) { sent = true; show('f-ok', true); form.reset(); }
+        else { btn.disabled = false; show('f-fail', true); }
+      })
+      .catch(function(){ btn.disabled = false; show('f-fail', true); });
+  });
+})();
+</script>"""
+
+
+def commissions_body(site):
+    sections = ""
+    for sid, title, intro, items in COMMISSION_SECTIONS:
+        boxes = "".join(
+            f'<label class="opt"><input type="checkbox" name="asset" value="{esc(i)}"><span>{esc(i)}</span></label>' for i in items)
+        sections += (
+            f'<div class="c-section" data-section="{sid}">'
+            f'<label class="c-toggle"><input type="checkbox" class="sec-toggle" data-target="{sid}"><span><strong>{esc(title)}</strong><small>{esc(intro)}</small></span></label>'
+            f'<div class="c-options" id="opts-{sid}" hidden>{boxes}</div></div>')
+    purposes = "".join(f'<option value="{esc(o)}">{esc(o)}</option>' for o in COMMISSION_PURPOSES)
+    speeds = "".join(f'<option value="{esc(o)}">{esc(o)}</option>' for o in COMMISSION_SPEED)
+    key = esc(site["form_key"])
+    return f"""<header class="hero">
+        <h1 class="hero-name">Commissions</h1>
+        <p class="hero-tagline">Didn&rsquo;t find what you had in mind in the store? You can request a custom piece tailored to your project.</p>
+    </header>
+
+    <section class="section">
+        <div class="card">
+            <p class="notice"><strong>No payment happens on this page.</strong> This is only a request. Tell me what you need and I will answer to the email you give here, so your email is required. We agree on price and details by email before anything starts.</p>
+            <p class="notice"><strong>Your data is not saved.</strong> This website stores nothing you type here. Your message goes straight to my email through a form service (Web3Forms) and is used only to answer you. Your email is never shown on this site.</p>
+            <form id="commission-form" novalidate autocomplete="off">
+                <input type="hidden" name="access_key" value="{key}">
+                <input type="hidden" name="subject" value="Commission request from seviath.art">
+                <input type="hidden" name="from_name" value="seviath.art commissions">
+                <input type="hidden" name="selection" id="selection" value="">
+                <div class="hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+                <h2 class="section-title">1. What do you need?</h2>
+                <p class="section-intro">Choose one or both sections, then tick exactly what you want.</p>
+                {sections}
+                <p class="form-error" id="err-assets" hidden>Please choose at least one thing.</p>
+                <h2 class="section-title">2. Details</h2>
+                <div class="f-row"><label for="f-name">Account or company name the work is for</label><input id="f-name" name="account_name" type="text" required maxlength="80" autocomplete="off" placeholder="Channel, account or company name"><p class="form-error" id="err-name" hidden>Please tell me which account or company it is for.</p></div>
+                <div class="f-row"><label for="f-email">Your email (required, I reply here)</label><input id="f-email" name="email" type="email" required maxlength="120" autocomplete="off"><p class="form-error" id="err-email" hidden>Please enter a valid email so I can answer you.</p></div>
+                <div class="f-row"><label for="f-what">Describe what you need</label><textarea id="f-what" name="message" rows="6" required maxlength="3000"></textarea><p class="form-error" id="err-what" hidden>Please tell me what you need.</p></div>
+                <div class="f-row"><label for="f-for">What is it for?</label><select id="f-for" name="purpose">{purposes}</select></div>
+                <div class="f-row"><label for="f-speed">How fast do you need it?</label><select id="f-speed" name="deadline">{speeds}</select></div>
+                <div class="f-row"><label for="f-links">Reference links (optional)</label><input id="f-links" name="references" type="text" maxlength="400"></div>
+                <div class="f-row"><label for="f-more">Anything else (optional)</label><textarea id="f-more" name="other_info" rows="3" maxlength="1500"></textarea></div>
+                <label class="opt agree"><input type="checkbox" id="f-agree" name="agree" required><span>I understand that no payment happens here and this is only a request.</span></label>
+                <p class="form-error" id="err-agree" hidden>Please confirm this.</p>
+                <div class="h-captcha" data-captcha="true"></div>
+                <p class="form-error" id="err-captcha" hidden>Please complete the check above.</p>
+                <button type="submit" class="proj-btn" id="f-send">Send request</button>
+                <p class="form-ok" id="f-ok" role="status" hidden>Thank you, your request was sent. I will answer to your email.</p>
+                <p class="form-error" id="f-fail" role="alert" hidden>Sending failed. Please try again in a moment.</p>
+            </form>
+        </div>
+    </section>
+    <script src="https://web3forms.com/client/script.js" async defer></script>
+    {COMMISSION_SCRIPT}"""
+
+
+def commission_pages(site, name, base):
+    if not site.get("form_key"):
+        return {}
+    return {"commissions.html": layout(
+        site, filename="commissions.html", robots="noindex, nofollow",
+        title=f"Commissions - {name} (Seviath)",
+        description="Request a custom graphic design piece or an AI-assisted app or game addon. No payment happens on this page.",
+        keywords="Seviath commissions, custom graphic design, request",
+        body=commissions_body(site))}
+
+
 def shops_body(site):
     return f"""<header class="hero">
         <h1 class="hero-name">Shops</h1>
@@ -1075,6 +1206,22 @@ main > .hero:first-child { margin-top: 14vh; }
 
 .download-btn { font-size: 18px; }
 button.proj-btn { cursor: pointer; font-family: inherit; }
+.notice { border: 1px solid var(--burgundy); border-radius: 10px; padding: 14px 18px; margin: 0 0 24px; background: rgba(140, 240, 35, 0.08); }
+.c-section { border: 1px solid rgba(140, 240, 35, 0.4); border-radius: 12px; padding: 14px 18px; margin: 0 0 14px; }
+.c-toggle { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.c-toggle small { display: block; opacity: .75; margin-top: 2px; }
+.c-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 18px; margin-top: 14px; }
+.opt { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.opt input, .c-toggle input { margin-top: 4px; accent-color: var(--burgundy); }
+.f-row { margin: 0 0 16px; display: flex; flex-direction: column; gap: 6px; }
+.f-row label { font-weight: 600; }
+.f-row input, .f-row textarea, .f-row select { background: rgba(0, 0, 0, 0.45); color: var(--ink); border: 1px solid rgba(140, 240, 35, 0.4); border-radius: 8px; padding: 10px 12px; font: inherit; }
+.f-row input:focus, .f-row textarea:focus, .f-row select:focus { outline: 2px solid var(--burgundy); }
+.form-error { color: #ff8a8a; margin: 4px 0 12px; }
+.form-ok { color: var(--burgundy-dark); font-weight: 600; margin: 12px 0 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.agree { margin: 6px 0 4px; }
+.h-captcha { margin: 14px 0; }
 .cv-email { background: none; border: 1px solid var(--burgundy); color: var(--burgundy); border-radius: 8px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
 .cv-email:hover { background: var(--burgundy); color: #0d120b; }
 
@@ -1160,6 +1307,8 @@ BUILD = hashlib.md5(b"".join(p.read_bytes() for p in (Path(__file__), PROJECTS_F
 def main():
     site = load(SITE_FILE)
     site["email"] = base64.b64decode(site.pop("email_b64")).decode("utf-8")[::-1]
+    if site.get("form_key") and ("commissions.html", "Commissions") not in NAV:
+        NAV.append(("commissions.html", "Commissions"))
     projects = load(PROJECTS_FILE).get("projects", [])
     name = site["name"]
     base = site["url"].rstrip("/")
@@ -1214,6 +1363,7 @@ def main():
                           {"@type": "ListItem", "position": 2, "name": "SeviathVRM", "url": "https://github.com/PetalsOfIron/SeviathVRM"},
                           {"@type": "ListItem", "position": 3, "name": "SeviathSEO", "url": ITCH_SEO_URL},
                           {"@type": "ListItem", "position": 4, "name": "SeviathsUsefultools", "url": f"{base}/usefultools.html"}]}}),
+        **commission_pages(site, name, base),
         "cv.html": layout(
             site, filename="cv.html",
             title=f"CV - {name} (Seviath) | Digital Artist & Designer",

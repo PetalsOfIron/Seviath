@@ -576,6 +576,9 @@ COMMISSION_SCRIPT = """<script>
     show('err-email', !mailOk); if (!mailOk) ok = false;
     show('err-name', acct.length < 2); if (acct.length < 2) ok = false;
     show('err-what', what.length < 5); if (what.length < 5) ok = false;
+    var linkRe = /(https?:\/\/|www\.|[a-z0-9-]+\.[a-z]{2,}\/)/i;
+    var hasLink = linkRe.test(acct + ' ' + what + ' ' + form.other_info.value);
+    show('err-links', hasLink); if (hasLink) ok = false;
     show('err-agree', !form.agree.checked); if (!form.agree.checked) ok = false;
     var cap = form.querySelector('[name=h-captcha-response]');
     var capOk = !!(cap && cap.value);
@@ -641,6 +644,7 @@ def commissions_body(site):
                 <p class="notice">Reference images: do not paste links here. When I answer to your email you can send your pictures by replying to my message.</p>
                 <div class="f-row"><label for="f-more">Anything else (optional)</label><textarea id="f-more" name="other_info" rows="3" maxlength="1500"></textarea></div>
                 <label class="opt agree"><input type="checkbox" id="f-agree" name="agree" required><span>I understand that no payment happens here and this is only a request.</span></label>
+                <p class="form-error" id="err-links" hidden>Please remove links from your message. For safety I do not open links; pictures can be sent after I reply.</p>
                 <p class="form-error" id="err-agree" hidden>Please confirm this.</p>
                 <div class="h-captcha" data-captcha="true"></div>
                 <p class="form-error" id="err-captcha" hidden>Please complete the check above.</p>

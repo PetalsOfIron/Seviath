@@ -399,6 +399,20 @@ def portfolio_body(site, projects):
              'graphics such as banners, overlays and emotes, as well as digital character illustration.</p>'
              '<p>She works in Adobe Photoshop, Illustrator, InDesign, After Effects and Premiere, Clip Studio Paint, Inkscape and Blender. '
              'Alongside design she is learning DevOps and has made a digital painting app (Seviathstudio) and World of Warcraft addons (SeviathsUsefultools).</p>'
+             '<h3 class="card-sub">Skills</h3>'
+             '<p><strong>Design and graphics:</strong> Photoshop, Illustrator, InDesign, Lightroom, Canva, Inkscape, Clip Studio Paint, graphic design, '
+             'logos and branding, brand kits, business cards and letterheads, social media graphics, posters, ad banners and assets, Twitch assets, '
+             'YouTube thumbnails, illustration, digital painting, vector graphics, mockups, brand guidelines, print-ready files (CMYK), design fundamentals, '
+             'photography and photo editing.</p>'
+             '<p><strong>Video and animation:</strong> Premiere, After Effects, video editing, 2D animation, Live2D Cubism, VTuber characters, VRoid textures, '
+             'animation, Blender, Unity, Unity UI, Processing.</p>'
+             '<p><strong>Marketing and web:</strong> SEO, Google Analytics, Google Ads, WordPress, Framer, website design, keyword research, product listing, '
+             'brand management, online sales, selling digital products, SEO copywriting, SEO audits, Google Search Console, social media content, '
+             'client communication, data analysis, data entry.</p>'
+             '<p><strong>Technical:</strong> Python, C# / C++ / Java basics, Git / GitHub, Jenkins (basics), terminal, Python scripting, Linux (Arch, Ubuntu), '
+             'MS Word, MS Excel, PowerPoint, AI tools.</p>'
+             '<p><strong>DevOps:</strong> DevOps, change management, value stream mapping, Kaizen, GRC, DevSecOps, target operating model, '
+             'transformational leadership, Agile.</p>'
              '</div></section>']
     lds = []
     assets = twitch_assets()
@@ -495,7 +509,7 @@ CV_PROFILE = ("Creative and detail-oriented digital artist and designer with a B
 
 CV_SKILLS = ["Adobe Photoshop", "Adobe Illustrator", "Adobe Lightroom", "Adobe InDesign", "Adobe Premiere",
              "Adobe After Effects", "Clip Studio Paint", "Inkscape", "Live2D Cubism", "Blender", "Unity", "Processing",
-             "Canva", "SEO", "WordPress", "Google Ads", "Google Analytics", "MS Word", "MS Excel", "PowerPoint"]
+             "Canva", "SEO", "WordPress", "Google Ads", "Google Analytics", "Git / GitHub", "Jenkins", "MS Word", "MS Excel", "PowerPoint"]
 
 CV_WORK = [
     ("Sales Assistant", "JYSK Linnen'n Furniture SIA", "19/08/2026 – 07/09/2026", "Rīga, Latvia",

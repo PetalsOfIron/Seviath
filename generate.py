@@ -628,7 +628,7 @@ def commissions_body(site):
     <section class="section">
         <div class="card">
             <p class="notice"><strong>No payment happens on this page.</strong> This is only a request. Tell me what you need and I will answer to the email you give here, so your email is required. We agree on price and details by email before anything starts.</p>
-            <p class="notice"><strong>Your data is not saved.</strong> This website stores nothing you type here. Your message goes straight to my email through a form service (Web3Forms) and is used only to answer you. Your email is never shown on this site.</p>
+            <p class="notice"><strong>Your data is not stored on this website.</strong> Nothing you type here is saved by this site or shown to anyone. Your message goes to my email through a form service (Web3Forms), which keeps a copy only for a short time and then deletes it. I use your email only to answer you.</p>
             <form id="commission-form" novalidate autocomplete="off">
                 <input type="hidden" name="access_key" value="{key}">
                 <input type="hidden" name="subject" value="Commission request from seviath.art">

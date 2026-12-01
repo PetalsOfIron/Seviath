@@ -88,6 +88,9 @@ def abs_url(site, href):
     return site["url"].rstrip("/") + "/" + quote(href)
 
 
+LICENSE_URL = "https://petalsofiron.gumroad.com/license"
+
+
 def section_ld(site, topic, sid, items):
     """schema.org ItemList so Google understands what each section contains."""
     elems = []
@@ -99,7 +102,11 @@ def section_ld(site, topic, sid, items):
             thing = {"@type": "VideoObject", "name": p["title"], "url": url, "contentUrl": url}
         else:
             thing = {"@type": "ImageObject", "name": p["title"], "contentUrl": url,
-                     "creator": {"@id": site["url"].rstrip("/") + "/#person"}}
+                     "creator": {"@id": site["url"].rstrip("/") + "/#person"},
+                     "creditText": "Seviath",
+                     "copyrightNotice": "(c) Seviath",
+                     "license": LICENSE_URL,
+                     "acquireLicensePage": site["url"].rstrip("/") + "/shops.html"}
         elems.append({"@type": "ListItem", "position": i, "item": thing})
     return {"@type": "ItemList", "name": f'{topic} - {site["name"]}', "itemListElement": elems}
 

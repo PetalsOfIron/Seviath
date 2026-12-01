@@ -16,6 +16,8 @@ import hashlib
 import json
 import html
 import re
+import struct
+import zlib
 from urllib.parse import quote
 from pathlib import Path
 
@@ -91,6 +93,59 @@ def abs_url(site, href):
 LICENSE_URL = "https://seviath.art/license.html"
 
 
+RIGHTS_FILES = set()
+XMP_MARK = b"seviath-rights"
+PNG_SIG = bytes([137, 80, 78, 71, 13, 10, 26, 10])
+JPG_SIG = bytes([255, 216])
+
+
+def rights_xmp(site):
+    base = site["url"].rstrip("/")
+    return (
+        '<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>'
+        '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+        '<rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" '
+        'xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/" xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" '
+        'xmlns:plus="http://ns.useplus.org/ldf/xmp/1.0/" xmlns:seviath="http://seviath.art/ns/rights/" '
+        'seviath:mark="seviath-rights" photoshop:Credit="Seviath" xmpRights:Marked="True" '
+        f'xmpRights:WebStatement="{LICENSE_URL}">'
+        '<dc:creator><rdf:Seq><rdf:li>Seviath</rdf:li></rdf:Seq></dc:creator>'
+        '<dc:rights><rdf:Alt><rdf:li xml:lang="x-default">(c) Seviath. All rights reserved.</rdf:li></rdf:Alt></dc:rights>'
+        f'<plus:Licensor><rdf:Seq><rdf:li rdf:parseType="Resource"><plus:LicensorURL>{LICENSE_URL}</plus:LicensorURL>'
+        '</rdf:li></rdf:Seq></plus:Licensor>'
+        '</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>'
+    ).encode("utf-8")
+
+
+def embed_rights(path, xmp):
+    data = path.read_bytes()
+    if XMP_MARK in data[:300000]:
+        return False
+    if data[:8] == PNG_SIG:
+        body = b"XML:com.adobe.xmp" + bytes(5) + xmp
+        chunk = struct.pack(">I", len(body)) + b"iTXt" + body + struct.pack(">I", zlib.crc32(b"iTXt" + body) & 0xffffffff)
+        end = 8 + 8 + struct.unpack(">I", data[8:12])[0] + 4
+        out = data[:end] + chunk + data[end:]
+    elif data[:2] == JPG_SIG:
+        body = b"http://ns.adobe.com/xap/1.0/" + bytes(1) + xmp
+        seg = bytes([255, 225]) + struct.pack(">H", len(body) + 2) + body
+        out = data[:2] + seg + data[2:]
+    else:
+        return False
+    path.write_bytes(out)
+    return True
+
+
+def embed_all_rights(site):
+    xmp = rights_xmp(site)
+    count = 0
+    for href in sorted(RIGHTS_FILES):
+        f = ROOT / href
+        if f.is_file() and embed_rights(f, xmp):
+            count += 1
+    print(f"Rights metadata added to {count} images")
+
+
 def section_ld(site, topic, sid, items):
     """schema.org ItemList so Google understands what each section contains."""
     elems = []
@@ -101,6 +156,7 @@ def section_ld(site, topic, sid, items):
         elif p.get("type", "image") == "video":
             thing = {"@type": "VideoObject", "name": p["title"], "url": url, "contentUrl": url}
         else:
+            RIGHTS_FILES.add(p.get("href", ""))
             thing = {"@type": "ImageObject", "name": p["title"], "contentUrl": url,
                      "creator": {"@id": site["url"].rstrip("/") + "/#person"},
                      "creditText": "Seviath",
@@ -1485,6 +1541,7 @@ def main():
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /contacts.html\nDisallow: /commissions.html\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     (ROOT / "style.css").write_text(CSS, encoding="utf-8")
+    embed_all_rights(site)
     print("Generated: sitemap.xml, robots.txt, style.css")
 
 

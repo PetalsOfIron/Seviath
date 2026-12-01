@@ -562,13 +562,6 @@ COMMISSION_SCRIPT = """<script>
   if (!form) return;
   var t0 = Date.now();
   var sent = false;
-  document.querySelectorAll('.sec-toggle').forEach(function(t){
-    t.addEventListener('change', function(){
-      var box = document.getElementById('opts-' + t.getAttribute('data-target'));
-      box.hidden = !t.checked;
-      if (!t.checked) box.querySelectorAll('input').forEach(function(i){ i.checked = false; });
-    });
-  });
   function show(id, on){ document.getElementById(id).hidden = !on; }
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
@@ -615,8 +608,8 @@ def commissions_body(site):
             f'<label class="opt"><input type="checkbox" name="asset" value="{esc(i)}"><span>{esc(i)}</span></label>' for i in items)
         sections += (
             f'<div class="c-section" data-section="{sid}">'
-            f'<label class="c-toggle"><input type="checkbox" class="sec-toggle" data-target="{sid}"><span><strong>{esc(title)}</strong><small>{esc(intro)}</small></span></label>'
-            f'<div class="c-options" id="opts-{sid}" hidden>{boxes}</div></div>')
+            f'<h3 class="c-title">{esc(title)}</h3><p class="c-intro">{esc(intro)}</p>'
+            f'<div class="c-options" id="opts-{sid}">{boxes}</div></div>')
     purposes = "".join(f'<option value="{esc(o)}">{esc(o)}</option>' for o in COMMISSION_PURPOSES)
     speeds = "".join(f'<option value="{esc(o)}">{esc(o)}</option>' for o in COMMISSION_SPEED)
     key = esc(site["form_key"])
@@ -636,7 +629,7 @@ def commissions_body(site):
                 <input type="hidden" name="selection" id="selection" value="">
                 <div class="hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
                 <h2 class="section-title">1. What do you need?</h2>
-                <p class="section-intro">Choose one or both sections, then tick exactly what you want.</p>
+                <p class="section-intro">Tick everything you need. You can choose several things from both sections.</p>
                 {sections}
                 <p class="form-error" id="err-assets" hidden>Please choose at least one thing.</p>
                 <h2 class="section-title">2. Details</h2>
@@ -1209,11 +1202,11 @@ main > .hero:first-child { margin-top: 14vh; }
 button.proj-btn { cursor: pointer; font-family: inherit; }
 .notice { border: 1px solid var(--burgundy); border-radius: 10px; padding: 14px 18px; margin: 0 0 24px; background: rgba(140, 240, 35, 0.08); }
 .c-section { border: 1px solid rgba(140, 240, 35, 0.4); border-radius: 12px; padding: 14px 18px; margin: 0 0 14px; }
-.c-toggle { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
-.c-toggle small { display: block; opacity: .75; margin-top: 2px; }
-.c-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 18px; margin-top: 14px; }
+.c-title { font-family: 'Fraunces', serif; font-size: 20px; margin: 0 0 4px; color: var(--burgundy-dark); }
+.c-intro { margin: 0 0 12px; opacity: .8; }
+.c-options { margin-top: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 18px; margin-top: 14px; }
 .opt { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
-.opt input, .c-toggle input { margin-top: 4px; accent-color: var(--burgundy); }
+.opt input { margin-top: 4px; accent-color: var(--burgundy); }
 .f-row { margin: 0 0 16px; display: flex; flex-direction: column; gap: 6px; }
 .f-row label { font-weight: 600; }
 .f-row input, .f-row textarea, .f-row select { background: rgba(0, 0, 0, 0.45); color: var(--ink); border: 1px solid rgba(140, 240, 35, 0.4); border-radius: 8px; padding: 10px 12px; font: inherit; }

@@ -451,6 +451,41 @@ def contacts_body(site):
             <div class="btn-grid">
                 <a class="proj-btn" href="mailto:{esc(site["email"])}">&#9993; {esc(site["email"])}</a>
                 <a class="proj-btn" href="{esc(site["linkedin"])}" target="_blank" rel="me noopener">LinkedIn</a>
+                <a class="proj-btn" href="https://www.etsy.com/shop/Seviath" target="_blank" rel="me noopener">Etsy shop</a>
+                <a class="proj-btn" href="https://petalsofiron.gumroad.com/" target="_blank" rel="me noopener">Gumroad shop</a>
+                <a class="proj-btn" href="https://x.com/SMadNa5" target="_blank" rel="me noopener">X (Twitter)</a>
+            </div>
+        </div>
+    </section>"""
+
+
+def shops_body(site):
+    return f"""<header class="hero">
+        <h1 class="hero-name">Shops</h1>
+        <p class="hero-tagline">Seviath &ndash; dark fantasy art &amp; design</p>
+    </header>
+
+    <section class="section">
+        <div class="card">
+            <h2 class="section-title">Where to buy my work</h2>
+            <p>Seviath is the shop name of {esc(site["name"])}. Exclusive logos, banners, wallpapers, brand kits and stream graphics,
+            each sold once as a digital download.</p>
+            <h3 class="card-sub">Gumroad &ndash; Seviath</h3>
+            <p>Graphic design assets for streamers, VTubers and brands: exclusive logos, banners, wallpapers, stream graphics, brand kits
+            and VRoid assets. Finished PNG, GIF and vector files with instant download, ready to upload to your channel.</p>
+            <div class="btn-grid">
+                <a class="proj-btn" href="https://petalsofiron.gumroad.com/" target="_blank" rel="me noopener">Open the Gumroad shop</a>
+            </div>
+            <h3 class="card-sub">Etsy &ndash; Seviath</h3>
+            <p>Dark fantasy and floral art and designs as digital downloads: exclusive banners, logos, illustrations and brand art for channels,
+            shops and social media. Each exclusive design is sold once.</p>
+            <div class="btn-grid">
+                <a class="proj-btn" href="https://www.etsy.com/shop/Seviath" target="_blank" rel="me noopener">Open the Etsy shop</a>
+            </div>
+            <h3 class="card-sub">Also find me</h3>
+            <div class="btn-grid">
+                <a class="proj-btn" href="https://x.com/SMadNa5" target="_blank" rel="me noopener">X (Twitter) &ndash; @SMadNa5</a>
+                <a class="proj-btn" href="contacts.html">Contacts</a>
             </div>
         </div>
     </section>"""
@@ -714,7 +749,7 @@ def tools_body(site):
 
 # --------------------------------------------------------------------- page
 
-NAV = [("index.html", "Portfolio"), ("contacts.html", "Contacts"), ("cv.html", "CV"), ("https://seviath.framer.website/", "Seviath Apps")]
+NAV = [("index.html", "Portfolio"), ("contacts.html", "Contacts"), ("cv.html", "CV"), ("shops.html", "Shops"), ("https://seviath.framer.website/", "Seviath Apps")]
 
 
 def layout(site, *, filename, title, description, body, keywords, extra_ld=None, og_type="website"):
@@ -740,7 +775,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
         "jobTitle": "Digital Artist, Graphic Designer & Illustrator",
         "image": image,
         "logo": f"{base}/images/seviath-logo.png",
-        "sameAs": [site["linkedin"], site["github"], "https://x.com/SMadNa5", "https://seviath.framer.website/", "https://petalsofiron.itch.io/seviathseo"],
+        "sameAs": [site["linkedin"], site["github"], "https://x.com/SMadNa5", "https://www.etsy.com/shop/Seviath", "https://petalsofiron.gumroad.com/", "https://seviath.framer.website/", "https://petalsofiron.itch.io/seviathseo"],
         "knowsAbout": ["Graphic design", "Twitch design", "Illustration", "DevOps", "Learning software development"],
     }
     graph = [person, {
@@ -1054,6 +1089,18 @@ def main():
             body=contacts_body(site),
             extra_ld={"@type": "ContactPage", "name": f"Contacts - {name}", "url": f"{base}/contacts.html",
                       "about": {"@id": f"{base}/#person"}}),
+        "shops.html": layout(
+            site, filename="shops.html",
+            title=f"Shops - {name} (Seviath) | Gumroad and Etsy",
+            description=(f"Seviath shops by {name}: exclusive dark fantasy art, logos, banners, wallpapers and brand kits on Gumroad and Etsy. "
+                         "Digital downloads, each sold once."),
+            keywords=f"Seviath, Seviath shop, Seviath Gumroad, Seviath Etsy, PetalsOfIron, {name}, dark fantasy art, exclusive banners, logos, digital download",
+            body=shops_body(site),
+            extra_ld={"@type": "CollectionPage", "name": f"Shops - {name} (Seviath)", "url": f"{base}/shops.html",
+                      "about": {"@id": f"{base}/#person"},
+                      "mainEntity": {"@type": "ItemList", "itemListElement": [
+                          {"@type": "ListItem", "position": 1, "name": "Seviath on Gumroad", "description": "Graphic design assets for streamers, VTubers and brands: exclusive logos, banners, wallpapers, stream graphics, brand kits and VRoid assets.", "url": "https://petalsofiron.gumroad.com/"},
+                          {"@type": "ListItem", "position": 2, "name": "Seviath on Etsy", "description": "Dark fantasy and floral art and designs as digital downloads: exclusive banners, logos, illustrations and brand art.", "url": "https://www.etsy.com/shop/Seviath"}]}}),
         "cv.html": layout(
             site, filename="cv.html",
             title=f"CV - {name} (Seviath) | Digital Artist & Designer",
@@ -1130,7 +1177,7 @@ def main():
         (ROOT / fname).write_text(content, encoding="utf-8")
         print(f"Generated: {fname}")
 
-    urls = [f"{base}/", f"{base}/contacts.html", f"{base}/cv.html"]
+    urls = [f"{base}/", f"{base}/contacts.html", f"{base}/cv.html", f"{base}/shops.html"]
     # image entries help Google Images find the illustrations and designs
     img_xml = "".join(
         f"    <image:image><image:loc>{esc(abs_url(site, p['href']))}</image:loc>"

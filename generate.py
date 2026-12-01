@@ -586,7 +586,7 @@ COMMISSION_SCRIPT = """<script>
     show('f-fail', false);
     if (!ok) return;
     if (form.botcheck.checked) { show('f-ok', true); sent = true; return; }
-    if (!ev.isTrusted || Date.now() - t0 < 8000) { show('f-fail', true); return; }
+    if (!ev.isTrusted || Date.now() - t0 < 8000) { document.getElementById('f-fail').textContent = 'Please wait a few seconds and press Send request again.'; show('f-fail', true); return; }
     form.selection.value = assets.join(', ');
     var data = new FormData(form);
     data.delete('asset');
@@ -595,10 +595,10 @@ COMMISSION_SCRIPT = """<script>
     fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
       .then(function(r){ return r.json(); })
       .then(function(j){
-        if (j && j.success) { sent = true; show('f-ok', true); form.reset(); }
-        else { btn.disabled = false; show('f-fail', true); }
+        if (j && j.success) { sent = true; show('f-ok', true); document.getElementById('f-ok').scrollIntoView({behavior:'smooth', block:'center'}); form.reset(); }
+        else { btn.disabled = false; document.getElementById('f-fail').textContent = 'Sending failed: ' + ((j && j.message) || 'unknown error'); show('f-fail', true); document.getElementById('f-fail').scrollIntoView({behavior:'smooth', block:'center'}); }
       })
-      .catch(function(){ btn.disabled = false; show('f-fail', true); });
+      .catch(function(e){ btn.disabled = false; document.getElementById('f-fail').textContent = 'Sending failed (network): ' + e; show('f-fail', true); document.getElementById('f-fail').scrollIntoView({behavior:'smooth', block:'center'}); });
   });
 })();
 </script>"""

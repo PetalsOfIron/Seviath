@@ -397,6 +397,18 @@ def apps_body(site):
 
     <section class="section">
         <div class="card">
+            <h2 class="section-title">SeviathVRM</h2>
+            <p>SeviathVRM turns a prompt or a picture into a rigged, textured anime character as a VRM file for VTubers: a full humanoid rig with fingers,
+            face shapes for blinking and speaking, swaying hair and clothes, and clothes and hair made from your picture. Free and open source (GPL-3.0),
+            still in development: there is no installer yet, the source is on GitHub.</p>
+            <div class="btn-grid">
+                <a class="proj-btn" href="https://github.com/PetalsOfIron/SeviathVRM" target="_blank" rel="noopener">SeviathVRM on GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="card">
             <h2 class="section-title">SeviathSEO</h2>
             <p>SeviathSEO checks a website for SEO problems, tells you what to fix, edits page titles, descriptions and code, and researches keywords.
             Free to use for Windows 10 and 11. It may not be resold, copied or redistributed.</p>
@@ -1158,17 +1170,18 @@ def main():
                           {"@type": "ListItem", "position": 2, "name": "Seviath on Etsy", "description": "Hand-drawn fantasy illustrations, exclusive gothic logos and emblems, floral channel banners, stream offline screens and Clip Studio Paint brushes.", "url": "https://www.etsy.com/shop/Seviath"}]}}),
         "apps.html": layout(
             site, filename="apps.html",
-            title=f"Apps by {name} (Seviath) - Seviathstudio, SeviathSEO, SeviathsUsefultools",
-            description=(f"Free apps by {name} (Seviath): the Seviathstudio digital painting app, the SeviathSEO website checker and the "
+            title=f"Apps by {name} (Seviath) - Seviathstudio, SeviathVRM, SeviathSEO, SeviathsUsefultools",
+            description=(f"Free apps by {name} (Seviath): the Seviathstudio digital painting app, the SeviathVRM VRM character maker, the SeviathSEO website checker and the "
                          "SeviathsUsefultools World of Warcraft addons."),
-            keywords=f"Seviath apps, Seviathstudio, SeviathSEO, SeviathsUsefultools, {name}, free apps, itch.io",
+            keywords=f"Seviath apps, Seviathstudio, SeviathVRM, SeviathSEO, SeviathsUsefultools, {name}, free apps, itch.io",
             body=apps_body(site),
             extra_ld={"@type": "CollectionPage", "name": f"Apps by {name} (Seviath)", "url": f"{base}/apps.html",
                       "about": {"@id": f"{base}/#person"},
                       "mainEntity": {"@type": "ItemList", "itemListElement": [
                           {"@type": "ListItem", "position": 1, "name": "Seviathstudio", "url": f"{base}/seviathstudio.html"},
-                          {"@type": "ListItem", "position": 2, "name": "SeviathSEO", "url": ITCH_SEO_URL},
-                          {"@type": "ListItem", "position": 3, "name": "SeviathsUsefultools", "url": f"{base}/usefultools.html"}]}}),
+                          {"@type": "ListItem", "position": 2, "name": "SeviathVRM", "url": "https://github.com/PetalsOfIron/SeviathVRM"},
+                          {"@type": "ListItem", "position": 3, "name": "SeviathSEO", "url": ITCH_SEO_URL},
+                          {"@type": "ListItem", "position": 4, "name": "SeviathsUsefultools", "url": f"{base}/usefultools.html"}]}}),
         "cv.html": layout(
             site, filename="cv.html",
             title=f"CV - {name} (Seviath) | Digital Artist & Designer",

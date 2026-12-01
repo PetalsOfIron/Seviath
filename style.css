@@ -139,6 +139,9 @@ main > .hero:first-child { margin-top: 14vh; }
 }
 
 .download-btn { font-size: 18px; }
+button.proj-btn { cursor: pointer; font-family: inherit; }
+.cv-email { background: none; border: 1px solid var(--burgundy); color: var(--burgundy); border-radius: 8px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.cv-email:hover { background: var(--burgundy); color: #0d120b; }
 
 /* a card lives inside a section panel, so it adds no second box */
 .card {

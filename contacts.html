@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contacts - Santa Madara Neilande (Seviath) | Designer &amp; Illustrator</title>
-<meta name="description" content="Contact Santa Madara Neilande (Seviath) - graphic designer, Twitch designer and illustrator. Email hidden@invalid.example or find me on LinkedIn.">
+<meta name="description" content="Contact Santa Madara Neilande (Seviath) - graphic designer, Twitch designer and illustrator. Get in touch through LinkedIn or X.">
 <meta name="keywords" content="Santa Madara Neilande, contact, hire designer, twitch designer, illustrator, LinkedIn, email">
 <meta name="author" content="Santa Madara Neilande">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d120b">
 <meta name="google-site-verification" content="-VESzpDQaNiR5GDgM3UvPcG7iRlC5MFL0xVJqkBSi84">
 <link rel="canonical" href="https://seviath.art/contacts.html">
@@ -18,18 +18,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Santa Madara Neilande">
 <meta property="og:title" content="Contacts - Santa Madara Neilande (Seviath) | Designer &amp; Illustrator">
-<meta property="og:description" content="Contact Santa Madara Neilande (Seviath) - graphic designer, Twitch designer and illustrator. Email hidden@invalid.example or find me on LinkedIn.">
+<meta property="og:description" content="Contact Santa Madara Neilande (Seviath) - graphic designer, Twitch designer and illustrator. Get in touch through LinkedIn or X.">
 <meta property="og:url" content="https://seviath.art/contacts.html">
 <meta property="og:image" content="https://seviath.art/images/petals-background.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contacts - Santa Madara Neilande (Seviath) | Designer &amp; Illustrator">
-<meta name="twitter:description" content="Contact Santa Madara Neilande (Seviath) - graphic designer, Twitch designer and illustrator. Email hidden@invalid.example or find me on LinkedIn.">
+<meta name="twitter:description" content="Contact Santa Madara Neilande (Seviath) - graphic designer, Twitch designer and illustrator. Get in touch through LinkedIn or X.">
 <meta name="twitter:image" content="https://seviath.art/images/petals-background.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,900;1,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7d89cb37">
+<link rel="stylesheet" href="style.css?v=63ac22ce">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,7 +42,6 @@
       "familyName": "Neilande",
       "nationality": "Latvian",
       "url": "https://seviath.art/",
-      "email": "mailto:hidden@invalid.example",
       "alternateName": [
         "Seviath",
         "Santa Neilande",
@@ -118,7 +117,7 @@
 </head>
 <body>
 
-    <nav class="nav" aria-label="Main"><a href="index.html?v=bf17c212">Portfolio</a><a href="contacts.html?v=bf17c212" aria-current="page">Contacts</a><a href="cv.html?v=bf17c212">CV</a><a href="shops.html?v=bf17c212">Shops</a><a href="apps.html?v=bf17c212">Apps</a></nav>
+    <nav class="nav" aria-label="Main"><a href="index.html?v=1f4642f1">Portfolio</a><a href="contacts.html?v=1f4642f1" aria-current="page">Contacts</a><a href="cv.html?v=1f4642f1">CV</a><a href="shops.html?v=1f4642f1">Shops</a><a href="apps.html?v=1f4642f1">Apps</a></nav>
 
     <main>
     <header class="hero">
@@ -135,15 +134,32 @@
             <ul class="tag-list"><li>Graphic Designer</li><li>Twitch Designer</li><li>Illustrator</li><li>Learning to Be a Developer</li></ul>
             <h3 class="card-sub">Get in touch</h3>
             <div class="btn-grid">
-                <a class="proj-btn" href="mailto:hidden@invalid.example">&#9993; hidden@invalid.example</a>
+                <button type="button" class="proj-btn email-reveal" data-e="bW9jLmxpYW1nQGVkbmFsaWVuYXJhZGFtYXRuYXM=">&#9993; Show email</button>
                 <a class="proj-btn" href="https://www.linkedin.com/in/santa-madara-neilande-9388401b6/" target="_blank" rel="me noopener">LinkedIn</a>
-                <a class="proj-btn" href="https://x.com/SMadNa5" target="_blank" rel="me noopener">X (Twitter)</a>
+                <a class="proj-btn" href="https://x.com/SMadNa5" target="_blank" rel="me noopener">X &ndash; art (@SMadNa5)</a>
+                <a class="proj-btn" href="https://x.com/SnakeSeviath" target="_blank" rel="me noopener">X &ndash; apps (@SnakeSeviath)</a>
             </div>
         </div>
     </section>
+    <script>
+(function(){
+  var t0 = Date.now();
+  document.querySelectorAll('.email-reveal').forEach(function(b){
+    b.addEventListener('click', function(ev){
+      if (!ev.isTrusted || Date.now() - t0 < 1500) return;
+      var a = atob(b.getAttribute('data-e')).split('').reverse().join('');
+      var l = document.createElement('a');
+      l.className = b.className.replace('email-reveal', '').trim();
+      l.href = 'mailto:' + a;
+      l.textContent = a;
+      b.replaceWith(l);
+    });
+  });
+})();
+</script>
     </main>
 
-    <footer class="footer">&copy; Seviath &ndash; Santa Madara Neilande &middot; <a href="contacts.html?v=bf17c212">Contacts</a></footer>
+    <footer class="footer">&copy; Seviath &ndash; Santa Madara Neilande &middot; <a href="contacts.html?v=1f4642f1">Contacts</a></footer>
 
 </body>
 </html>

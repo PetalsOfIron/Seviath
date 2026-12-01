@@ -794,12 +794,12 @@ CV_SKILL_GROUPS = [
 ]
 
 CV_WORK = [
-    ("Sales Assistant", "JYSK Linnen'n Furniture SIA", "19/08/2026 – 07/09/2026", "Rīga, Latvia",
+    ("Sales Assistant", "JYSK Linnen'n Furniture SIA", "19/08/2026 – 07/09/2026", "Latvia",
      "Served customers at the cash register, processing purchases and providing advice. Arranged products on shelves."),
-    ("Sales Assistant", "Maxima Latvija", "13/07/2026 – 23/07/2026", "Rīga, Latvia",
+    ("Sales Assistant", "Maxima Latvija", "13/07/2026 – 23/07/2026", "Latvia",
      "Monitored product expiry dates in display cabinets and ensured their proper arrangement. Sold fish and meat "
      "products according to customer orders. Also worked at the cash register, serving customers."),
-    ("Security Guard", "Mērsraga ostas pārvalde", "01/05/2023 – 10/06/2026", "Mērsrags, Latvia",
+    ("Security Guard", "Mērsraga ostas pārvalde", "01/05/2023 – 10/06/2026", "Latvia",
      "Ensured territory security at the Port of Mērsrags: worked with the Roger MT magnetic card identification "
      "system, carried out video surveillance and control at the barrier. Checked documents, vehicles and passengers. "
      "Performed patrols, monitored the territory and responded to incidents. Prepared documents, patrol logs and "
@@ -809,14 +809,14 @@ CV_WORK = [
      "Carried out SEO optimization work, wrote long-form texts in WordPress, optimized pages for Google search and "
      "created product images. Performed page data analysis and selected Google Analytics tags, as well as "
      "researched keyword demand in Google. Also gained skills in working with Google Ads."),
-    ("Sales Assistant", "SIA \"Gabriēla\"", "15/05/2022 – 20/11/2022", "Mērsrags, Latvia",
+    ("Sales Assistant", "SIA \"Gabriēla\"", "15/05/2022 – 20/11/2022", "Latvia",
      "Served customers in a wholesale store: advised on products, helped select suitable items and processed "
      "purchases. Covered the cash register during colleagues' lunch breaks, ensuring uninterrupted customer "
      "service. Monitored the sales floor orderliness and product availability."),
-    ("Leisure Attendant", "Mērsraga Invalīdu atbalsta centrs", "01/09/2021 – 28/02/2022", "Mērsrags, Latvia",
+    ("Leisure Attendant", "Mērsraga Invalīdu atbalsta centrs", "01/09/2021 – 28/02/2022", "Latvia",
      "Prepared and organized documents and received payments for the centre's services. Provided administrative "
      "support for the centre's daily operations."),
-    ("Visual Arts Teacher", "Mersraga Mūzikas un mākslas skola", "01/10/2019 – 31/05/2020", "Mērsrags, Latvia",
+    ("Visual Arts Teacher", "Mersraga Mūzikas un mākslas skola", "01/10/2019 – 31/05/2020", "Latvia",
      "Taught children drawing, providing learning materials and explaining various drawing techniques and styles. "
      "Evaluated students' work according to their skill level. During the teaching period, students learned "
      "perspective and anatomy. During this time I also acquired in-depth drawing techniques, which later served as "
@@ -825,14 +825,14 @@ CV_WORK = [
 
 CV_EDU = [
     ("DevOps Mastery (specialization)", "Coursera, courses by KodeKloud",
-     "03/11/2026 – present", "Remote, Rīga, Latvia",
+     "03/11/2026 – present", "Remote, Latvia",
      ["DevOps Prerequisite Course (completed 06/11/2026)", "Git Basics for DevOps (completed 22/11/2026)",
       "Jenkins for Beginners (completed 28/11/2026)", "Docker Basics for DevOps (in progress)",
       "Kubernetes Basics for DevOps (in progress)", "Ansible for the Absolute Beginners (in progress)",
       "Terraform for the Absolute Beginner with Hands-on Labs (in progress)", "Python for the Absolute Beginner (in progress)"],
      "coursera.org/organizations/latviannva/specializations/devops-mastery", None),
     ("DevOps Implementation and Change Management: Theory and Practice", "Vidzeme University of Applied Sciences (lifelong learning project)",
-     "01/09/2026 – 29/10/2026", "Remote, Rīga, Latvia",
+     "01/09/2026 – 29/10/2026", "Remote, Latvia",
      ["Modern definitions of DevOps and how they have evolved", "Benefits of DevOps for organizational efficiency",
       "Transformational leadership approaches in DevOps implementation", "Letting go of established ways of thinking (unlearning)",
       "Psychological safety and neuroscience insights in the context of change", "Ways of thinking, mental models and cognitive biases",

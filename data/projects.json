@@ -26,6 +26,12 @@
    "href": "https://github.com/PetalsOfIron/seviathstudio"
   },
   {
+   "title": "SeviathVRM",
+   "section": "programming",
+   "type": "image",
+   "href": "https://github.com/PetalsOfIron/SeviathVRM"
+  },
+  {
    "title": "SeviathSEO",
    "section": "programming",
    "type": "image",
@@ -212,7 +218,7 @@
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Banner/FloralWallpaper.png"
   },
-   {
+  {
    "title": "FloralPanels",
    "section": "twitch",
    "group": "Panels",
@@ -247,7 +253,7 @@
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Logo/Swordclaws.png"
   },
-   {
+  {
    "title": "Swords Rose and claws logo",
    "section": "twitch",
    "group": "Logos",
@@ -303,7 +309,7 @@
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Banner/Snake and rosesgreen.png"
   },
-   {
+  {
    "title": "Skull and chains Wallpaper",
    "section": "twitch",
    "group": "Banners",
@@ -338,7 +344,7 @@
    "type": "image",
    "href": "images/design/Otherdesigns/TWITTERBANNER/Sleepingfox.png"
   },
-   {
+  {
    "title": "SEVIATH Banner",
    "section": "design",
    "group": "Twitter banner",
@@ -352,6 +358,5 @@
    "type": "image",
    "href": "images/design/Otherdesigns/logo/Seviathlogo1.png"
   }
-
  ]
 }

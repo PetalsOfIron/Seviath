@@ -800,7 +800,7 @@ CV_WORK = [
      "Monitored product expiry dates in display cabinets and ensured their proper arrangement. Sold fish and meat "
      "products according to customer orders. Also worked at the cash register, serving customers."),
     ("Security Guard", "Ostas pārvalde", "01/05/2023 – 10/06/2026", "Latvia",
-     "Ensured territory security at the the port: worked with the Roger MT magnetic card identification "
+     "Ensured territory security at the port: worked with the Roger MT magnetic card identification "
      "system, carried out video surveillance and control at the barrier. Checked documents, vehicles and passengers. "
      "Performed patrols, monitored the territory and responded to incidents. Prepared documents, patrol logs and "
      "headcounts in Excel. Maintained confidentiality, communicated with people and resolved tense situations "
@@ -855,7 +855,7 @@ CV_EDU = [
       "Adobe Premiere", "Canva", "Inkscape", "Clip Studio Paint", "Graphic design, design layout", "Video creation",
       "Photography and photo editing"],
      "Level in EQF: 6", ("Liepaja-University-Bachelor-Diploma.pdf", "Open diploma")),
-    ("Digital Media Practitioner", "Baltijas Datoru Akadēmija", "08/09/2020 – 17/11/2020", "Rīga, Latvia",
+    ("Digital Media Practitioner", "Baltijas Datoru Akadēmija", "08/09/2020 – 17/11/2020", "Latvia",
      ["SEO and marketing", "Google Analytics", "Google Ads", "WordPress", "Design layout structure and sizes"],
      "Level in EQF: 3", ("Digital-Media-Practitioner-Certificate-BDA.pdf", "Open certificate")),
     ("High School", "Vidusskola", "01/09/2004 – 31/12/2016", "Latvia", "", "Level in EQF: 4", None),

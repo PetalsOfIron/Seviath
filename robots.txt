@@ -1,6 +1,91 @@
+User-agent: GPTBot
+Disallow: /files/
+
+User-agent: ChatGPT-User
+Disallow: /files/
+
+User-agent: OAI-SearchBot
+Disallow: /files/
+
+User-agent: ClaudeBot
+Disallow: /files/
+
+User-agent: Claude-Web
+Disallow: /files/
+
+User-agent: anthropic-ai
+Disallow: /files/
+
+User-agent: CCBot
+Disallow: /files/
+
+User-agent: Google-Extended
+Disallow: /files/
+
+User-agent: PerplexityBot
+Disallow: /files/
+
+User-agent: Perplexity-User
+Disallow: /files/
+
+User-agent: Bytespider
+Disallow: /files/
+
+User-agent: Applebot-Extended
+Disallow: /files/
+
+User-agent: Amazonbot
+Disallow: /files/
+
+User-agent: cohere-ai
+Disallow: /files/
+
+User-agent: Meta-ExternalAgent
+Disallow: /files/
+
+User-agent: Meta-ExternalFetcher
+Disallow: /files/
+
+User-agent: FacebookBot
+Disallow: /files/
+
+User-agent: Diffbot
+Disallow: /files/
+
+User-agent: ImagesiftBot
+Disallow: /files/
+
+User-agent: Omgilibot
+Disallow: /files/
+
+User-agent: YouBot
+Disallow: /files/
+
+User-agent: DuckAssistBot
+Disallow: /files/
+
+User-agent: MistralAI-User
+Disallow: /files/
+
+User-agent: PetalBot
+Disallow: /files/
+
+User-agent: Timpibot
+Disallow: /files/
+
+User-agent: AI2Bot
+Disallow: /files/
+
+User-agent: Ai2Bot-Dolma
+Disallow: /files/
+
+User-agent: Webzio
+Disallow: /files/
+
 User-agent: *
 Allow: /
 Disallow: /contacts.html
 Disallow: /commissions.html
+Disallow: /files/certificates/
 
 Sitemap: https://seviath.art/sitemap.xml

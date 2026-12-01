@@ -536,9 +536,23 @@ CV_PROFILE = ("Creative and detail-oriented digital artist and designer with a B
               "streaming-design portfolio and brand kits. Reliable, quick to learn and comfortable working both "
               "independently and with people.")
 
-CV_SKILLS = ["Adobe Photoshop", "Adobe Illustrator", "Adobe Lightroom", "Adobe InDesign", "Adobe Premiere",
-             "Adobe After Effects", "Clip Studio Paint", "Inkscape", "Live2D Cubism", "Blender", "Unity", "Processing",
-             "Canva", "SEO", "WordPress", "Google Ads", "Google Analytics", "Git / GitHub", "Jenkins", "MS Word", "MS Excel", "PowerPoint"]
+CV_SKILL_GROUPS = [
+    ("Design and graphics", ["Photoshop", "Illustrator", "InDesign", "Lightroom", "Canva", "Inkscape", "Clip Studio Paint", "Graphic design",
+                             "Logos and branding", "Brand kits", "Business cards and letterheads", "Social media graphics", "Posters",
+                             "Ad banners and assets", "Twitch assets", "YouTube thumbnails", "Illustration", "Digital painting",
+                             "Vector graphics", "Mockups", "Brand guidelines", "Print-ready files (CMYK)", "Design fundamentals",
+                             "Photography and photo editing"]),
+    ("Video and animation", ["Premiere", "After Effects", "Video editing", "2D animation", "Live2D Cubism", "VTuber characters",
+                             "VRoid textures", "Animation", "Blender", "Unity", "Unity UI", "Processing"]),
+    ("Marketing and web", ["SEO", "Google Analytics", "Google Ads", "WordPress", "Framer", "Website design", "Keyword research",
+                           "Product listing", "Brand management", "Online sales", "Selling digital products", "SEO copywriting",
+                           "SEO audits", "Google Search Console", "Social media content", "Client communication", "Data analysis",
+                           "Data entry"]),
+    ("Technical", ["Python", "C# / C++ / Java basics", "Git / GitHub", "Jenkins (basics)", "Terminal", "Python scripting",
+                   "Linux (Arch, Ubuntu)", "MS Word", "MS Excel", "PowerPoint", "AI tools"]),
+    ("DevOps", ["DevOps", "Change management", "Value stream mapping", "Kaizen", "GRC", "DevSecOps", "Target operating model",
+                "Transformational leadership", "Agile"]),
+]
 
 CV_WORK = [
     ("Sales Assistant", "JYSK Linnen'n Furniture SIA", "19/08/2026 – 07/09/2026", "Rīga, Latvia",
@@ -637,7 +651,7 @@ def cv_entry(title, org, dates, place, text="", extra="", link=None):
 
 
 def cv_body(site):
-    skills = "".join(f"<li>{esc(s)}</li>" for s in CV_SKILLS)
+    skills = "".join(f'<h3 class="card-sub">{esc(t)}</h3><ul class="tag-list">' + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>" for t, items in CV_SKILL_GROUPS)
     work = "".join(cv_entry(t, o, d, p, x) for t, o, d, p, x in CV_WORK)
     edu = "".join(cv_entry(*e) for e in CV_EDU)
     projects = "".join(f"<li><strong>{esc(n)}</strong> – {esc(t)}</li>" for n, t in CV_PROJECTS)
@@ -680,7 +694,7 @@ def cv_body(site):
     <section class="section">
         <h2 class="section-title">Skills</h2>
         <div class="card">
-            <ul class="tag-list">{skills}</ul>
+            {skills}
             <h3 class="card-sub">Interests</h3>
             <p>Digital painting, game and addon development, streaming design, 3D and photography.</p>
         </div>

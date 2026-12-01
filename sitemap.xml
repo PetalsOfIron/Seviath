@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://petalsofiron.github.io/Seviath/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://petalsofiron.github.io/Seviath/images/elven.png</image:loc><image:title>Elfen lady illustration</image:title></image:image>
     <image:image><image:loc>https://petalsofiron.github.io/Seviath/images/redhead1.png</image:loc><image:title>Red head illustration</image:title></image:image>
     <image:image><image:loc>https://petalsofiron.github.io/Seviath/images/bottlepirate.png</image:loc><image:title>Pirate illustration</image:title></image:image>
@@ -38,6 +38,7 @@
     <image:image><image:loc>https://petalsofiron.github.io/Seviath/images/twitch/OtherDesignWorks/Banner/Skullblue.png</image:loc><image:title>Skull and chains Wallpaper</image:title></image:image>
     <image:image><image:loc>https://petalsofiron.github.io/Seviath/images/Illustration/Monster.png</image:loc><image:title>Monster</image:title></image:image>
     <image:image><image:loc>https://petalsofiron.github.io/Seviath/images/Illustration/girl.png</image:loc><image:title>Elf warrior</image:title></image:image>
+    <image:image><image:loc>https://petalsofiron.github.io/Seviath/images/design/Otherdesigns/TWITTERBANNER/FOX%20BANNER1500.png</image:loc><image:title>FOX banner</image:title></image:image>
     <image:image><image:loc>https://petalsofiron.github.io/Seviath/images/twitch/Lavender/Panels/PanelsLavender.png</image:loc><image:title>PanelsLavender - Twitch design</image:title></image:image>
     <image:image><image:loc>https://petalsofiron.github.io/Seviath/images/twitch/Rose/Panels/ROSEPanels.png</image:loc><image:title>Rosepanels - Twitch design</image:title></image:image>
     <image:image><image:loc>https://petalsofiron.github.io/Seviath/images/twitch/Lavender/Screens/lavender_starting_soon.png</image:loc><image:title>Starting soon - Twitch design</image:title></image:image>
@@ -111,10 +112,10 @@
   </url>
   <url>
     <loc>https://petalsofiron.github.io/Seviath/contacts.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://petalsofiron.github.io/Seviath/cv.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>

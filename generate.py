@@ -374,18 +374,47 @@ def render_design_gallery(assets):
     return "\n".join(parts)
 
 
-APPS_URL = "https://seviath.framer.website/"
-APPS_SECTION = (
-    '<section class="section" id="apps" aria-labelledby="apps-title">'
-    '<h2 class="section-title" id="apps-title">Seviath Apps</h2>'
-    '<p class="section-intro">Free applications made by Seviath: World of Warcraft addons, a digital painting studio in development and more on the way.</p>'
-    '<div class="card">'
-    '<p><strong>Seviath Labs</strong> is the home of my applications. Every new app is added to one page with its download and details.</p>'
-    '<div class="btn-grid">'
-    f'<a class="proj-btn" href="{APPS_URL}" target="_blank" rel="noopener">Open Seviath Labs &ndash; all apps</a>'
-    '<a class="proj-btn" href="seviathstudio.html">Seviathstudio &ndash; digital painting app (in development)</a>'
-    '<a class="proj-btn" href="usefultools.html">SeviathsUsefultools &ndash; WoW addons</a>'
-    '</div></div></section>')
+ITCH_SEO_URL = "https://petalsofiron.itch.io/seviathseo"
+
+
+def apps_body(site):
+    return f"""<header class="hero">
+        <h1 class="hero-name">Apps</h1>
+        <p class="hero-tagline">Free apps by Seviath &ndash; Santa Madara Neilande</p>
+    </header>
+
+    <section class="section">
+        <div class="card">
+            <h2 class="section-title">Seviathstudio</h2>
+            <p>A digital painting and illustration studio written in Rust, for artists who want deep control over their brushes: brush designer,
+            gradient and textured brushes, layers with blend modes, selections and vector node editing, a sub view with references and navigator,
+            a session recorder that exports your painting process to MP4, and pressure-pen tablet support. Free and open source, still in development.</p>
+            <div class="btn-grid">
+                <a class="proj-btn" href="seviathstudio.html">Seviathstudio &ndash; details and download</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="card">
+            <h2 class="section-title">SeviathSEO</h2>
+            <p>SeviathSEO checks a website for SEO problems, tells you what to fix, edits page titles, descriptions and code, and researches keywords.
+            Free to use for Windows 10 and 11. It may not be resold, copied or redistributed.</p>
+            <div class="btn-grid">
+                <a class="proj-btn" href="{ITCH_SEO_URL}" target="_blank" rel="noopener">SeviathSEO on itch.io</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="card">
+            <h2 class="section-title">SeviathsUsefultools</h2>
+            <p>Free World of Warcraft addons with farming, codex, dungeon and raid and guild tools, for Retail (Midnight) and WoW Forever.</p>
+            <div class="btn-grid">
+                <a class="proj-btn" href="usefultools.html">SeviathsUsefultools &ndash; details and download</a>
+            </div>
+        </div>
+    </section>"""
 
 
 def portfolio_body(site, projects):
@@ -757,7 +786,7 @@ def tools_body(site):
 
 # --------------------------------------------------------------------- page
 
-NAV = [("index.html", "Portfolio"), ("contacts.html", "Contacts"), ("cv.html", "CV"), ("shops.html", "Shops"), ("https://seviath.framer.website/", "Seviath Apps")]
+NAV = [("index.html", "Portfolio"), ("contacts.html", "Contacts"), ("cv.html", "CV"), ("shops.html", "Shops"), ("apps.html", "Apps")]
 
 
 def layout(site, *, filename, title, description, body, keywords, extra_ld=None, og_type="website"):
@@ -783,7 +812,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
         "jobTitle": "Digital Artist, Graphic Designer & Illustrator",
         "image": image,
         "logo": f"{base}/images/seviath-logo.png",
-        "sameAs": [site["linkedin"], site["github"], "https://petalsofiron.github.io/Seviath/", "https://x.com/SMadNa5", "https://www.etsy.com/shop/Seviath", "https://petalsofiron.gumroad.com/", "https://seviath.framer.website/", "https://petalsofiron.itch.io/seviathseo"],
+        "sameAs": [site["linkedin"], site["github"], "https://petalsofiron.github.io/Seviath/", "https://x.com/SMadNa5", "https://www.etsy.com/shop/Seviath", "https://petalsofiron.gumroad.com/", "https://petalsofiron.itch.io/seviathseo"],
         "knowsAbout": ["Graphic design", "Twitch design", "Illustration", "DevOps", "Learning software development"],
     }
     graph = [person, {
@@ -1113,6 +1142,19 @@ def main():
                       "mainEntity": {"@type": "ItemList", "itemListElement": [
                           {"@type": "ListItem", "position": 1, "name": "Seviath on Gumroad", "description": "Exclusive logo packs, banners and wallpapers, Twitch panels, overlays and stream screens, VRoid Studio assets and models, and Clip Studio Paint gouache brushes.", "url": "https://petalsofiron.gumroad.com/"},
                           {"@type": "ListItem", "position": 2, "name": "Seviath on Etsy", "description": "Hand-drawn fantasy illustrations, exclusive gothic logos and emblems, floral channel banners, stream offline screens and Clip Studio Paint brushes.", "url": "https://www.etsy.com/shop/Seviath"}]}}),
+        "apps.html": layout(
+            site, filename="apps.html",
+            title=f"Apps by {name} (Seviath) - Seviathstudio, SeviathSEO, SeviathsUsefultools",
+            description=(f"Free apps by {name} (Seviath): the Seviathstudio digital painting app, the SeviathSEO website checker and the "
+                         "SeviathsUsefultools World of Warcraft addons."),
+            keywords=f"Seviath apps, Seviathstudio, SeviathSEO, SeviathsUsefultools, {name}, free apps, itch.io",
+            body=apps_body(site),
+            extra_ld={"@type": "CollectionPage", "name": f"Apps by {name} (Seviath)", "url": f"{base}/apps.html",
+                      "about": {"@id": f"{base}/#person"},
+                      "mainEntity": {"@type": "ItemList", "itemListElement": [
+                          {"@type": "ListItem", "position": 1, "name": "Seviathstudio", "url": f"{base}/seviathstudio.html"},
+                          {"@type": "ListItem", "position": 2, "name": "SeviathSEO", "url": ITCH_SEO_URL},
+                          {"@type": "ListItem", "position": 3, "name": "SeviathsUsefultools", "url": f"{base}/usefultools.html"}]}}),
         "cv.html": layout(
             site, filename="cv.html",
             title=f"CV - {name} (Seviath) | Digital Artist & Designer",
@@ -1176,20 +1218,11 @@ def main():
 <body><a href="index.html">Portfolio</a></body></html>
 """,
     }
-    framer = "https://seviath.framer.website/"
-    for old, label in (("usefultools.html", "SeviathsUsefultools"), ("seviathstudio.html", "Seviathstudio")):
-        pages[old] = f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><title>{label} - moved to Seviath Labs</title>
-<link rel="canonical" href="{framer}"><meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url={framer}"></head>
-<body><p>{label} now lives on the <a href="{framer}">Seviath Labs apps page</a>.</p>
-<script>location.replace("{framer}");</script></body></html>
-"""
     for fname, content in pages.items():
         (ROOT / fname).write_text(content, encoding="utf-8")
         print(f"Generated: {fname}")
 
-    urls = [f"{base}/", f"{base}/contacts.html", f"{base}/cv.html", f"{base}/shops.html"]
+    urls = [f"{base}/", f"{base}/contacts.html", f"{base}/cv.html", f"{base}/shops.html", f"{base}/apps.html", f"{base}/seviathstudio.html", f"{base}/usefultools.html"]
     # image entries help Google Images find the illustrations and designs
     img_xml = "".join(
         f"    <image:image><image:loc>{esc(abs_url(site, p['href']))}</image:loc>"

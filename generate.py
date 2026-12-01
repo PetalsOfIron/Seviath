@@ -976,7 +976,7 @@ NAV = [("index.html", "Portfolio"), ("contacts.html", "Contacts"), ("cv.html", "
 def layout(site, *, filename, title, description, body, keywords, extra_ld=None, og_type="website", robots="index, follow, max-image-preview:large"):
     base = site["url"].rstrip("/")
     url = f"{base}/" if filename == "index.html" else f"{base}/{filename}"
-    image = f"{base}/images/petals-background.png"
+    image = f"{base}/images/seviath-logo.png"
     nav = "".join(
         (f'<a href="{f}" target="_blank" rel="noopener">{esc(n)}</a>' if f.startswith("http")
          else f'<a href="{f}?v={BUILD}"' + (' aria-current="page"' if f == filename else "") + f'>{esc(n)}</a>')

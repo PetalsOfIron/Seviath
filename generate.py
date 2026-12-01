@@ -794,11 +794,6 @@ CV_SKILL_GROUPS = [
 ]
 
 CV_WORK = [
-    ("Sales Assistant", "JYSK Linnen'n Furniture SIA", "19/08/2026 – 07/09/2026", "Latvia",
-     "Served customers at the cash register, processing purchases and providing advice. Arranged products on shelves."),
-    ("Sales Assistant", "Maxima Latvija", "13/07/2026 – 23/07/2026", "Latvia",
-     "Monitored product expiry dates in display cabinets and ensured their proper arrangement. Sold fish and meat "
-     "products according to customer orders. Also worked at the cash register, serving customers."),
     ("Security Guard", "Ostas pārvalde", "01/05/2023 – 10/06/2026", "Latvia",
      "Ensured territory security at the port: worked with the Roger MT magnetic card identification "
      "system, carried out video surveillance and control at the barrier. Checked documents, vehicles and passengers. "

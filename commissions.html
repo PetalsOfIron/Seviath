@@ -109,7 +109,7 @@
 </head>
 <body>
 
-    <nav class="nav" aria-label="Main"><a href="index.html?v=046373d5">Portfolio</a><a href="contacts.html?v=046373d5">Contacts</a><a href="cv.html?v=046373d5">CV</a><a href="shops.html?v=046373d5">Shops</a><a href="apps.html?v=046373d5">Apps</a><a href="commissions.html?v=046373d5" aria-current="page">Commissions</a></nav>
+    <nav class="nav" aria-label="Main"><a href="index.html?v=33981623">Portfolio</a><a href="contacts.html?v=33981623">Contacts</a><a href="cv.html?v=33981623">CV</a><a href="shops.html?v=33981623">Shops</a><a href="apps.html?v=33981623">Apps</a><a href="commissions.html?v=33981623" aria-current="page">Commissions</a></nav>
 
     <main>
     <header class="hero">
@@ -181,7 +181,7 @@
     show('f-fail', false);
     if (!ok) return;
     if (form.botcheck.checked) { show('f-ok', true); sent = true; return; }
-    if (!ev.isTrusted || Date.now() - t0 < 8000) { show('f-fail', true); return; }
+    if (!ev.isTrusted || Date.now() - t0 < 8000) { document.getElementById('f-fail').textContent = 'Please wait a few seconds and press Send request again.'; show('f-fail', true); return; }
     form.selection.value = assets.join(', ');
     var data = new FormData(form);
     data.delete('asset');
@@ -190,16 +190,16 @@
     fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
       .then(function(r){ return r.json(); })
       .then(function(j){
-        if (j && j.success) { sent = true; show('f-ok', true); form.reset(); }
-        else { btn.disabled = false; show('f-fail', true); }
+        if (j && j.success) { sent = true; show('f-ok', true); document.getElementById('f-ok').scrollIntoView({behavior:'smooth', block:'center'}); form.reset(); }
+        else { btn.disabled = false; document.getElementById('f-fail').textContent = 'Sending failed: ' + ((j && j.message) || 'unknown error'); show('f-fail', true); document.getElementById('f-fail').scrollIntoView({behavior:'smooth', block:'center'}); }
       })
-      .catch(function(){ btn.disabled = false; show('f-fail', true); });
+      .catch(function(e){ btn.disabled = false; document.getElementById('f-fail').textContent = 'Sending failed (network): ' + e; show('f-fail', true); document.getElementById('f-fail').scrollIntoView({behavior:'smooth', block:'center'}); });
   });
 })();
 </script>
     </main>
 
-    <footer class="footer">&copy; Seviath &ndash; Santa Madara Neilande &middot; <a href="contacts.html?v=046373d5">Contacts</a></footer>
+    <footer class="footer">&copy; Seviath &ndash; Santa Madara Neilande &middot; <a href="contacts.html?v=33981623">Contacts</a></footer>
 
 </body>
 </html>

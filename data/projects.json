@@ -337,6 +337,21 @@
    "group": "Twitter banner",
    "type": "image",
    "href": "images/design/Otherdesigns/TWITTERBANNER/Sleepingfox.png"
+  },
+   {
+   "title": "SEVIATH Banner",
+   "section": "design",
+   "group": "Twitter banner",
+   "type": "image",
+   "href": "images/design/Otherdesigns/TWITTERBANNER/SEVIATH.png"
+  },
+  {
+   "title": "SEVIATH LOGO",
+   "section": "design",
+   "group": "Logos",
+   "type": "image",
+   "href": "images/design/Otherdesigns/logo/Seviathlogo.png"
   }
+
  ]
 }

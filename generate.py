@@ -451,9 +451,6 @@ def contacts_body(site):
             <div class="btn-grid">
                 <a class="proj-btn" href="mailto:{esc(site["email"])}">&#9993; {esc(site["email"])}</a>
                 <a class="proj-btn" href="{esc(site["linkedin"])}" target="_blank" rel="me noopener">LinkedIn</a>
-                <a class="proj-btn" href="https://www.etsy.com/shop/Seviath" target="_blank" rel="me noopener">Etsy shop</a>
-                <a class="proj-btn" href="https://petalsofiron.gumroad.com/" target="_blank" rel="me noopener">Gumroad shop</a>
-                <a class="proj-btn" href="https://x.com/SMadNa5" target="_blank" rel="me noopener">X (Twitter)</a>
             </div>
         </div>
     </section>"""
@@ -471,22 +468,18 @@ def shops_body(site):
             <p>Seviath is the shop name of {esc(site["name"])}. Exclusive logos, banners, wallpapers, brand kits and stream graphics,
             each sold once as a digital download.</p>
             <h3 class="card-sub">Gumroad &ndash; Seviath</h3>
-            <p>Graphic design assets for streamers, VTubers and brands: exclusive logos, banners, wallpapers, stream graphics, brand kits
-            and VRoid assets. Finished PNG, GIF and vector files with instant download, ready to upload to your channel.</p>
+            <p>Exclusive logo packs, banners and wallpapers (gothic roses, skulls, swords, foxes), Twitch panels, overlays and stream screens,
+            VRoid Studio assets and models, and 30 matte gouache brushes for Clip Studio Paint. Most designs are sold once as a digital download.</p>
             <div class="btn-grid">
                 <a class="proj-btn" href="https://petalsofiron.gumroad.com/" target="_blank" rel="me noopener">Open the Gumroad shop</a>
             </div>
             <h3 class="card-sub">Etsy &ndash; Seviath</h3>
-            <p>Dark fantasy and floral art and designs as digital downloads: exclusive banners, logos, illustrations and brand art for channels,
-            shops and social media. Each exclusive design is sold once.</p>
+            <p>Hand-drawn fantasy illustrations (an elf warrior girl, a monster), exclusive gothic logos and emblems with vector SVG and PNG files,
+            floral channel banners, stream offline screens and Clip Studio Paint brushes. Each exclusive design is sold once.</p>
             <div class="btn-grid">
                 <a class="proj-btn" href="https://www.etsy.com/shop/Seviath" target="_blank" rel="me noopener">Open the Etsy shop</a>
             </div>
-            <h3 class="card-sub">Also find me</h3>
-            <div class="btn-grid">
-                <a class="proj-btn" href="https://x.com/SMadNa5" target="_blank" rel="me noopener">X (Twitter) &ndash; @SMadNa5</a>
-                <a class="proj-btn" href="contacts.html">Contacts</a>
-            </div>
+        </div>
         </div>
     </section>"""
 
@@ -1099,8 +1092,8 @@ def main():
             extra_ld={"@type": "CollectionPage", "name": f"Shops - {name} (Seviath)", "url": f"{base}/shops.html",
                       "about": {"@id": f"{base}/#person"},
                       "mainEntity": {"@type": "ItemList", "itemListElement": [
-                          {"@type": "ListItem", "position": 1, "name": "Seviath on Gumroad", "description": "Graphic design assets for streamers, VTubers and brands: exclusive logos, banners, wallpapers, stream graphics, brand kits and VRoid assets.", "url": "https://petalsofiron.gumroad.com/"},
-                          {"@type": "ListItem", "position": 2, "name": "Seviath on Etsy", "description": "Dark fantasy and floral art and designs as digital downloads: exclusive banners, logos, illustrations and brand art.", "url": "https://www.etsy.com/shop/Seviath"}]}}),
+                          {"@type": "ListItem", "position": 1, "name": "Seviath on Gumroad", "description": "Exclusive logo packs, banners and wallpapers, Twitch panels, overlays and stream screens, VRoid Studio assets and models, and Clip Studio Paint gouache brushes.", "url": "https://petalsofiron.gumroad.com/"},
+                          {"@type": "ListItem", "position": 2, "name": "Seviath on Etsy", "description": "Hand-drawn fantasy illustrations, exclusive gothic logos and emblems, floral channel banners, stream offline screens and Clip Studio Paint brushes.", "url": "https://www.etsy.com/shop/Seviath"}]}}),
         "cv.html": layout(
             site, filename="cv.html",
             title=f"CV - {name} (Seviath) | Digital Artist & Designer",

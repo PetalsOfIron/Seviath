@@ -544,7 +544,7 @@ def contacts_body(site):
 COMMISSION_SECTIONS = [
     ("design", "Graphic design assets", "Logos, banners, stream graphics, brand kits and more", [
         "Logo", "Channel banner (Twitch, YouTube, X)", "Twitch panels", "Stream screens (starting soon, be right back, offline)",
-        "Stream overlay and alerts", "Emotes and badges", "Brand kit (logo, colors, fonts, stationery)", "Business cards and letterheads",
+        "Stream overlay and alerts", "Emotes and badges", "Brand kit (logo, colors, fonts, stationery)", "Brand book (full brand guidelines)", "Business cards and letterheads",
         "Poster or flyer", "Brochure or menu", "YouTube thumbnails", "Social media graphics", "Wallpaper", "Character illustration",
         "VTuber character design (layered files)", "VRoid textures or items", "Clip Studio brushes", "Mockups",
         "Something else in graphic design"]),

@@ -1080,6 +1080,11 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
 <meta name="description" content="{esc(description)}">
 <meta name="keywords" content="{esc(keywords)}">
 <meta name="author" content="{esc(site["name"])}">
+<meta name="copyright" content="(c) Seviath. All rights reserved.">
+<meta name="rights" content="(c) Seviath. All rights reserved.">
+<meta name="dcterms.rightsHolder" content="Seviath">
+<meta name="dcterms.license" content="{LICENSE_URL}">
+<link rel="license" href="license.html">
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#0d120b">
 <meta name="google-site-verification" content="-VESzpDQaNiR5GDgM3UvPcG7iRlC5MFL0xVJqkBSi84">

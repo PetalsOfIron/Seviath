@@ -743,7 +743,8 @@ def license_body(site):
             <h3 class="card-sub">You may</h3>
             <p>View the website and link to it.</p>
             <h3 class="card-sub">You may not, without written permission</h3>
-            <p>Copy, download for reuse, reproduce, republish or redistribute any material; modify, trace, remix or create derivative works; use it commercially or
+            <p>Copy the page texts, the code files (HTML, CSS, scripts and data files), the certificates and diplomas, or the look of this website (its design, layout, style,
+            colors, fonts and arrangement). Also: copy, download for reuse, reproduce, republish or redistribute any other material; modify, trace, remix or create derivative works; use it commercially or
             non-commercially, including in products, shops, streams, channels, social media, advertising or portfolios; sell, sublicense or share it; or use it to train,
             fine-tune or evaluate machine learning or AI models, or let automated systems collect it.</p>
             <h3 class="card-sub">Exceptions</h3>

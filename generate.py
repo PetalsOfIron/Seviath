@@ -99,7 +99,7 @@ def yt_id(href):
 def video_thing(site, p):
     vid = yt_id(p.get("href", ""))
     return {"@type": "VideoObject", "name": p["title"],
-            "description": f'{p["title"]} - a video by Seviath.',
+            "description": p.get("description") or f'{p["title"]} - a video by Seviath.',
             "thumbnailUrl": [f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg", f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"],
             "uploadDate": p.get("uploadDate", ""), "duration": p.get("duration", ""),
             "embedUrl": f"https://www.youtube.com/embed/{vid}", "contentUrl": p["href"],
@@ -112,7 +112,7 @@ def videos_body(site, videos):
         f"""            <div class="card">
                 <h2 class="section-title">{esc(v["title"])}</h2>
                 <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{yt_id(v["href"])}" title="{esc(v["title"])}" loading="lazy" allowfullscreen></iframe></div>
-                <p>{esc(v["title"])} &ndash; a video by Seviath.</p>
+                <p>{esc(v.get("description") or v["title"] + " - a video by Seviath.")}</p>
             </div>""" for v in videos)
     return f"""<header class="hero">
         <h1 class="hero-name">Videos</h1>

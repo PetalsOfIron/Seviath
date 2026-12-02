@@ -53,9 +53,7 @@ def render_section(projects, section_id):
 SECTIONS = [
     ("programming", "Programming", "programming-grid"),
     ("design", "Design", "design-grid"),
-    ("twitch", "Twitch Design", "twitch-grid"),
     ("illustration", "Illustration", "illustration-grid", "image"),
-    ("video", "Video", "video-grid"),
 ]
 
 
@@ -63,10 +61,8 @@ SECTION_INFO = {
     "programming-grid": ("Programming & DevOps projects",
         "Software and DevOps projects by Santa Madara Neilande: World of Warcraft addons, a digital painting app, "
         "provisioning scripts and CI demos on GitHub."),
-    "design-grid": ("Graphic design",
-        "Graphic design work: brochures, posters, logos, banners and layouts."),
-    "twitch-grid": ("Twitch design",
-        "Twitch design for streamers: channel logos, stream banners and panels."),
+    "design-grid": ("Graphic design and Twitch design",
+        "Graphic design and Twitch design work sorted by type: logos, banners, panels, stream screens, brochures, business cards and posters."),
     "illustration-grid": ("Illustration & character design",
         "Digital illustration and character design: elves, pirates, warriors and fantasy portraits."),
     "video-grid": ("Video",
@@ -350,29 +346,6 @@ SET_TITLES = {"Petals": "Petals of Iron set", "Purple": "Purple Gothic set", "Ho
 SET_TITLES = {"Petals": "Petals of Iron set", "Purple": "Purple Gothic set", "Hood": "Hooded Gamer set", "Lavender": "Lavender bouquet set"}
 
 
-def render_twitch_gallery(assets):
-    """One block per style (set), each with its own small headings and one button per design."""
-    parts = []
-    for sname in ["Petals"] + list(THEME_SETS):
-        sub = [a for a in assets if a.get("set") == sname]
-        if not sub:
-            continue
-        stitle = SET_TITLES.get(sname, sname + " set")
-        inner = []
-        for folder, title, what in TWITCH_GROUPS:
-            items = [a for a in sub if a["folder"] == folder]
-            if not items:
-                continue
-            btns = "\n      ".join(
-                f'<a class="proj-btn" href="{esc(asset_url(a["href"]))}" target="_blank" rel="noopener" '
-                f'title="{esc(stitle)} - {esc(what)}: {esc(a["label"])}">{esc(a["label"])}{" (animated)" if a["gif"] else ""}</a>'
-                for a in items)
-            inner.append(f'        <h4 class="gallery-sub">{esc(title)}</h4>\n'
-                         f'        <div class="btn-grid">\n      {btns}\n    </div>')
-        parts.append(f'        <h3 class="gallery-title">{esc(stitle)}</h3>\n' + "\n".join(inner))
-    return "\n".join(parts)
-
-
 # ------------------------------------------------------------- design assets
 # Brand projects: everything in images/design/<Brand>/ becomes buttons under the Design section.
 DESIGN_DIR = ROOT / "images" / "design"
@@ -403,19 +376,61 @@ def design_assets():
     return out
 
 
-def render_design_gallery(assets):
-    parts = []
-    for title, items in DESIGN_STANDALONE:
-        btns = chr(10).join("      " + f'<a class="proj-btn" href="{esc(asset_url(h))}" target="_blank" rel="noopener" title="{esc(l)}">{esc(l)}</a>' for l, h in items)
-        parts.append(f'        <h3 class="gallery-title">{esc(title)}</h3>' + chr(10) + '        <div class="btn-grid">' + chr(10) + btns + chr(10) + '    </div>')
-    for brand in sorted({a["brand"] for a in assets}):
-        items = [a for a in assets if a["brand"] == brand]
-        btns = "\n      ".join(
-            f'<a class="proj-btn" href="{esc(asset_url(a["href"]))}" target="_blank" rel="noopener" '
-            f'title="{esc(a["label"])}">{esc(a["label"])}</a>' for a in items)
-        parts.append(f'        <h3 class="gallery-title">{esc(DESIGN_BRANDS.get(brand, brand))}</h3>\n'
-                     f'        <div class="btn-grid">\n      {btns}\n    </div>')
-    return "\n".join(parts)
+DESIGN_TYPES = ["Logos", "Banners", "Panels", "Stream screens", "Brochures", "Business cards and stationery", "Posters and other"]
+TWITCH_TYPES = {"": "Panels", "Corner": "Stream screens", "Starting": "Stream screens", "Brb": "Stream screens",
+                "Offline": "Stream screens", "Logo": "Logos", "Banner": "Banners"}
+
+
+def design_type(label):
+    low = label.lower()
+    rules = [("Brochures", ("brochure",)),
+             ("Business cards and stationery", ("business card", "letterhead", "envelope", "invoice", "email signature")),
+             ("Posters and other", ("poster", "plakāts", "ticket")),
+             ("Logos", ("logo", "emblem")),
+             ("Banners", ("banner", "wallpaper")),
+             ("Panels", ("panel",)),
+             ("Stream screens", ("offline", "starting", "right back", "ending", "screen"))]
+    for name, words in rules:
+        if any(w in low for w in words):
+            return name
+    return "Posters and other"
+
+
+def design_by_type(items):
+    entries = []
+    for p in items:
+        entries.append((p.get("group") or design_type(p["title"]), render_button(p), p))
+    for title, pieces in DESIGN_STANDALONE:
+        for label, href in pieces:
+            btn = f'<a class="proj-btn" href="{esc(asset_url(href))}" target="_blank" rel="noopener" title="{esc(label)}">{esc(label)}</a>'
+            entries.append((design_type(label), btn, {"title": label, "href": href, "type": "image"}))
+    for a in design_assets():
+        btn = (f'<a class="proj-btn" href="{esc(asset_url(a["href"]))}" target="_blank" rel="noopener" '
+               f'title="{esc(a["label"])}">{esc(a["label"])}</a>')
+        ld = {"title": a["label"], "href": a["href"], "type": "image"}
+        entries.append((design_type(a["label"]), btn, ld))
+    for a in twitch_assets():
+        if a["folder"] not in TWITCH_TYPES:
+            continue
+        stitle = SET_TITLES.get(a["set"], a["set"] + " set")
+        label = f'{stitle}: {a["label"]}'
+        kind = TWITCH_TYPES[a["folder"]]
+        btn = (f'<a class="proj-btn" href="{esc(asset_url(a["href"]))}" target="_blank" rel="noopener" '
+               f'title="{esc(label)}">{esc(label)}{" (animated)" if a["gif"] else ""}</a>')
+        entries.append((kind, btn, {"title": label, "href": a["href"], "type": "image"}))
+    order = DESIGN_TYPES + sorted({e[0] for e in entries} - set(DESIGN_TYPES))
+    html = []
+    ld_items = []
+    for kind in order:
+        rows = [e for e in entries if e[0] == kind]
+        if not rows:
+            continue
+        slug = re.sub(r"[^a-z0-9]+", "-", kind.lower())
+        btns = "\n      ".join(r[1] for r in rows)
+        html.append(f'        <h3 class="gallery-title">{esc(kind)}</h3>\n'
+                    f'        <div class="btn-grid" id="design-grid-{slug}">\n      {btns}\n    </div>')
+        ld_items += [r[2] for r in rows]
+    return "\n".join(html), ld_items
 
 
 ITCH_SEO_URL = "https://petalsofiron.itch.io/seviathseo"
@@ -504,7 +519,6 @@ def portfolio_body(site, projects):
              'transformational leadership, Agile.</p>'
              '</div></section>']
     lds = []
-    assets = twitch_assets()
     for key, title, sid, *kind in SECTIONS:
         items = [p for p in projects if p.get("section") == key
                  and (not kind or (p.get("type", "image") == "video") == (kind[0] == "video"))]
@@ -512,13 +526,10 @@ def portfolio_body(site, projects):
         anchor = sid.replace("-grid", "")
         extra = ""
         ld_items = items
-        if sid == "design-grid" and design_assets():
-            extra = chr(10) + render_design_gallery(design_assets())
-            ld_items = items + [{"title": a["label"], "href": a["href"], "type": "image"} for a in design_assets() if a["href"].lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
-        if sid == "twitch-grid" and assets:
-            extra = "\n" + render_twitch_gallery(assets)
-            ld_items = items + [{"title": f'{a["label"]} ({a["folder"] or "panel"})', "href": a["href"], "type": "image"}
-                                for a in assets]
+        if sid == "design-grid":
+            extra, ld_items = design_by_type(items)
+            extra = "\n" + extra
+            items = []
         lds.append(section_ld(site, topic, sid, ld_items))
         plain = [p for p in items if not p.get("group")]
         grouped = ""

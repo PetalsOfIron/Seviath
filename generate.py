@@ -736,6 +736,22 @@ def license_body(site):
                 <a class="proj-btn" href="shops.html">Where to buy</a>
             </div>
         </div>
+        <div class="card">
+            <h2 class="section-title">License for this website</h2>
+            <p>All content of this website is copyright &copy; Seviath. All rights reserved. This includes the texts, images, illustrations, logos, designs,
+            videos shown here, layouts, page code, data files (including the structured data and metadata), certificates and diplomas, and all other material.</p>
+            <h3 class="card-sub">You may</h3>
+            <p>View the website and link to it.</p>
+            <h3 class="card-sub">You may not, without written permission</h3>
+            <p>Copy, download for reuse, reproduce, republish or redistribute any material; modify, trace, remix or create derivative works; use it commercially or
+            non-commercially, including in products, shops, streams, channels, social media, advertising or portfolios; sell, sublicense or share it; or use it to train,
+            fine-tune or evaluate machine learning or AI models, or let automated systems collect it.</p>
+            <h3 class="card-sub">Exceptions</h3>
+            <p>Software published here that carries its own open source license is licensed under the terms stated with that software. Videos are hosted on YouTube
+            and also follow YouTube&rsquo;s terms. Certificates and diplomas are shown for verification only. Designs sold in the shops are licensed only under the
+            license above and the shop listing at the time of purchase.</p>
+            <p>To ask for permission, use the <a href="contacts.html">contact page</a>.</p>
+        </div>
     </section>"""
 
 

@@ -1135,10 +1135,12 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
 <meta name="theme-color" content="#0d120b">
 <meta name="google-site-verification" content="-VESzpDQaNiR5GDgM3UvPcG7iRlC5MFL0xVJqkBSi84">
 <link rel="canonical" href="{esc(url)}">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="{base}/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="{base}/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="{base}/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{base}/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{base}/apple-touch-icon.png">
+<meta name="msapplication-TileImage" content="{base}/favicon-192.png">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{esc(site["name"])}">
 <meta property="og:title" content="{esc(title)}">

@@ -456,5 +456,7 @@
    "uploadDate": "2020-01-01T10:15:46-08:00",
    "duration": "PT0M56S"
   }
- ]
+ ],
+ "copyright": "(c) Seviath. All rights reserved.",
+ "license": "https://seviath.art/license.html"
 }

@@ -1031,7 +1031,7 @@ def tools_body(site):
 
 # --------------------------------------------------------------------- page
 
-NAV = [("index.html", "Portfolio"), ("contacts.html", "Contacts"), ("cv.html", "CV"), ("shops.html", "Shops"), ("apps.html", "Apps")]
+NAV = [("index.html", "Portfolio"), ("contacts.html", "Contacts"), ("cv.html", "CV"), ("shops.html", "Shops"), ("apps.html", "Apps"), ("videos.html", "Videos")]
 
 
 def layout(site, *, filename, title, description, body, keywords, extra_ld=None, og_type="website", robots="index, follow, max-image-preview:large"):
@@ -1116,7 +1116,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
     {body}
     </main>
 
-    <footer class="footer">&copy; Seviath &ndash; {esc(site["name"])} &middot; <a href="contacts.html?v={BUILD}">Contacts</a> &middot; <a href="videos.html?v={BUILD}">Videos</a> &middot; <a href="license.html?v={BUILD}">License</a></footer>
+    <footer class="footer">&copy; Seviath &ndash; {esc(site["name"])} &middot; <a href="contacts.html?v={BUILD}">Contacts</a> &middot; <a href="license.html?v={BUILD}">License</a></footer>
 
 </body>
 </html>

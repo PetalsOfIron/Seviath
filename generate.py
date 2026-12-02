@@ -54,8 +54,8 @@ SECTIONS = [
     ("programming", "Programming", "programming-grid"),
     ("design", "Design", "design-grid"),
     ("twitch", "Twitch Design", "twitch-grid"),
-    ("art-3D", "Illustration", "illustration-grid", "image"),
-    ("art-3D", "Video", "video-grid", "video"),
+    ("illustration", "Illustration", "illustration-grid", "image"),
+    ("video", "Video", "video-grid"),
 ]
 
 

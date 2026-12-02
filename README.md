@@ -4,6 +4,8 @@ Graphic design, Twitch design and illustration. Website: https://seviath.art/
 
 (c) 2026 Seviath. All rights reserved.
 
+The PetalsOfIron name and watermark belong to Seviath.
+
 ## License
 
 All content of this repository and of the website is protected: the page texts, code files (HTML, CSS, scripts, data files), images, illustrations, logos, designs, videos shown there, certificates and diplomas, and the look of the website (design, layout, style, colors, fonts, arrangement).

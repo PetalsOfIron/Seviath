@@ -51,35 +51,35 @@
   },
   {
    "title": "Elfen lady illustration",
-   "section": "art-3D",
+   "section": "illustration",
    "group": "Illustration",
    "type": "image",
    "href": "images/elven.png"
   },
   {
    "title": "Red head illustration",
-   "section": "art-3D",
+   "section": "illustration",
    "group": "Illustration",
    "type": "image",
    "href": "images/redhead1.png"
   },
   {
    "title": "Pirate illustration",
-   "section": "art-3D",
+   "section": "illustration",
    "group": "Illustration",
    "type": "image",
    "href": "images/bottlepirate.png"
   },
   {
    "title": "Pigman illustration",
-   "section": "art-3D",
+   "section": "illustration",
    "group": "Illustration",
    "type": "image",
    "href": "images/cukcilvekspabeigtaversija.png"
   },
   {
    "title": "3D dragon unity",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=BURVL35ZmCU",
    "uploadDate": "2020-01-01T05:49:12-08:00",
@@ -87,7 +87,7 @@
   },
   {
    "title": "3D Enviroment game unity",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=23Ps7ryTFQE",
    "uploadDate": "2019-06-14T08:10:19-07:00",
@@ -95,7 +95,7 @@
   },
   {
    "title": "3D green city unity",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=OQYY___jlO0",
    "uploadDate": "2024-12-25T06:36:35-08:00",
@@ -103,7 +103,7 @@
   },
   {
    "title": "Galaxy",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=ZyhvHQa6T0s&t=1s",
    "uploadDate": "2019-12-31T09:38:50-08:00",
@@ -111,7 +111,7 @@
   },
   {
    "title": "Game Gods unity",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=_T0LJ6hnNiw&t=2s",
    "uploadDate": "2024-12-25T07:05:28-08:00",
@@ -119,7 +119,7 @@
   },
   {
    "title": "Glass city",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=MhY0C1VSXJg",
    "uploadDate": "2018-04-19T09:16:25-07:00",
@@ -127,21 +127,21 @@
   },
   {
    "title": "Warrior lady Illustration",
-   "section": "art-3D",
+   "section": "illustration",
    "group": "Illustration",
    "type": "image",
    "href": "images/characterdesign.jpg"
   },
   {
    "title": "Character design illustration Beija",
-   "section": "art-3D",
+   "section": "illustration",
    "group": "Illustration",
    "type": "image",
    "href": "images/Beija.png"
   },
   {
    "title": "FleshRobot",
-   "section": "art-3D",
+   "section": "illustration",
    "group": "Illustration",
    "type": "image",
    "href": "images/cilveks-skelets.png"
@@ -330,14 +330,14 @@
   },
   {
    "title": "Monster",
-   "section": "art-3D",
+   "section": "illustration",
    "group": "Illustration",
    "type": "image",
    "href": "images/Illustration/Monster.png"
   },
   {
    "title": "Elf warrior",
-   "section": "art-3D",
+   "section": "illustration",
    "group": "Illustration",
    "type": "image",
    "href": "images/Illustration/girl.png"
@@ -372,7 +372,7 @@
   },
   {
    "title": "Abstract animation with music Sepia",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=bnxqu4PEdFI",
    "uploadDate": "2024-12-25T08:29:14-08:00",
@@ -380,7 +380,7 @@
   },
   {
    "title": "Mysterious short video with effects",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=BMvJOIxQbds",
    "uploadDate": "2024-12-25T10:05:14-08:00",
@@ -388,7 +388,7 @@
   },
   {
    "title": "Exhibition work Voodoo song",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=Rc2kav79xSo",
    "uploadDate": "2017-05-26T12:59:21-07:00",
@@ -396,7 +396,7 @@
   },
   {
    "title": "Mystery animation with dramatic music",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=1neOJNwc_24",
    "uploadDate": "2024-12-25T07:31:59-08:00",
@@ -404,7 +404,7 @@
   },
   {
    "title": "Animation from pictures with Mysterious figure (music)",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=8HZIjV2qvHo",
    "uploadDate": "2024-12-25T08:02:45-08:00",
@@ -412,7 +412,7 @@
   },
   {
    "title": "Red Haired girl vtuber",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=HOxN3q2pL3E",
    "uploadDate": "2025-11-30T04:56:25-08:00",
@@ -420,7 +420,7 @@
   },
   {
    "title": "Rigged the vtuber Samelia",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=6IAF2C7PbL4",
    "uploadDate": "2025-12-07T07:59:05-08:00",
@@ -428,7 +428,7 @@
   },
   {
    "title": "VRoid model showcase Emi",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=xBy9y_4HWwE",
    "uploadDate": "2026-09-15T11:14:00-07:00",
@@ -436,7 +436,7 @@
   },
   {
    "title": "VRoid model showcase Sem",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=LjQee0367_Y",
    "uploadDate": "2026-09-15T11:21:37-07:00",
@@ -444,7 +444,7 @@
   },
   {
    "title": "Processing code - The beat",
-   "section": "art-3D",
+   "section": "video",
    "type": "video",
    "href": "https://www.youtube.com/watch?v=Pq8Jz96ahSA",
    "uploadDate": "2020-01-01T10:15:46-08:00",

@@ -918,7 +918,8 @@ def cv_body(site):
 
     <section class="section">
         <h2 class="section-title">Certificates</h2>
-        <div class="card"><div class="btn-grid">{certs}</div></div>
+        <div class="card"><div class="btn-grid">{certs}</div>
+        <p class="cv-level">Certificates and diplomas are shown for verification only. Copying, redistribution and use by AI systems are not permitted. All rights reserved.</p></div>
     </section>
 
     <section class="section">
@@ -1080,10 +1081,10 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
 <meta name="description" content="{esc(description)}">
 <meta name="keywords" content="{esc(keywords)}">
 <meta name="author" content="{esc(site["name"])}">
-<meta name="copyright" content="(c) Seviath. All rights reserved.">
-<meta name="rights" content="(c) Seviath. All rights reserved.">
+<meta name="copyright" content="{esc(site.get("copyright", "(c) Seviath. All rights reserved."))}">
+<meta name="rights" content="{esc(site.get("copyright", "(c) Seviath. All rights reserved."))}">
 <meta name="dcterms.rightsHolder" content="Seviath">
-<meta name="dcterms.license" content="{LICENSE_URL}">
+<meta name="dcterms.license" content="{esc(site.get("license", LICENSE_URL))}">
 <link rel="license" href="license.html">
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#0d120b">

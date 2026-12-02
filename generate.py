@@ -807,8 +807,8 @@ CV_WORK = [
     ("Leisure Attendant", "", "01/09/2021 – 28/02/2022", "Latvia",
      "Prepared and organized documents and received payments for the centre's services. Provided administrative "
      "support for the centre's daily operations."),
-    ("Visual Arts Teacher", "Mūzikas un mākslas skola", "01/10/2019 – 31/05/2020", "Latvia",
-     "Taught children drawing, providing learning materials and explaining various drawing techniques and styles. "
+    ("Visual Arts Teacher", "", "01/10/2019 – 31/05/2020", "Latvia",
+     "Taught children drawing at a music and art school, providing learning materials and explaining various drawing techniques and styles. "
      "Evaluated students' work according to their skill level. During the teaching period, students learned "
      "perspective and anatomy. During this time I also acquired in-depth drawing techniques, which later served as "
      "a foundation for my transition to digital art. Worked as a substitute teacher."),

@@ -800,7 +800,7 @@ CV_WORK = [
      "Performed patrols, monitored the territory and responded to incidents. Prepared documents, patrol logs and "
      "headcounts in Excel. Maintained confidentiality, communicated with people and resolved tense situations "
      "without aggression."),
-    ("Marketing Assistant", "Zinātnes un inovāciju parks", "18/07/2023 – 18/07/2024", "Remote, Latvia",
+    ("Marketing Assistant (Internship)", "Zinātnes un inovāciju parks", "18/07/2023 – 18/07/2024", "Remote, Latvia",
      "Carried out SEO optimization work, wrote long-form texts in WordPress, optimized pages for Google search and "
      "created product images. Performed page data analysis and selected Google Analytics tags, as well as "
      "researched keyword demand in Google. Also gained skills in working with Google Ads."),

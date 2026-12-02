@@ -1062,6 +1062,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
     graph = [person, {
         "@type": "WebSite", "@id": f"{base}/#website", "url": f"{base}/",
         "name": f'{site["name"]} (Seviath) - Portfolio', "alternateName": "Seviath", "image": f"{base}/images/seviath-logo.png", "inLanguage": "en",
+        "copyrightNotice": "(c) Seviath. All rights reserved.", "license": LICENSE_URL,
         "publisher": {"@id": f"{base}/#person"}}]
     if filename not in ("index.html", "404.html"):
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
@@ -1116,7 +1117,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
     {body}
     </main>
 
-    <footer class="footer">&copy; Seviath &ndash; {esc(site["name"])} &middot; <a href="contacts.html?v={BUILD}">Contacts</a> &middot; <a href="license.html?v={BUILD}">License</a></footer>
+    <footer class="footer">&copy; Seviath &ndash; {esc(site["name"])}. All rights reserved. &middot; <a href="contacts.html?v={BUILD}">Contacts</a> &middot; <a href="license.html?v={BUILD}">License</a></footer>
 
 </body>
 </html>

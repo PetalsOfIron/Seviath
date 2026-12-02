@@ -469,6 +469,20 @@
    "group": "Twitter banner",
    "type": "image",
    "href": "images/design/Otherdesigns/TWITTERBANNER/Piratebanner1500.png"
+  },
+   {
+   "title": "Seviath cat",
+   "section": "design",
+   "group": "Twitter banner",
+   "type": "image",
+   "href": "images/design/Otherdesigns/TWITTERBANNER/Banner seviath cat.png"
+  },
+  {
+   "title": "Seviathcatlogo",
+   "section": "design",
+   "group": "Logos",
+   "type": "image",
+   "href": "images/design/Otherdesigns/logo/logoSeviathcat.png"
   }
  ],
  "copyright": "(c) Seviath. All rights reserved.",

@@ -209,6 +209,15 @@ code { background: rgba(140, 240, 35, 0.12); padding: 1px 6px; border-radius: 4p
 
 .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 12px 0; }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 12px; }
+.listing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 18px 0 8px; }
+.listing { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid rgba(140, 240, 35, 0.35); border-radius: 12px; background: rgba(13, 18, 11, 0.55); }
+.listing-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: #0d120b; }
+.listing-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.listing-title { margin: 6px 0 0; font-size: 1rem; }
+.listing-desc, .listing-license { margin: 0; font-size: 0.85rem; opacity: .85; }
+.listing-license { opacity: .65; font-size: 0.78rem; }
+.listing-price { margin: 4px 0; font-weight: 700; color: #8cf023; }
+.listing-btn { margin-top: auto; text-align: center; }
 .card-by { margin: 0 0 12px; font-size: 0.9rem; opacity: .75; letter-spacing: .02em; }
 .footer {
     max-width: 1100px;

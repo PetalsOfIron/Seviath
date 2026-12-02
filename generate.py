@@ -503,7 +503,7 @@ def portfolio_body(site, projects):
     parts = ['<header class="hero">\n        <h1 class="hero-name">Santa Madara Neilande</h1>\n'
              '        <p class="hero-tagline">Graphic designer, Twitch designer &amp; illustrator</p>\n'
              '    </header>',
-             '<section class="section" id="about"><div class="card"><h2 class="section-title">About Santa Madara Neilande</h2>'
+             '<section class="section" id="about"><div class="card"><img class="about-logo" src="images/seviath-logo.png" width="180" height="180" alt="Seviath logo: a sleeping black cat with a crescent moon" decoding="async"><h2 class="section-title">About Santa Madara Neilande</h2>'
              '<p><strong>Seviath is Santa Madara Neilande</strong>, a graphic designer and illustrator from Latvia. '
              'She holds a Bachelor&rsquo;s degree in Arts and Humanities from Liepāja University and a Digital Media Practitioner certificate '
              'from Baltic Computer Academy. Her work is graphic design: vector graphics, logos, posters, brochures, brand kits and Twitch / VTuber '
@@ -1357,6 +1357,8 @@ button.proj-btn { cursor: pointer; font-family: inherit; }
 .cv-email:hover { background: var(--burgundy); color: #12081a; }
 
 /* a card lives inside a section panel, so it adds no second box */
+.about-logo { float: right; width: 180px; height: 180px; margin: 0 0 12px 18px; border-radius: 18px; }
+@media (max-width: 560px) { .about-logo { width: 120px; height: 120px; margin-left: 12px; } }
 .card {
     max-width: 760px;
     margin: 0 auto;
@@ -1470,7 +1472,9 @@ def main():
                       "DevOps, Latvia"),
             body=port_body,
             extra_ld=[{"@type": "CollectionPage", "name": f"{name} - Portfolio", "url": f"{base}/",
-                       "about": {"@id": f"{base}/#person"}}] + port_lds),
+                       "about": {"@id": f"{base}/#person"},
+                       "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": f"{base}/images/seviath-logo.png",
+                                              "url": f"{base}/images/seviath-logo.png", "name": "Seviath logo"}}] + port_lds),
         "contacts.html": layout(
             site, filename="contacts.html", robots="noindex, nofollow",
             title=f"Contacts - {name} (Seviath) | Designer & Illustrator",

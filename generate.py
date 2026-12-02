@@ -794,7 +794,7 @@ CV_SKILL_GROUPS = [
 ]
 
 CV_WORK = [
-    ("Security Guard", "Ostas pārvalde", "01/05/2023 – 10/06/2026", "Latvia",
+    ("Security Guard", "", "01/05/2023 – 10/06/2026", "Latvia",
      "Ensured territory security at the port: worked with the Roger MT magnetic card identification "
      "system, carried out video surveillance and control at the barrier. Checked documents, vehicles and passengers. "
      "Performed patrols, monitored the territory and responded to incidents. Prepared documents, patrol logs and "

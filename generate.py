@@ -804,7 +804,7 @@ CV_WORK = [
      "Carried out SEO optimization work, wrote long-form texts in WordPress, optimized pages for Google search and "
      "created product images. Performed page data analysis and selected Google Analytics tags, as well as "
      "researched keyword demand in Google. Also gained skills in working with Google Ads."),
-    ("Leisure Attendant", "Invalīdu atbalsta centrs", "01/09/2021 – 28/02/2022", "Latvia",
+    ("Leisure Attendant", "", "01/09/2021 – 28/02/2022", "Latvia",
      "Prepared and organized documents and received payments for the centre's services. Provided administrative "
      "support for the centre's daily operations."),
     ("Visual Arts Teacher", "Mūzikas un mākslas skola", "01/10/2019 – 31/05/2020", "Latvia",
@@ -873,7 +873,7 @@ def cv_entry(title, org, dates, place, text="", extra="", link=None):
     open_link = (f'<a class="cv-open" href="files/certificates/{esc(link[0])}" target="_blank" rel="noopener noreferrer nofollow">{esc(link[1])} (PDF)</a>'
                  if link else "")
     return (f'<article class="cv-item"><p class="cv-meta">{esc(dates)} · {esc(place)}</p>'
-            f'<h3 class="cv-title">{esc(title)}</h3><p class="cv-org">{esc(org)}</p>'
+            f'<h3 class="cv-title">{esc(title)}</h3>' + (f'<p class="cv-org">{esc(org)}</p>' if org else "")
             + ((f'<p class="cv-skills-h">Skills gained</p><ul class="cv-skills">' + "".join(f"<li>{esc(x)}</li>" for x in text) + "</ul>")
                if isinstance(text, list) else (f"<p>{esc(text)}</p>" if text else ""))
             + (f'<p class="cv-level">{esc(extra)}</p>' if extra else "")

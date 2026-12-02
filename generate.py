@@ -55,7 +55,7 @@ SECTIONS = [
     ("design", "Design", "design-grid"),
     ("twitch", "Twitch Design", "twitch-grid"),
     ("art-3D", "Illustration", "illustration-grid", "image"),
-    ("art-3D", "3D", "video-grid", "video"),
+    ("art-3D", "Video", "video-grid", "video"),
 ]
 
 
@@ -69,8 +69,8 @@ SECTION_INFO = {
         "Twitch design for streamers: channel logos, stream banners and panels."),
     "illustration-grid": ("Illustration & character design",
         "Digital illustration and character design: elves, pirates, warriors and fantasy portraits."),
-    "video-grid": ("3D art and Unity games",
-        "3D environments and Unity game scenes shown as videos on YouTube."),
+    "video-grid": ("Video",
+        "Videos by Seviath on YouTube: animations, VRoid and VTuber showcases, 3D environments and Unity game scenes."),
 }
 
 

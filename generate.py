@@ -350,6 +350,7 @@ SET_TITLES = {"Petals": "Petals of Iron set", "Purple": "Purple Gothic set", "Ho
 # Brand projects: everything in images/design/<Brand>/ becomes buttons under the Design section.
 DESIGN_DIR = ROOT / "images" / "design"
 DESIGN_NAMES = {"UrbanDictionary": "Urban Dictionary"}
+DESIGN_LABELS = {"images/design/Tessel/showcasebanner1111.png": "Tessel banner"}
 DESIGN_BRANDS = {"Tessel": "Tessel brand kit", "Perfum": "Perfum brand kit", "Northbeam": "Northbeam company kit", "Football": "Football company kit", "UrbanDictionary": "Event design: Urban Dictionary student exhibition"}
 
 
@@ -369,8 +370,9 @@ def design_assets():
                 continue
             label = pretty_label(f.stem.replace(brand_dir.name.lower() + "_", ""))
             tag = {".pdf": " (PDF)", ".ico": " (ICO)"}.get(f.suffix.lower(), "")
-            out.append({"brand": brand_dir.name, "label": f"{DESIGN_NAMES.get(brand_dir.name, brand_dir.name)} {label.lower()}{tag}",
-                        "href": "images/design/" + brand_dir.name + "/" + f.name})
+            href = "images/design/" + brand_dir.name + "/" + f.name
+            out.append({"brand": brand_dir.name, "label": DESIGN_LABELS.get(href, f"{DESIGN_NAMES.get(brand_dir.name, brand_dir.name)} {label.lower()}{tag}"),
+                        "href": href})
         for label, href in DESIGN_EXTRA.get(brand_dir.name, []):
             out.append({"brand": brand_dir.name, "label": label, "href": href})
     return out

@@ -205,112 +205,112 @@
   },
   {
    "title": "Glitchy Streamer Banner",
-   "section": "twitch",
+   "section": "design",
    "group": "Banners",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Banner/Glichybanner.png"
   },
   {
    "title": "Offline Screen (Brown)",
-   "section": "twitch",
-   "group": "Offline screens",
+   "section": "design",
+   "group": "Stream screens",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Offlinescreen/ScreenBrown.png"
   },
   {
    "title": "Offline Screen (Crimson)",
-   "section": "twitch",
-   "group": "Offline screens",
+   "section": "design",
+   "group": "Stream screens",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Offlinescreen/Screenred.png"
   },
   {
    "title": "Dark Rose Panels",
-   "section": "twitch",
+   "section": "design",
    "group": "Panels",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Panels/Darkrosepanels.png"
   },
   {
    "title": "Floral Pink Banner",
-   "section": "twitch",
+   "section": "design",
    "group": "Banners",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Banner/Floral bannerPink.png"
   },
   {
    "title": "Floral Wallpaper",
-   "section": "twitch",
+   "section": "design",
    "group": "Banners",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Banner/FloralWallpaper.png"
   },
   {
    "title": "FloralPanels",
-   "section": "twitch",
+   "section": "design",
    "group": "Panels",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Panels/Floralpanels.png"
   },
   {
    "title": "Rose and Swords logo",
-   "section": "twitch",
+   "section": "design",
    "group": "Logos",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Logo/RoseandSwords.png"
   },
   {
    "title": "Crossed Swords logo",
-   "section": "twitch",
+   "section": "design",
    "group": "Logos",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Logo/Crossedswordspurple.png"
   },
   {
    "title": "Sword and bones logo",
-   "section": "twitch",
+   "section": "design",
    "group": "Logos",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Logo/SwordandBones.png"
   },
   {
    "title": "Sword and Claws logo",
-   "section": "twitch",
+   "section": "design",
    "group": "Logos",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Logo/Swordclaws.png"
   },
   {
    "title": "Swords Rose and claws logo",
-   "section": "twitch",
+   "section": "design",
    "group": "Logos",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Logo/Swordsandrose2.png"
   },
   {
    "title": "Skull and Roses logo",
-   "section": "twitch",
+   "section": "design",
    "group": "Logos",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Logo/Skullandroses.png"
   },
   {
    "title": "Pirate logo",
-   "section": "twitch",
+   "section": "design",
    "group": "Logos",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Logo/Pirate.png"
   },
   {
    "title": "Mask logo",
-   "section": "twitch",
+   "section": "design",
    "group": "Logos",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Logo/Mask.png"
   },
   {
    "title": "Rose logo",
-   "section": "twitch",
+   "section": "design",
    "group": "Logos",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Logo/Rose.png"
@@ -324,21 +324,21 @@
   },
   {
    "title": "Black Cat and Roses logo",
-   "section": "twitch",
+   "section": "design",
    "group": "Logos",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Logo/Cat.png"
   },
   {
    "title": "Snake Wallpaper",
-   "section": "twitch",
+   "section": "design",
    "group": "Banners",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Banner/Snake and rosesgreen.png"
   },
   {
    "title": "Skull and chains Wallpaper",
-   "section": "twitch",
+   "section": "design",
    "group": "Banners",
    "type": "image",
    "href": "images/twitch/OtherDesignWorks/Banner/Skullblue.png"
@@ -360,21 +360,21 @@
   {
    "title": "FOX banner",
    "section": "design",
-   "group": "Twitter banner",
+   "group": "Banners",
    "type": "image",
    "href": "images/design/Otherdesigns/TWITTERBANNER/FOX BANNER1500.png"
   },
   {
    "title": "Sleeping fox",
    "section": "design",
-   "group": "Twitter banner",
+   "group": "Banners",
    "type": "image",
    "href": "images/design/Otherdesigns/TWITTERBANNER/Sleepingfox.png"
   },
   {
    "title": "SEVIATH Banner",
    "section": "design",
-   "group": "Twitter banner",
+   "group": "Banners",
    "type": "image",
    "href": "images/design/Otherdesigns/TWITTERBANNER/SEVIATH.png"
   },
@@ -468,21 +468,21 @@
   {
    "title": "Magic Banner",
    "section": "design",
-   "group": "Twitter banner",
+   "group": "Banners",
    "type": "image",
    "href": "images/design/Otherdesigns/TWITTERBANNER/MagicBanner.png"
   },
   {
    "title": "Pirate banner",
    "section": "design",
-   "group": "Twitter banner",
+   "group": "Banners",
    "type": "image",
    "href": "images/design/Otherdesigns/TWITTERBANNER/Piratebanner1500.png"
   },
   {
    "title": "Seviath cat",
    "section": "design",
-   "group": "Twitter banner",
+   "group": "Banners",
    "type": "image",
    "href": "images/design/Otherdesigns/TWITTERBANNER/Banner seviath cat.png"
   },

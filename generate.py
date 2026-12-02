@@ -424,7 +424,7 @@ ITCH_SEO_URL = "https://petalsofiron.itch.io/seviathseo"
 def apps_body(site):
     return f"""<header class="hero">
         <h1 class="hero-name">Apps</h1>
-        <p class="hero-tagline">Free apps by Seviath</p>
+        <p class="hero-tagline">Free apps by Seviath &ndash; Santa Madara Neilande</p>
     </header>
 
     <section class="section">
@@ -1451,12 +1451,12 @@ def main():
                           {"@type": "ListItem", "position": 2, "name": "Seviath on Etsy", "description": "Hand-drawn fantasy illustrations, exclusive gothic logos and emblems, floral channel banners, stream offline screens and Clip Studio Paint brushes.", "url": "https://www.etsy.com/shop/Seviath"}]}}),
         "apps.html": layout(
             site, filename="apps.html",
-            title=f"Apps by Seviath - Seviathstudio, SeviathVRM, SeviathSEO, SeviathsUsefultools",
-            description=(f"Free apps by Seviath: the Seviathstudio digital painting app, the SeviathVRM VRM character maker, the SeviathSEO website checker and the "
+            title=f"Apps by {name} (Seviath) - Seviathstudio, SeviathVRM, SeviathSEO, SeviathsUsefultools",
+            description=(f"Free apps by {name} (Seviath): the Seviathstudio digital painting app, the SeviathVRM VRM character maker, the SeviathSEO website checker and the "
                          "SeviathsUsefultools World of Warcraft addons."),
             keywords=f"Seviath apps, Seviathstudio, SeviathVRM, SeviathSEO, SeviathsUsefultools, {name}, free apps, itch.io",
             body=apps_body(site),
-            extra_ld={"@type": "CollectionPage", "name": f"Apps by Seviath", "url": f"{base}/apps.html",
+            extra_ld={"@type": "CollectionPage", "name": f"Apps by {name} (Seviath)", "url": f"{base}/apps.html",
                       "about": {"@id": f"{base}/#person"},
                       "mainEntity": {"@type": "ItemList", "itemListElement": [
                           {"@type": "ListItem", "position": 1, "name": "Seviathstudio", "url": f"{base}/seviathstudio.html"},
@@ -1527,28 +1527,6 @@ def main():
 <body><a href="index.html">Portfolio</a></body></html>
 """,
     }
-    def only_seviath(page):
-        page = (page.replace("Santa Madara Neilande", "Seviath").replace("Seviath (Seviath)", "Seviath")
-                .replace("Seviath &ndash; Seviath", "Seviath"))
-        def clean(m):
-            data = json.loads(m.group(1))
-            def walk(o):
-                if isinstance(o, dict):
-                    o.pop("givenName", None)
-                    o.pop("familyName", None)
-                    if isinstance(o.get("alternateName"), list):
-                        o["alternateName"] = ["Seviath"]
-                    if isinstance(o.get("sameAs"), list):
-                        o["sameAs"] = [u for u in o["sameAs"] if "linkedin" not in u.lower()]
-                    for v in o.values():
-                        walk(v)
-                elif isinstance(o, list):
-                    for v in o:
-                        walk(v)
-            walk(data)
-            return '<script type="application/ld+json">' + chr(10) + json.dumps(data, indent=2, ensure_ascii=False) + chr(10) + "</script>"
-        return re.sub(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', clean, page, flags=re.S)
-    pages["apps.html"] = only_seviath(pages["apps.html"])
     for fname, content in pages.items():
         (ROOT / fname).write_text(content, encoding="utf-8")
         print(f"Generated: {fname}")

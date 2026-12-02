@@ -28,13 +28,18 @@ jobs:
       - name: Run generator script
         run: python3 generate.py
 
+      - name: Collect public files
+        run: |
+          mkdir _site
+          rsync -a --exclude='_site' --exclude='.git' --exclude='.github' --exclude='data' --exclude='generate.py' --exclude='README.md' --exclude='LICENSE' ./ _site/
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
 
   deploy:
     environment:

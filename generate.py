@@ -735,7 +735,7 @@ def license_body(site):
             <p>One purchase is one license for one streamer, brand or company.</p>
             <h3 class="card-sub">Previews and copyright</h3>
             <p>Products are only watermarked in the preview. You get unwatermarked files. All images on this website are previews and are copyright &copy; Seviath.
-            All rights reserved. The license can be updated for new products and applies as shown on the day of purchase.</p>
+            All rights reserved. The PetalsOfIron name and watermark belong to Seviath (Santa Madara Neilande). The license can be updated for new products and applies as shown on the day of purchase.</p>
             <div class="btn-grid">
                 <a class="proj-btn" href="shops.html">Where to buy</a>
             </div>
@@ -1108,7 +1108,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
     graph = [person, {
         "@type": "WebSite", "@id": f"{base}/#website", "url": f"{base}/",
         "name": f'{site["name"]} (Seviath) - Portfolio', "alternateName": "Seviath", "image": f"{base}/images/seviath-logo.png", "inLanguage": "en",
-        "copyrightNotice": "(c) Seviath. All rights reserved.", "license": LICENSE_URL,
+        "copyrightNotice": site.get("copyright", "(c) Seviath. All rights reserved."), "license": site.get("license", LICENSE_URL),
         "publisher": {"@id": f"{base}/#person"}}]
     if filename not in ("index.html", "404.html"):
         graph.append({"@type": "BreadcrumbList", "itemListElement": [

@@ -139,9 +139,9 @@ def section_ld(site, topic, sid, items):
         else:
             thing = {"@type": "ImageObject", "name": p["title"], "contentUrl": url,
                      "creator": {"@id": site["url"].rstrip("/") + "/#person"},
-                     "creditText": "Seviath",
-                     "copyrightNotice": "(c) Seviath",
-                     "license": LICENSE_URL,
+                     "creditText": p.get("credit") or site.get("credit", "Seviath"),
+                     "copyrightNotice": p.get("copyright") or site.get("copyright", "(c) Seviath. All rights reserved."),
+                     "license": p.get("license") or site.get("license", LICENSE_URL),
                      "acquireLicensePage": site["url"].rstrip("/") + "/shops.html"}
         elems.append({"@type": "ListItem", "position": i, "item": thing})
     return {"@type": "ItemList", "name": f'{topic} - {site["name"]}', "itemListElement": elems}

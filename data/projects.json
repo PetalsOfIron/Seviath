@@ -492,6 +492,104 @@
    "group": "Logos",
    "type": "image",
    "href": "images/design/Otherdesigns/logo/logoSeviathcat.png"
+  },
+  {
+   "title": "Tessel poster original",
+   "section": "design",
+   "group": "Posters",
+   "type": "image",
+   "href": "images/Apavsplakāts.png"
+  },
+  {
+   "title": "Snake channel banner",
+   "section": "design",
+   "group": "Banners",
+   "type": "image",
+   "href": "images/Banner snake.png"
+  },
+  {
+   "title": "Wolf girl illustration",
+   "section": "illustration",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/catgirl.png"
+  },
+  {
+   "title": "Hooded gamer logo",
+   "section": "design",
+   "group": "Logos",
+   "type": "image",
+   "href": "images/Hoodedlogo.png"
+  },
+  {
+   "title": "Northbeam logo original",
+   "section": "design",
+   "group": "Logos",
+   "type": "image",
+   "href": "images/Northbeamlogo.png"
+  },
+  {
+   "title": "Perfum poster original",
+   "section": "design",
+   "group": "Posters",
+   "type": "image",
+   "href": "images/Perfume.png"
+  },
+  {
+   "title": "Berry pattern banner",
+   "section": "design",
+   "group": "Banners",
+   "type": "image",
+   "href": "images/petals-background.png"
+  },
+  {
+   "title": "Pirate with bottle illustration",
+   "section": "illustration",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/pirate.png"
+  },
+  {
+   "title": "Petals of Iron rose logo",
+   "section": "design",
+   "group": "Logos",
+   "type": "image",
+   "href": "images/Rose.png"
+  },
+  {
+   "title": "Scale woman illustration",
+   "section": "illustration",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/Scalewoman.png"
+  },
+  {
+   "title": "Gaming snake banner",
+   "section": "design",
+   "group": "Banners",
+   "type": "image",
+   "href": "images/Snake.png"
+  },
+  {
+   "title": "Urban Dictionary poster",
+   "section": "design",
+   "group": "Posters",
+   "type": "image",
+   "href": "images/Urban2.png"
+  },
+  {
+   "title": "Hooded gamer logo large",
+   "section": "design",
+   "group": "Logos",
+   "type": "image",
+   "href": "images/twitch/Hood/logo/Hoodlogo.png"
+  },
+  {
+   "title": "Lavender stream overlay",
+   "section": "design",
+   "group": "Stream screens",
+   "type": "image",
+   "href": "images/twitch/Lavender/Overlay/lavenderoverlay.png"
   }
  ],
  "copyright": "(c) Seviath. All rights reserved.",

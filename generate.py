@@ -798,13 +798,15 @@ def shops_body(site):
             <div class="btn-grid">
                 <a class="proj-btn" href="https://petalsofiron.gumroad.com/" target="_blank" rel="me noopener">Open the Gumroad shop</a>
             </div>
-            {gumroad_cards}
             <h3 class="card-sub">Etsy &ndash; Seviath</h3>
             <p>Hand-drawn fantasy illustrations (an elf warrior girl, a monster), exclusive gothic logos and emblems with vector SVG and PNG files,
             floral channel banners, stream offline screens and Clip Studio Paint brushes. Each exclusive design is sold once.</p>
             <div class="btn-grid">
                 <a class="proj-btn" href="https://www.etsy.com/shop/Seviath" target="_blank" rel="me noopener">Open the Etsy shop</a>
             </div>
+            <h3 class="card-sub">Listings on Gumroad</h3>
+            {gumroad_cards}
+            <h3 class="card-sub">Listings on Etsy</h3>
             {etsy_cards}
         </div>
     </section>"""

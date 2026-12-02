@@ -572,7 +572,7 @@ def contacts_body(site):
     <section class="section">
         <div class="card">
             <h2 class="section-title">{esc(site["name"])}</h2>
-            <p>Graphic designer, Twitch designer and illustrator. I am just starting out and learning to become a developer.
+            <p>Graphic designer, Twitch designer and illustrator. I design graphics for streamers, I am not a streamer myself. I am just starting out and learning to become a developer.
             I make logos, banners and stream overlays, character illustrations, and I am learning by building small tools and apps.</p>
             <h3 class="card-sub">What I am</h3>
             <ul class="tag-list">{roles}</ul>
@@ -1097,7 +1097,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
         "nationality": "Latvian",
         "url": f"{base}/",
         "alternateName": ["Seviath", "Santa Neilande", "Madara Neilande", "Santa Madara"],
-        "description": "Santa Madara Neilande is a graphic designer, Twitch designer and illustrator from Latvia, also known as Seviath.",
+        "description": "Santa Madara Neilande is a graphic designer, Twitch designer and illustrator from Latvia, also known as Seviath. She designs graphics for Twitch streamers and is not a streamer herself.",
         "mainEntityOfPage": {"@id": f"{base}/#website"},
         "jobTitle": "Digital Artist, Graphic Designer & Illustrator",
         "image": image,
@@ -1445,7 +1445,7 @@ def main():
             site, filename="index.html",
             title=f"Seviath is {name} - Graphic Designer, Twitch Designer & Illustrator",
             description=(f"Seviath is {name}, a graphic designer, Twitch designer and illustrator from Latvia. Official portfolio: graphic design, Twitch design (logos, banners, overlays), "
-                         "character illustration and software projects. Also learning DevOps."),
+                         "character illustration and software projects. Designs graphics for Twitch streamers, is not a streamer herself. Also learning DevOps."),
             keywords=(f"{name}, {name} portfolio, {name} designer, {name} illustrator, Seviath, Santa Neilande, Madara Neilande, portfolio, graphic designer, twitch design, "
                       "twitch logo, twitch banner, twitch overlay, stream design, illustrator, character design, "
                       "fantasy illustration, Unity, brochure design, poster design, logo design, "

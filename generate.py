@@ -760,7 +760,28 @@ def license_body(site):
     </section>"""
 
 
+SHOPS_FILE = ROOT / "data" / "shops.json"
+
+
+def listing_cards(items, shop):
+    cards = []
+    for it in items:
+        cards.append(
+            f"""<article class="listing">
+                <a class="listing-img" href="{esc(it["url"])}" target="_blank" rel="noopener"><img src="{esc(it["image"])}" alt="{esc(it["title"])}" loading="lazy" width="300" height="225"></a>
+                <h4 class="listing-title">{esc(it["title"])}</h4>
+                <p class="listing-desc">{esc(it["description"])}</p>
+                <p class="listing-license">{esc(it["license"])}</p>
+                <p class="listing-price">{esc(it["price"])}</p>
+                <a class="proj-btn listing-btn" href="{esc(it["url"])}" target="_blank" rel="noopener">View on {shop}</a>
+            </article>""")
+    return '<div class="listing-grid">\n' + "\n".join(cards) + "\n</div>"
+
+
 def shops_body(site):
+    shops = json.loads(SHOPS_FILE.read_text(encoding="utf-8")) if SHOPS_FILE.exists() else {"gumroad": [], "etsy": []}
+    gumroad_cards = listing_cards(shops["gumroad"], "Gumroad")
+    etsy_cards = listing_cards(shops["etsy"], "Etsy")
     return f"""<header class="hero">
         <h1 class="hero-name">Shops</h1>
         <p class="hero-tagline">Seviath &ndash; dark fantasy art &amp; design</p>
@@ -777,12 +798,14 @@ def shops_body(site):
             <div class="btn-grid">
                 <a class="proj-btn" href="https://petalsofiron.gumroad.com/" target="_blank" rel="me noopener">Open the Gumroad shop</a>
             </div>
+            {gumroad_cards}
             <h3 class="card-sub">Etsy &ndash; Seviath</h3>
             <p>Hand-drawn fantasy illustrations (an elf warrior girl, a monster), exclusive gothic logos and emblems with vector SVG and PNG files,
             floral channel banners, stream offline screens and Clip Studio Paint brushes. Each exclusive design is sold once.</p>
             <div class="btn-grid">
                 <a class="proj-btn" href="https://www.etsy.com/shop/Seviath" target="_blank" rel="me noopener">Open the Etsy shop</a>
             </div>
+            {etsy_cards}
         </div>
     </section>"""
 
@@ -1361,6 +1384,15 @@ code { background: rgba(140, 240, 35, 0.12); padding: 1px 6px; border-radius: 4p
 
 .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 12px 0; }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 12px; }
+.listing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 18px 0 8px; }
+.listing { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid rgba(140, 240, 35, 0.35); border-radius: 12px; background: rgba(13, 18, 11, 0.55); }
+.listing-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: #0d120b; }
+.listing-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.listing-title { margin: 6px 0 0; font-size: 1rem; }
+.listing-desc, .listing-license { margin: 0; font-size: 0.85rem; opacity: .85; }
+.listing-license { opacity: .65; font-size: 0.78rem; }
+.listing-price { margin: 4px 0; font-weight: 700; color: #8cf023; }
+.listing-btn { margin-top: auto; text-align: center; }
 .card-by { margin: 0 0 12px; font-size: 0.9rem; opacity: .75; letter-spacing: .02em; }
 .footer {
     max-width: 1100px;

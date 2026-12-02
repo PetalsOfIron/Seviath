@@ -804,10 +804,6 @@ CV_WORK = [
      "Carried out SEO optimization work, wrote long-form texts in WordPress, optimized pages for Google search and "
      "created product images. Performed page data analysis and selected Google Analytics tags, as well as "
      "researched keyword demand in Google. Also gained skills in working with Google Ads."),
-    ("Sales Assistant", "SIA \"Gabriēla\"", "15/05/2022 – 20/11/2022", "Latvia",
-     "Served customers in a wholesale store: advised on products, helped select suitable items and processed "
-     "purchases. Covered the cash register during colleagues' lunch breaks, ensuring uninterrupted customer "
-     "service. Monitored the sales floor orderliness and product availability."),
     ("Leisure Attendant", "Invalīdu atbalsta centrs", "01/09/2021 – 28/02/2022", "Latvia",
      "Prepared and organized documents and received payments for the centre's services. Provided administrative "
      "support for the centre's daily operations."),

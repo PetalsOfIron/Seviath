@@ -444,7 +444,7 @@ def apps_body(site):
             <h2 class="section-title">SeviathVRM</h2>
             <p>SeviathVRM turns a prompt or a picture into a rigged, textured anime character as a VRM file for VTubers: a full humanoid rig with fingers,
             face shapes for blinking and speaking, swaying hair and clothes, and clothes and hair made from your picture. Free and open source (GPL-3.0),
-            still in development: there is no installer yet, the source is on GitHub.</p>
+            still in development: there is no installer yet, the source is on GitHub. Created by Santa Madara Neilande (Seviath).</p>
             <div class="btn-grid">
                 <a class="proj-btn" href="https://github.com/PetalsOfIron/SeviathVRM" target="_blank" rel="noopener">SeviathVRM on GitHub</a>
             </div>

@@ -804,7 +804,7 @@ CV_WORK = [
      "Carried out SEO optimization work, wrote long-form texts in WordPress, optimized pages for Google search and "
      "created product images. Performed page data analysis and selected Google Analytics tags, as well as "
      "researched keyword demand in Google. Also gained skills in working with Google Ads."),
-    ("Leisure Attendant", "", "01/09/2021 – 28/02/2022", "Latvia",
+    ("Administrator", "", "01/09/2021 – 28/02/2022", "Latvia",
      "Prepared and organized documents and received payments for the centre's services. Provided administrative "
      "support for the centre's daily operations."),
     ("Visual Arts Teacher", "", "01/10/2019 – 31/05/2020", "Latvia",

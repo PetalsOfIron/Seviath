@@ -430,6 +430,7 @@ def apps_body(site):
     <section class="section">
         <div class="card">
             <h2 class="section-title">Seviathstudio</h2>
+            <p class="card-by">Created by &middot; {esc(site["name"])} &middot; Seviath</p>
             <p>A digital painting and illustration studio written in Rust, for artists who want deep control over their brushes: brush designer,
             gradient and textured brushes, layers with blend modes, selections and vector node editing, a sub view with references and navigator,
             a session recorder that exports your painting process to MP4, and pressure-pen tablet support. Free and open source, still in development.</p>
@@ -442,9 +443,10 @@ def apps_body(site):
     <section class="section">
         <div class="card">
             <h2 class="section-title">SeviathVRM</h2>
+            <p class="card-by">Created by &middot; {esc(site["name"])} &middot; Seviath</p>
             <p>SeviathVRM turns a prompt or a picture into a rigged, textured anime character as a VRM file for VTubers: a full humanoid rig with fingers,
             face shapes for blinking and speaking, swaying hair and clothes, and clothes and hair made from your picture. Free and open source (GPL-3.0),
-            still in development: there is no installer yet, the source is on GitHub. Created by Santa Madara Neilande (Seviath).</p>
+            still in development: there is no installer yet, the source is on GitHub.</p>
             <div class="btn-grid">
                 <a class="proj-btn" href="https://github.com/PetalsOfIron/SeviathVRM" target="_blank" rel="noopener">SeviathVRM on GitHub</a>
             </div>
@@ -454,6 +456,7 @@ def apps_body(site):
     <section class="section">
         <div class="card">
             <h2 class="section-title">SeviathSEO</h2>
+            <p class="card-by">Created by &middot; {esc(site["name"])} &middot; Seviath</p>
             <p>SeviathSEO checks a website for SEO problems, tells you what to fix, edits page titles, descriptions and code, and researches keywords.
             Free to use for Windows 10 and 11. It may not be resold, copied or redistributed.</p>
             <div class="btn-grid">
@@ -465,6 +468,7 @@ def apps_body(site):
     <section class="section">
         <div class="card">
             <h2 class="section-title">SeviathsUsefultools</h2>
+            <p class="card-by">Created by &middot; {esc(site["name"])} &middot; Seviath</p>
             <p>Free World of Warcraft addons with farming, codex, dungeon and raid and guild tools, for Retail (Midnight) and WoW Forever.</p>
             <div class="btn-grid">
                 <a class="proj-btn" href="usefultools.html">SeviathsUsefultools &ndash; details and download</a>
@@ -779,7 +783,6 @@ def shops_body(site):
             <div class="btn-grid">
                 <a class="proj-btn" href="https://www.etsy.com/shop/Seviath" target="_blank" rel="me noopener">Open the Etsy shop</a>
             </div>
-        </div>
         </div>
     </section>"""
 
@@ -1358,6 +1361,7 @@ code { background: rgba(140, 240, 35, 0.12); padding: 1px 6px; border-radius: 4p
 
 .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 12px 0; }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 12px; }
+.card-by { margin: 0 0 12px; font-size: 0.9rem; opacity: .75; letter-spacing: .02em; }
 .footer {
     max-width: 1100px;
     margin: 28px auto 28px;

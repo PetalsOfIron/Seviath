@@ -350,7 +350,7 @@ SET_TITLES = {"Petals": "Petals of Iron set", "Purple": "Purple Gothic set", "Ho
 # Brand projects: everything in images/design/<Brand>/ becomes buttons under the Design section.
 DESIGN_DIR = ROOT / "images" / "design"
 DESIGN_NAMES = {"UrbanDictionary": "Urban Dictionary"}
-DESIGN_LABELS = {"images/design/Tessel/showcasebanner1111.png": "Tessel banner"}
+DESIGN_LABELS = {"images/design/Tessel/showcasebanner1111.png": "Tessel banner", "images/design/Tessel/Apavsplakātsfiver.png": "Tessel poster"}
 DESIGN_BRANDS = {"Tessel": "Tessel brand kit", "Perfum": "Perfum brand kit", "Northbeam": "Northbeam company kit", "Football": "Football company kit", "UrbanDictionary": "Event design: Urban Dictionary student exhibition"}
 
 
@@ -378,7 +378,7 @@ def design_assets():
     return out
 
 
-DESIGN_TYPES = ["Logos", "Banners", "Panels", "Stream screens", "Brochures", "Business cards and stationery", "Posters and other"]
+DESIGN_TYPES = ["Logos", "Banners", "Panels", "Stream screens", "Brochures", "Business cards", "Email signatures", "Invoices", "Letterheads", "Envelopes", "Posters", "Tickets", "Other"]
 TWITCH_TYPES = {"": "Panels", "Corner": "Stream screens", "Starting": "Stream screens", "Brb": "Stream screens",
                 "Offline": "Stream screens", "Logo": "Logos", "Banner": "Banners"}
 
@@ -386,8 +386,13 @@ TWITCH_TYPES = {"": "Panels", "Corner": "Stream screens", "Starting": "Stream sc
 def design_type(label):
     low = label.lower()
     rules = [("Brochures", ("brochure",)),
-             ("Business cards and stationery", ("business card", "letterhead", "envelope", "invoice", "email signature")),
-             ("Posters and other", ("poster", "plakāts", "ticket")),
+             ("Business cards", ("business card",)),
+             ("Email signatures", ("email signature",)),
+             ("Invoices", ("invoice",)),
+             ("Letterheads", ("letterhead",)),
+             ("Envelopes", ("envelope",)),
+             ("Tickets", ("ticket",)),
+             ("Posters", ("poster", "plakāts")),
              ("Logos", ("logo", "emblem")),
              ("Banners", ("banner", "wallpaper")),
              ("Panels", ("panel",)),
@@ -395,7 +400,7 @@ def design_type(label):
     for name, words in rules:
         if any(w in low for w in words):
             return name
-    return "Posters and other"
+    return "Other"
 
 
 def design_by_type(items):

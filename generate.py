@@ -593,6 +593,7 @@ def contacts_body(site):
                 <a class="proj-btn" href="{esc(site["linkedin"])}" target="_blank" rel="me noopener">LinkedIn</a>
                 <a class="proj-btn" href="https://x.com/SMadNa5" target="_blank" rel="me noopener">X &ndash; art (@SMadNa5)</a>
                 <a class="proj-btn" href="https://x.com/SnakeSeviath" target="_blank" rel="me noopener">X &ndash; apps (@SnakeSeviath)</a>
+                <a class="proj-btn" href="https://www.artstation.com/smadna" target="_blank" rel="me noopener">ArtStation</a>
             </div>
         </div>
     </section>

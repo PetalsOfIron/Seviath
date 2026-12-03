@@ -557,6 +557,7 @@ def portfolio_body(site, projects):
         '<h3 class="card-sub">Marketing and web</h3>'
         '<p>I run my own online shops on Etsy and Gumroad, write product listings, and handle SEO, analytics and campaigns, so a design is not only made but also found and sold.</p>'
         '</div></section>'
+        '<section class="section" id="selected-projects"><h2 class="section-title">Selected projects</h2>' + selected_projects_html() + '</section>'
         '<section class="section" id="skills"><div class="card">'
         '<h2 class="section-title">Skills</h2>' + SKILLS_HTML +
         '</div></section>' + ABOUT_REDIRECT)
@@ -950,16 +951,36 @@ CV_EDU = [
 ]
 
 CV_PROJECTS = [
-    ("Seviath Studio", "her own digital painting application written in Rust, with a brush designer, gradients, layers, filters and tablet support."),
-    ("SeviathVRM", "open source tool that turns a prompt or a picture into a rigged anime character as a VRM file for VTubers (in development)."),
-    ("SeviathSEO", "Windows app that checks a website for SEO problems, edits page titles and descriptions and researches keywords; published on itch.io."),
-    ("SeviathsUsefultools", "World of Warcraft addons for the Retail and WoW Forever clients, published with download pages and releases."),
-    ("Twitch design", "complete streaming sets (alerts, panels, emotes, badges, overlays, logos)."),
-    ("Brand kits", "Tessel, Perfum, Northbeam and Strikeline company kits with logos, posters, banners, business cards, letterheads and invoices."),
-    ("Event design", "posters and graphics for the Urban Dictionary student exhibition."),
-    ("Shops on Gumroad and Etsy", "exclusive logos, banners and wallpapers, Twitch packs and Clip Studio Paint brush packs sold as digital downloads."),
-    ("Portfolio website", "self-built portfolio (seviath.art) with design, programming and art pages, shops, apps and videos."),
+    ("Seviath Studio", "her own digital painting application written in Rust, with a brush designer, gradients, layers, filters and tablet support.", "seviathstudio.html"),
+    ("SeviathVRM", "open source tool that turns a prompt or a picture into a rigged anime character as a VRM file for VTubers (in development).", "https://github.com/PetalsOfIron/SeviathVRM"),
+    ("SeviathSEO", "Windows app that checks a website for SEO problems, edits page titles and descriptions and researches keywords; published on itch.io.", "https://petalsofiron.itch.io/seviathseo"),
+    ("SeviathsUsefultools", "World of Warcraft addons in Retail and WoW Forever editions, published with download pages and releases.", "usefultools.html"),
+    ("Dota Item Creator", "private tool in development that generates Dota 2 hero cosmetic items from text prompts (not published).", None),
+    ("provisioning-scripts and jenkins-ci-demo", "DevOps practice projects on GitHub: provisioning scripts and a Jenkins CI demo.", "https://github.com/PetalsOfIron/provisioning-scripts"),
+    ("Twitch design", "complete streaming sets (alerts, panels, emotes, badges, overlays, logos).", "design.html"),
+    ("Brand kits", "Tessel, Perfum, Northbeam and Strikeline company kits with logos, posters, banners, business cards, letterheads and invoices.", "design.html"),
+    ("Event design", "posters and graphics for the Urban Dictionary student exhibition.", "design.html"),
+    ("Shops on Gumroad and Etsy", "exclusive logos, banners and wallpapers, Twitch packs and Clip Studio Paint brush packs sold as digital downloads.", "shops.html"),
+    ("Portfolio website", "self-built portfolio (seviath.art) with design, programming and art pages, shops, apps and videos.", None),
 ]
+
+CV_ACHIEVEMENTS = [
+    "Bachelor in Arts and Humanities, Liepāja University (2019).",
+    "Digital Media Practitioner certificate, Baltic Computer Academy (2020).",
+    "DevOps Implementation and Change Management certificate, Vidzeme University of Applied Sciences (2026, LQF 6).",
+    "Completed the DevOps Prerequisite, Git Basics and Jenkins for Beginners courses (Coursera, KodeKloud).",
+    "Published free and open source apps on GitHub and itch.io, and sell exclusive designs in own Gumroad and Etsy shops.",
+]
+
+
+def selected_projects_html():
+    def item(n, t, link):
+        name = f'<a href="{link}">{esc(n)}</a>' if link else esc(n)
+        return f"<li><strong>{name}</strong> – {esc(t)}</li>"
+    projects = "".join(item(n, t, l) for n, t, l in CV_PROJECTS)
+    ach = "".join(f"<li>{esc(a)}</li>" for a in CV_ACHIEVEMENTS)
+    return (f'<div class="card"><h3 class="card-sub">Projects</h3><ul class="feature-list">{projects}</ul>'
+            f'<h3 class="card-sub">Achievements</h3><ul class="feature-list">{ach}</ul></div>')
 
 CV_CERTS = [
     ("Coursera-KodeKloud-Jenkins-for-Beginners-Certificate.pdf", "Jenkins for Beginners (Nov 2026)", "Coursera / KodeKloud"),
@@ -986,7 +1007,6 @@ def cv_body(site):
     skills = "".join(f'<h3 class="card-sub">{esc(t)}</h3><ul class="tag-list">' + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>" for t, items in CV_SKILL_GROUPS)
     work = "".join(cv_entry(t, o, d, p, x) for t, o, d, p, x in CV_WORK)
     edu = "".join(cv_entry(*e) for e in CV_EDU)
-    projects = "".join(f"<li><strong>{esc(n)}</strong> – {esc(t)}</li>" for n, t in CV_PROJECTS)
     certs = "".join(
         f'<a class="proj-btn" href="files/certificates/{esc(f)}" target="_blank" rel="noopener noreferrer nofollow">{esc(t)}<br><small>{esc(o)} · PDF</small></a>'
         for f, t, o in CV_CERTS)
@@ -1035,7 +1055,7 @@ def cv_body(site):
 
     <section class="section">
         <h2 class="section-title">Selected projects</h2>
-        <div class="card"><ul class="feature-list">{projects}</ul></div>
+        {selected_projects_html()}
     </section>
     {EMAIL_SCRIPT}"""
 

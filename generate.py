@@ -951,9 +951,14 @@ CV_EDU = [
 
 CV_PROJECTS = [
     ("Seviath Studio", "her own digital painting application written in Rust, with a brush designer, gradients, layers, filters and tablet support."),
-    ("SeviathsUsefultools", "World of Warcraft addons for the Retail and Classic clients, published with download pages and releases."),
-    ("Twitch design and brand kits", "complete streaming sets (alerts, panels, emotes, badges, overlays, logos) and company brand kits with posters."),
-    ("Portfolio website", "self-built portfolio covering programming, design and illustration."),
+    ("SeviathVRM", "open source tool that turns a prompt or a picture into a rigged anime character as a VRM file for VTubers (in development)."),
+    ("SeviathSEO", "Windows app that checks a website for SEO problems, edits page titles and descriptions and researches keywords; published on itch.io."),
+    ("SeviathsUsefultools", "World of Warcraft addons for the Retail and WoW Forever clients, published with download pages and releases."),
+    ("Twitch design", "complete streaming sets (alerts, panels, emotes, badges, overlays, logos)."),
+    ("Brand kits", "Tessel, Perfum, Northbeam and Strikeline company kits with logos, posters, banners, business cards, letterheads and invoices."),
+    ("Event design", "posters and graphics for the Urban Dictionary student exhibition."),
+    ("Shops on Gumroad and Etsy", "exclusive logos, banners and wallpapers, Twitch packs and Clip Studio Paint brush packs sold as digital downloads."),
+    ("Portfolio website", "self-built portfolio (seviath.art) with design, programming and art pages, shops, apps and videos."),
 ]
 
 CV_CERTS = [

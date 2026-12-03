@@ -127,17 +127,22 @@ def main():
         name = p.get("name", "")
         if not s or s in skip_slugs or any(w in name.lower() for w in skip_words):
             continue
-        live.append((s, p))
+        aliases = {s} | {slug(p.get(k) or "") for k in ("custom_permalink", "permalink", "url", "short_url")} - {""}
+        live.append((s, p, aliases))
     if not live:
         sys.exit("No published products came back. Nothing changed.")
 
     data = json.loads(SHOPS.read_text(encoding="utf-8"))
     old = {slug(x["url"]): x for x in data.get("gumroad", [])}
     out, seen_titles, added, removed, repriced = [], set(), [], [], []
-    for s, p in live:
+    matched = set()
+    for s, p, aliases in live:
         url = (p.get("short_url") or p.get("url"))
-        if s in old:
-            item = dict(old[s])
+        match = next((k for k in old if k in aliases), None)
+        if match:
+            s = match
+            matched.add(match)
+            item = dict(old[match])
             new_price = price(p) or item.get("price", "")
             if new_price != item.get("price"):
                 repriced.append(f'{item["title"]}: {item.get("price")} -> {new_price}')
@@ -153,9 +158,10 @@ def main():
             continue  # no duplicates
         seen_titles.add(key)
         out.append(item)
-    kept = {slug(x["url"]) for x in out}
-    removed = [x["title"] for s, x in old.items() if s not in kept]
+    kept = matched
+    removed = [x["title"] for k, x in old.items() if k not in kept]
     if old and len(removed) > max(3, len(old) // 2) and "--force" not in sys.argv and not dry:
+        print(f"API returned {len(products)} products, {len(live)} usable.")
         sys.exit(f"Refusing to remove {len(removed)} of {len(old)} listings at once (looks wrong). "
                  "Nothing changed. Run with --force if this is really intended.")
 

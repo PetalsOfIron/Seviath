@@ -552,7 +552,7 @@ def portfolio_body(site, projects):
         '<p>Logos, banners, panels, stream screens, emotes, posters, brochures, business cards and full brand kits. I design for streamers and small brands; '
         'I am not a streamer myself. The collection is on the <a href="design.html">Design</a> page, and ready-made packs are in my <a href="shops.html">shops</a>.</p>'
         '<h3 class="card-sub">Programming and apps</h3>'
-        '<p>I write tools that make my own work easier: a digital painting app, a VRM character maker, a website checker and World of Warcraft addons. '
+        '<p>I write tools and apps: a digital painting app, a VRM character maker, an SEO website checker and helper, and World of Warcraft addons. '
         'I work in Python and use Git, GitHub and Jenkins, and I build with Claude Code. See <a href="programming.html">Programming</a> and <a href="apps.html">Apps</a>.</p>'
         '<h3 class="card-sub">Marketing and web</h3>'
         '<p>I run my own online shops on Etsy and Gumroad, write product listings, and handle SEO, analytics and campaigns, so a design is not only made but also found and sold.</p>'

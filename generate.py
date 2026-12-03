@@ -847,7 +847,7 @@ CV_SKILL_GROUPS = [
     ("Video and animation", ["Premiere", "After Effects", "DaVinci Resolve", "Movavi Video Editor", "Video editing", "2D animation", "Live2D Cubism", "VTuber characters",
                              "VRoid textures", "VRoid Studio", "VBridger", "Inochi Creator", "Animation", "Blender", "Unity", "Unity UI", "Processing"]),
     ("Marketing and web", ["SEO", "Google Analytics", "Google Ads", "WordPress", "Framer", "Website design", "Keyword research",
-                           "Product listing", "Brand management", "Online sales", "Selling digital products", "SEO copywriting",
+                           "Product listing", "Brand management", "Online sales", "Selling digital products", "Online shop management (Etsy, Gumroad)", "Sales analysis", "Email marketing", "SEO copywriting",
                            "SEO audits", "Google Search Console", "Social media content", "Client communication", "Data analysis",
                            "Data entry"]),
     ("Technical", ["Python", "C# / C++ / Java basics", "Git / GitHub", "Jenkins (basics)", "Terminal", "Visual Studio Code", "Python scripting",

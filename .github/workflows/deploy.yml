@@ -3,6 +3,7 @@ name: Deploy Portfolio with Python
 on:
   push:
     branches: ["main"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -31,7 +32,7 @@ jobs:
       - name: Collect public files
         run: |
           mkdir _site
-          rsync -a --exclude='_site' --exclude='.git' --exclude='.github' --exclude='data' --exclude='generate.py' --exclude='README.md' --exclude='LICENSE' ./ _site/
+          rsync -a --exclude='_site' --exclude='.git' --exclude='.github' --exclude='data' --exclude='tools' --exclude='generate.py' --exclude='README.md' --exclude='LICENSE' ./ _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

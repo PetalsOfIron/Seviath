@@ -851,7 +851,7 @@ CV_SKILL_GROUPS = [
                            "SEO audits", "Google Search Console", "Social media content", "Client communication", "Data analysis",
                            "Data entry"]),
     ("Technical", ["Python", "C# / C++ / Java basics", "Git / GitHub", "Jenkins (basics)", "Terminal", "Visual Studio Code", "Python scripting",
-                   "Linux (Arch, Ubuntu)", "MS Word", "MS Excel", "PowerPoint", "AI tools"]),
+                   "Linux (Arch, Ubuntu)", "MS Word", "MS Excel", "PowerPoint", "AI tools", "Claude Code"]),
     ("DevOps", ["Change management", "Value stream mapping", "Kaizen", "GRC", "Target operating model",
                 "Transformational leadership", "Agile"]),
 ]

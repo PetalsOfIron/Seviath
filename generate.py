@@ -905,12 +905,20 @@ def license_body(site):
 SHOPS_FILE = ROOT / "data" / "shops.json"
 
 
+def listing_img(it):
+    """Listing picture; synced listings may have none yet, then the picture is simply left out."""
+    if not it.get("image"):
+        return ""
+    return (f'<a class="listing-img" href="{esc(it["url"])}" target="_blank" rel="noopener">'
+            f'<img src="{esc(it["image"])}" alt="{esc(it["title"])}" loading="lazy" width="300" height="225"></a>')
+
+
 def listing_cards(items, shop):
     cards = []
     for it in items:
         cards.append(
             f"""<article class="listing">
-                <a class="listing-img" href="{esc(it["url"])}" target="_blank" rel="noopener"><img src="{esc(it["image"])}" alt="{esc(it["title"])}" loading="lazy" width="300" height="225"></a>
+                {listing_img(it)}
                 <h4 class="listing-title">{esc(it["title"])}</h4>
                 <p class="listing-desc">{esc(it["description"])}</p>
                 <p class="listing-license">{esc(it["license"])}</p>

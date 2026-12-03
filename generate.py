@@ -5,7 +5,7 @@ Portfolio generator - builds the whole static site from data/*.json.
 Pages:  index.html (Portfolio), contacts.html, seviathstudio.html,
         portfolio.html (redirect to index), sitemap.xml, robots.txt, style.css
 
-Edit data/projects.json for works and data/site.json for contact info and the
+Edit data/design.json, programming.json, art.json and videos.json for works (see data/README.md) and data/site.json for contact info and the
 Seviathstudio download link, then run:
 
     python3 generate.py
@@ -20,7 +20,10 @@ from urllib.parse import quote
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-PROJECTS_FILE = ROOT / "data" / "projects.json"
+# One JSON file per section: add new works to these files, no code editing needed (see data/README.md).
+WORK_FILES = [("programming", ROOT / "data" / "programming.json"), ("design", ROOT / "data" / "design.json"),
+              ("illustration", ROOT / "data" / "art.json"), ("video", ROOT / "data" / "videos.json")]
+PROJECTS_FILE = WORK_FILES[0][1]  # kept for older references
 SITE_FILE = ROOT / "data" / "site.json"
 
 
@@ -33,14 +36,31 @@ def esc(text):
     return html.escape(str(text), quote=True)
 
 
+def load_works():
+    """Read every section file; the section comes from the file name. An entry may list several
+    pictures in "images": each becomes its own work named "<title> 1", "<title> 2" and so on."""
+    works = []
+    for section, path in WORK_FILES:
+        for q in load(path).get("projects", []):
+            q = dict(q)
+            q.setdefault("section", section)
+            if isinstance(q.get("images"), list):
+                for i, href in enumerate(q.pop("images"), 1):
+                    works.append({**q, "title": f'{q["title"]} {i}', "href": href})
+            else:
+                works.append(q)
+    return works
+
+
 # ---------------------------------------------------------------- portfolio
 
 def render_button(project):
     title = esc(project.get("title", "Untitled"))
     href = esc(project.get("href", "#"))
+    tip = esc(f'{project.get("title", "Untitled")} - {project.get("copyright") or "(c) Seviath"}. License: {LICENSE_URL}')
     if project.get("type", "image") == "video":
-        return f'<a class="proj-btn" href="{href}" target="_blank" rel="noopener">🎬 {title} (YouTube)</a>'
-    return f'<a class="proj-btn" href="{href}" target="_blank" rel="noopener">{title}</a>'
+        return f'<a class="proj-btn" href="{href}" target="_blank" rel="noopener" title="{tip}">🎬 {title} (YouTube)</a>'
+    return f'<a class="proj-btn" href="{href}" target="_blank" rel="noopener" title="{tip}">{title}</a>'
 
 
 def render_section(projects, section_id):
@@ -1489,7 +1509,7 @@ code { background: rgba(201, 166, 232, 0.12); padding: 1px 6px; border-radius: 4
 CSS_VERSION = hashlib.md5(CSS.encode("utf-8")).hexdigest()[:8]
 # Changes whenever the generator or data change. Page links carry it so a browser that cached an
 # older copy of a page (GitHub Pages allows 10 minutes) fetches the fresh one after a deploy.
-BUILD = hashlib.md5(b"".join(p.read_bytes() for p in (Path(__file__), PROJECTS_FILE, SITE_FILE))).hexdigest()[:8]
+BUILD = hashlib.md5(b"".join(p.read_bytes() for p in (Path(__file__), SITE_FILE, *[f for _, f in WORK_FILES]))).hexdigest()[:8]
 
 
 def main():
@@ -1497,7 +1517,7 @@ def main():
     site["email"] = base64.b64decode(site.pop("email_b64")).decode("utf-8")[::-1]
     if site.get("form_key") and ("commissions.html", "Commissions") not in NAV:
         NAV.append(("commissions.html", "Commissions"))
-    projects = load(PROJECTS_FILE).get("projects", [])
+    projects = load_works()
     name = site["name"]
     base = site["url"].rstrip("/")
     s = site["seviathstudio"]
@@ -1687,6 +1707,17 @@ def main():
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
     (ROOT / "style.css").write_text(CSS, encoding="utf-8")
     print("Generated: sitemap.xml, robots.txt, style.css")
+
+    # coverage check: every picture under images/ must be linked on some page
+    from urllib.parse import unquote
+    pages_text = unquote("".join((ROOT / f).read_text(encoding="utf-8") for f in pages))
+    unlinked = [str(q.relative_to(ROOT)).replace("\\", "/") for q in (ROOT / "images").rglob("*")
+                if q.suffix.lower() in (".png", ".jpg", ".jpeg", ".gif", ".webp")
+                and str(q.relative_to(ROOT)).replace("\\", "/") not in pages_text and q.name != "seviath-banner.jpg"]
+    if unlinked:
+        print(f"WARNING: {len(unlinked)} images are not linked on any page, add them to a data/*.json file:")
+        for q in unlinked[:20]:
+            print("   ", q)
 
 
 if __name__ == "__main__":

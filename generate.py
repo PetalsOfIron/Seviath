@@ -959,23 +959,13 @@ CV_PROJECTS = [
     ("provisioning-scripts and jenkins-ci-demo", "DevOps practice projects on GitHub: provisioning scripts and a Jenkins CI demo.", "https://github.com/PetalsOfIron/provisioning-scripts"),
 ]
 
-CV_ACHIEVEMENTS = [
-    "Bachelor in Arts and Humanities, Liepāja University (2019).",
-    "Digital Media Practitioner certificate, Baltic Computer Academy (2020).",
-    "DevOps Implementation and Change Management certificate, Vidzeme University of Applied Sciences (2026, LQF 6).",
-    "Completed the DevOps Prerequisite, Git Basics and Jenkins for Beginners courses (Coursera, KodeKloud).",
-    "Published free and open source apps on GitHub and itch.io.",
-]
-
 
 def selected_projects_html():
     def item(n, t, link):
         name = f'<a href="{link}">{esc(n)}</a>' if link else esc(n)
         return f"<li><strong>{name}</strong> – {esc(t)}</li>"
     projects = "".join(item(n, t, l) for n, t, l in CV_PROJECTS)
-    ach = "".join(f"<li>{esc(a)}</li>" for a in CV_ACHIEVEMENTS)
-    return (f'<div class="card"><h3 class="card-sub">Projects</h3><ul class="feature-list">{projects}</ul>'
-            f'<h3 class="card-sub">Achievements</h3><ul class="feature-list">{ach}</ul></div>')
+    return (f'<div class="card"><ul class="feature-list">{projects}</ul></div>')
 
 CV_CERTS = [
     ("Coursera-KodeKloud-Jenkins-for-Beginners-Certificate.pdf", "Jenkins for Beginners (Nov 2026)", "Coursera / KodeKloud"),

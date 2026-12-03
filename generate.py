@@ -514,7 +514,7 @@ def portfolio_body(site, projects):
              '<p><strong>Design and graphics:</strong> Photoshop, Illustrator, InDesign, Lightroom, Affinity, Canva, Inkscape, Clip Studio Paint, Krita, graphic design, branding, graphic design assets, Twitch assets, illustration, digital painting, vector graphics, mockups, print-ready files (CMYK), design fundamentals, photography and photo editing.</p>'
              '<p><strong>Video and animation:</strong> Premiere, After Effects, DaVinci Resolve, Movavi Video Editor, video editing, 2D animation, Live2D Cubism, Inochi Creator, VBridger, VTuber characters, VRoid Studio, Blender, Unity, Unity UI, Processing.</p>'
              '<p><strong>Marketing and web:</strong> SEO, Google Analytics, Google Ads, WordPress, Framer, website design, product listing, brand management, online shop management (Etsy, Gumroad), selling digital products, sales analysis, email marketing, Google Search Console, social media content, client communication, data analysis, data entry.</p>'
-             '<p><strong>Technical:</strong> Python, C# / C++ / Java basics, Git / GitHub, Jenkins (basics), terminal, Visual Studio Code, Linux (Arch, Ubuntu), MS Word, MS Excel, PowerPoint, AI tools, Claude Code.</p>'
+             '<p><strong>Technical:</strong> Python, game addon development (Lua, Python), C# / C++ / Java basics, Git / GitHub, Jenkins (basics), terminal, Visual Studio Code, Linux (Arch, Ubuntu), MS Word, MS Excel, PowerPoint, AI tools, Claude Code.</p>'
              '<p><strong>DevOps:</strong> Change management, value stream mapping, Kaizen, GRC, target operating model, '
              'transformational leadership, Agile.</p>'
              '</div></section>']
@@ -835,7 +835,7 @@ CV_SKILL_GROUPS = [
     ("Design and graphics", ["Photoshop", "Illustrator", "InDesign", "Lightroom", "Affinity", "Canva", "Inkscape", "Clip Studio Paint", "Krita", "Graphic design", "Branding", "Graphic design assets", "Illustration", "Digital painting", "Vector graphics", "Mockups", "Print-ready files (CMYK)", "Design fundamentals", "Photography and photo editing"]),
     ("Video and animation", ["Premiere", "After Effects", "DaVinci Resolve", "Movavi Video Editor", "Video editing", "2D animation", "Live2D Cubism", "Inochi Creator", "VBridger", "VTuber characters", "VRoid Studio", "Blender", "Unity", "Unity UI", "Processing"]),
     ("Marketing and web", ["SEO", "Google Analytics", "Google Ads", "WordPress", "Framer", "Website design", "Product listing", "Brand management", "Online shop management (Etsy, Gumroad)", "Selling digital products", "Sales analysis", "Email marketing", "Google Search Console", "Social media content", "Client communication", "Data analysis", "Data entry"]),
-    ("Technical", ["Python", "C# / C++ / Java basics", "Git / GitHub", "Jenkins (basics)", "Terminal", "Visual Studio Code", "Linux (Arch, Ubuntu)", "MS Word", "MS Excel", "PowerPoint", "AI tools", "Claude Code"]),
+    ("Technical", ["Python", "Game addon development (Lua, Python)", "C# / C++ / Java basics", "Git / GitHub", "Jenkins (basics)", "Terminal", "Visual Studio Code", "Linux (Arch, Ubuntu)", "MS Word", "MS Excel", "PowerPoint", "AI tools", "Claude Code"]),
     ("DevOps", ["Change management", "Value stream mapping", "Kaizen", "GRC", "Target operating model",
                 "Transformational leadership", "Agile"]),
 ]

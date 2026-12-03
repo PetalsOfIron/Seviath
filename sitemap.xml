@@ -49,6 +49,7 @@
     <image:image><image:loc>https://seviath.art/images/Urban2.png</image:loc><image:title>Urban Dictionary poster</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/twitch/Hood/logo/Hoodlogo.png</image:loc><image:title>Hooded gamer logo large</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/twitch/Lavender/Overlay/lavenderoverlay.png</image:loc><image:title>Lavender stream overlay</image:title></image:image>
+    <image:image><image:loc>https://seviath.art/images/design/Otherdesigns/TWITTERBANNER/CrimsonMoonGarden.png</image:loc><image:title>Crimson Moon Garden – X header banner</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/elven.png</image:loc><image:title>Elfen lady illustration</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/redhead1.png</image:loc><image:title>Red head illustration</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/bottlepirate.png</image:loc><image:title>Pirate illustration</image:title></image:image>
@@ -337,6 +338,10 @@
   </url>
   <url>
     <loc>https://seviath.art/work/lavender-stream-overlay-07ff06.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://seviath.art/work/crimson-moon-garden-x-header-banner-6f22a9.html</loc>
     <lastmod>2026-12-03</lastmod>
   </url>
   <url>

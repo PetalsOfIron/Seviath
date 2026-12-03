@@ -251,6 +251,13 @@
    "group": "Stream screens",
    "type": "image",
    "href": "images/twitch/Lavender/Overlay/lavenderoverlay.png"
+  },
+  {
+   "title": "Crimson Moon Garden – X header banner",
+   "group": "Banners",
+   "type": "image",
+   "href": "images/design/Otherdesigns/TWITTERBANNER/CrimsonMoonGarden.png",
+   "description": "X header banner: a red moon, cherry blossoms, a lantern and butterflies with the text Welcome, Wanderer to the Crimson Moon Garden."
   }
  ]
 }

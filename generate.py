@@ -58,6 +58,9 @@ def render_button(project):
     title = esc(project.get("title", "Untitled"))
     href = esc(project.get("href", "#"))
     tip = esc(f'{project.get("title", "Untitled")} - {project.get("copyright") or "(c) Seviath"}. License: {LICENSE_URL}')
+    link = work_link(project.get("title", "Untitled"), project.get("href", ""))
+    if link and project.get("type", "image") != "video":
+        return f'<a class="proj-btn" href="{esc(link)}" title="{tip}">{title}</a>'
     if project.get("type", "image") == "video":
         return f'<a class="proj-btn" href="{href}" target="_blank" rel="noopener" title="{tip}">🎬 {title} (YouTube)</a>'
     return f'<a class="proj-btn" href="{href}" target="_blank" rel="noopener" title="{tip}">{title}</a>'
@@ -96,6 +99,37 @@ def asset_url(href):
     f = ROOT / href
     ver = hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else "0"
     return quote(href) + "?v=" + ver
+
+
+# ------------------------------------------------------------- work pages
+# Every picture gets its own small page (work/<name>.html) so the browser tab shows the site icon
+# instead of the picture's thumbnail. Buttons on the section pages open these pages.
+WORK_PAGES = {}   # picture path -> {"slug", "title", "back", "back_label"}
+CURRENT_SECTION = ["index.html", "About"]
+IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp")
+
+
+def work_link(title, href):
+    """Return the link a button should use: the work page for a picture, the plain link for anything else."""
+    if href.startswith("http") or not href.lower().endswith(IMAGE_EXT):
+        return None
+    if href not in WORK_PAGES:
+        base = re.sub(r"[^a-z0-9]+", "-", str(title).lower()).strip("-")[:50] or "work"
+        slug = f"{base}-{hashlib.md5(href.encode('utf-8')).hexdigest()[:6]}"
+        WORK_PAGES[href] = {"slug": slug, "title": str(title), "back": CURRENT_SECTION[0], "back_label": CURRENT_SECTION[1]}
+    return f'work/{WORK_PAGES[href]["slug"]}.html'
+
+
+def work_page_body(site, href, w):
+    t = esc(w["title"])
+    return (f'<header class="hero">\n        <h1 class="hero-name">{t}</h1>\n'
+            f'        <p class="hero-tagline">By Seviath &ndash; {esc(w["back_label"])}</p>\n    </header>\n\n'
+            f'    <section class="section"><div class="card">\n'
+            f'        <a href="{esc(asset_url(href))}"><img class="work-img" src="{esc(asset_url(href))}" alt="{t} by Seviath" decoding="async"></a>\n'
+            f'        <p>&copy; Seviath. All rights reserved. Showcase preview. License: <a href="license.html">license.html</a>. '
+            f'To use or buy a design, see the <a href="shops.html">shops</a> or <a href="commissions.html">commissions</a>.</p>\n'
+            f'        <div class="btn-grid"><a class="proj-btn" href="{w["back"]}">&larr; Back to {esc(w["back_label"])}</a></div>\n'
+            f'    </div></section>')
 
 
 def abs_url(site, href):
@@ -429,10 +463,10 @@ def design_by_type(items):
         entries.append((p.get("group") or design_type(p["title"]), render_button(p), p))
     for title, pieces in DESIGN_STANDALONE:
         for label, href in pieces:
-            btn = f'<a class="proj-btn" href="{esc(asset_url(href))}" target="_blank" rel="noopener" title="{esc(label)}">{esc(label)}</a>'
+            btn = f'<a class="proj-btn" href="{esc(work_link(label, href) or asset_url(href))}" title="{esc(label)}">{esc(label)}</a>'
             entries.append((design_type(label), btn, {"title": label, "href": href, "type": "image"}))
     for a in design_assets():
-        btn = (f'<a class="proj-btn" href="{esc(asset_url(a["href"]))}" target="_blank" rel="noopener" '
+        btn = (f'<a class="proj-btn" href="{esc(work_link(a["label"], a["href"]) or asset_url(a["href"]))}" '
                f'title="{esc(a["label"])}">{esc(a["label"])}</a>')
         ld = {"title": a["label"], "href": a["href"], "type": "image"}
         entries.append((design_type(a["label"]), btn, ld))
@@ -442,7 +476,7 @@ def design_by_type(items):
         stitle = SET_TITLES.get(a["set"], a["set"] + " set")
         label = f'{stitle}: {a["label"]}'
         kind = TWITCH_TYPES[a["folder"]]
-        btn = (f'<a class="proj-btn" href="{esc(asset_url(a["href"]))}" target="_blank" rel="noopener" '
+        btn = (f'<a class="proj-btn" href="{esc(work_link(label, a["href"]) or asset_url(a["href"]))}" '
                f'title="{esc(label)}">{esc(label)}{" (animated)" if a["gif"] else ""}</a>')
         entries.append((kind, btn, {"title": label, "href": a["href"], "type": "image"}))
     order = DESIGN_TYPES + sorted({e[0] for e in entries} - set(DESIGN_TYPES))
@@ -589,6 +623,7 @@ def portfolio_body(site, projects):
 def section_page(site, projects, key):
     """Design, Programming and Art pages: one section per page."""
     fname, title, sid, _nav = SECTION_PAGES[key]
+    CURRENT_SECTION[:] = [fname, title]
     kind = ("image",) if key == "illustration" else ()
     items = [p for p in projects if p.get("section") == key
              and (not kind or (p.get("type", "image") == "video") == (kind[0] == "video"))]
@@ -1161,10 +1196,10 @@ def tools_body(site):
 NAV = [("index.html", "About"), ("cv.html", "CV"), ("art.html", "Art"), ("design.html", "Design"), ("programming.html", "Programming"), ("apps.html", "Apps"), ("videos.html", "Videos"), ("contacts.html", "Contacts"), ("shops.html", "Shops")]
 
 
-def layout(site, *, filename, title, description, body, keywords, extra_ld=None, og_type="website", robots="index, follow, max-image-preview:large"):
+def layout(site, *, filename, title, description, body, keywords, extra_ld=None, og_type="website", robots="index, follow, max-image-preview:large", og_image=None, base_tag=False):
     base = site["url"].rstrip("/")
     url = f"{base}/" if filename == "index.html" else f"{base}/{filename}"
-    image = f"{base}/images/seviath-logo.png"
+    image = og_image or f"{base}/images/seviath-logo.png"
     nav = "".join(
         (f'<a href="{f}" target="_blank" rel="noopener">{esc(n)}</a>' if f.startswith("http")
          else f'<a href="{f}?v={BUILD}"' + (' aria-current="page"' if f == filename else "") + f'>{esc(n)}</a>')
@@ -1194,7 +1229,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
     if filename not in ("index.html", "404.html"):
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": site["name"], "item": f"{base}/"},
-            {"@type": "ListItem", "position": 2, "name": dict(NAV).get(filename, filename), "item": url}]})
+            {"@type": "ListItem", "position": 2, "name": dict(NAV).get(filename, title if filename.startswith("work/") else filename), "item": url}]})
     if extra_ld:
         graph.extend(extra_ld if isinstance(extra_ld, list) else [extra_ld])
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
@@ -1202,6 +1237,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+{'<base href="' + base + '/">' if base_tag else ""}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
@@ -1375,6 +1411,7 @@ main > .hero:first-child { margin-top: 14vh; }
     gap: 16px;
 }
 
+.work-img { display: block; max-width: 100%; height: auto; margin: 0 auto 18px; border-radius: 10px; }
 .proj-btn {
     background: var(--btn-bg);
     color: var(--btn-text);
@@ -1679,9 +1716,25 @@ def main():
 <body><a href="index.html">Portfolio</a></body></html>
 """,
     }
+    (ROOT / "work").mkdir(exist_ok=True)
+    for old_page in (ROOT / "work").glob("*.html"):
+        old_page.unlink()
+    for href, w in WORK_PAGES.items():
+        pages[f'work/{w["slug"]}.html'] = layout(
+            site, filename=f'work/{w["slug"]}.html', base_tag=True, og_image=abs_url(site, href),
+            title=f'{w["title"]} - {name} (Seviath)',
+            description=f'{w["title"]} by {name} (Seviath), from the {w["back_label"]} section of the portfolio. Showcase preview, all rights reserved.',
+            keywords=f'{w["title"]}, Seviath, {w["back_label"].lower()}, {name}',
+            body=work_page_body(site, href, w),
+            extra_ld={"@type": "ImageObject", "name": w["title"], "contentUrl": abs_url(site, href),
+                      "creator": {"@id": f"{base}/#person"}, "creditText": "Seviath",
+                      "copyrightNotice": site.get("copyright", "(c) Seviath. All rights reserved."),
+                      "license": site.get("license", LICENSE_URL)})
     for fname, content in pages.items():
         (ROOT / fname).write_text(content, encoding="utf-8")
-        print(f"Generated: {fname}")
+        if not fname.startswith("work/"):
+            print(f"Generated: {fname}")
+    print(f"Generated: {len(WORK_PAGES)} work pages")
 
     urls = [f"{base}/", f"{base}/design.html", f"{base}/programming.html", f"{base}/art.html", f"{base}/cv.html", f"{base}/shops.html", f"{base}/apps.html", f"{base}/license.html", f"{base}/videos.html", f"{base}/seviathstudio.html", f"{base}/usefultools.html"]
     # image entries help Google Images find the illustrations and designs
@@ -1691,6 +1744,7 @@ def main():
         for p in [q for q in projects if not q.get("href", "").startswith("http")]
         + [{"title": a["label"] + " - Twitch design", "href": a["href"]} for a in twitch_assets()]
         + [{"title": a["label"], "href": a["href"]} for a in design_assets() if a["href"].lower().endswith((".png", ".jpg", ".jpeg", ".webp"))])
+    urls += [f'{base}/work/{w["slug"]}.html' for w in WORK_PAGES.values()]
     entries = "".join(
         f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{datetime.date.today().isoformat()}</lastmod>\n{img_xml if u == f'{base}/design.html' else ''}  </url>\n" for u in urls)
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'

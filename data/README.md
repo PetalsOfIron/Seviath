@@ -41,3 +41,9 @@ entry at the end of the list. You never need to edit generate.py or any .html fi
 - Showcase pictures must be watermarked (PREVIEW tiles and the name in all four corners). Never put the unwatermarked original in `images/`.
 - Keep the names the way the work is known as. Use an artist name only: Seviath.
 - Do not put personal data (real address, email, ID) into titles or pictures.
+
+## Work pages
+
+Every picture in these files also gets its own page, `work/<name>.html`, built automatically
+(site icon, title, license line, back link). The buttons on Design, Art and the other pages open that page.
+You do not need to create it: add the entry, run the publish script.

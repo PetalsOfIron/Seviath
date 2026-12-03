@@ -50,6 +50,7 @@
     <image:image><image:loc>https://seviath.art/images/twitch/Hood/logo/Hoodlogo.png</image:loc><image:title>Hooded gamer logo large</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/twitch/Lavender/Overlay/lavenderoverlay.png</image:loc><image:title>Lavender stream overlay</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/design/Otherdesigns/TWITTERBANNER/CrimsonMoonGarden.png</image:loc><image:title>Crimson Moon Garden – X header banner</image:title></image:image>
+    <image:image><image:loc>https://seviath.art/images/twitch/OtherDesignWorks/Banner/WhereTheNightBlooms.png</image:loc><image:title>Where the Night Blooms – banner</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/elven.png</image:loc><image:title>Elfen lady illustration</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/redhead1.png</image:loc><image:title>Red head illustration</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/bottlepirate.png</image:loc><image:title>Pirate illustration</image:title></image:image>
@@ -60,7 +61,6 @@
     <image:image><image:loc>https://seviath.art/images/twitch/OtherDesignWorks/Banner/FloralWallpaper.png</image:loc><image:title>Floral Wallpaper</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/twitch/OtherDesignWorks/Banner/Snake%20and%20rosesgreen.png</image:loc><image:title>Snake Wallpaper</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/twitch/OtherDesignWorks/Banner/Skullblue.png</image:loc><image:title>Skull and chains Wallpaper</image:title></image:image>
-    <image:image><image:loc>https://seviath.art/images/twitch/OtherDesignWorks/Banner/WhereTheNightBlooms.png</image:loc><image:title>Where the Night Blooms – wallpaper</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/Illustration/Monster.png</image:loc><image:title>Monster</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/Illustration/girl.png</image:loc><image:title>Elf warrior</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/catgirl.png</image:loc><image:title>Wolf girl illustration</image:title></image:image>
@@ -347,6 +347,10 @@
     <lastmod>2026-12-03</lastmod>
   </url>
   <url>
+    <loc>https://seviath.art/work/where-the-night-blooms-banner-7e8a44.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
     <loc>https://seviath.art/work/brochure-first-side-e6e001.html</loc>
     <lastmod>2026-12-03</lastmod>
   </url>
@@ -608,10 +612,6 @@
   </url>
   <url>
     <loc>https://seviath.art/work/skull-and-chains-wallpaper-b4b751.html</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-  <url>
-    <loc>https://seviath.art/work/where-the-night-blooms-wallpaper-7e8a44.html</loc>
     <lastmod>2026-12-03</lastmod>
   </url>
   <url>

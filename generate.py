@@ -58,8 +58,8 @@ SECTIONS = [
 
 
 SECTION_INFO = {
-    "programming-grid": ("Programming projects",
-        "Software projects by Santa Madara Neilande: World of Warcraft addons, a digital painting app, "
+    "programming-grid": ("Programming & DevOps projects",
+        "Software and DevOps projects by Santa Madara Neilande: World of Warcraft addons, a digital painting app, "
         "provisioning scripts and CI demos on GitHub."),
     "design-grid": ("Graphic design and Twitch design",
         "Graphic design and Twitch design work sorted by type: logos, banners, panels, stream screens, brochures, business cards and posters."),
@@ -509,7 +509,7 @@ def portfolio_body(site, projects):
              'from Baltic Computer Academy. Her work is graphic design: vector graphics, logos, posters, brochures, brand kits and Twitch / VTuber '
              'graphics such as banners, overlays and emotes, as well as digital character illustration.</p>'
              '<p>She works in Adobe Photoshop, Illustrator, InDesign, After Effects and Premiere, Clip Studio Paint, Inkscape and Blender. '
-             'Alongside design she has made a digital painting app (Seviathstudio) and World of Warcraft addons (SeviathsUsefultools).</p>'
+             'Alongside design she is learning DevOps and has made a digital painting app (Seviathstudio) and World of Warcraft addons (SeviathsUsefultools).</p>'
              '<h3 class="card-sub">Skills</h3>'
              '<p><strong>Design and graphics:</strong> Photoshop, Illustrator, InDesign, Lightroom, Canva, Inkscape, Clip Studio Paint, graphic design, '
              'logos and branding, brand kits, business cards and letterheads, social media graphics, posters, ad banners and assets, Twitch assets, '
@@ -522,7 +522,7 @@ def portfolio_body(site, projects):
              'client communication, data analysis, data entry.</p>'
              '<p><strong>Technical:</strong> Python, C# / C++ / Java basics, Git / GitHub, Jenkins (basics), terminal, Python scripting, Linux (Arch, Ubuntu), '
              'MS Word, MS Excel, PowerPoint, AI tools.</p>'
-             '<p><strong>Management and processes:</strong> Change management, value stream mapping, Kaizen, GRC, target operating model, '
+             '<p><strong>DevOps:</strong> Change management, value stream mapping, Kaizen, GRC, target operating model, '
              'transformational leadership, Agile.</p>'
              '</div></section>']
     lds = []
@@ -852,7 +852,7 @@ CV_SKILL_GROUPS = [
                            "Data entry"]),
     ("Technical", ["Python", "C# / C++ / Java basics", "Git / GitHub", "Jenkins (basics)", "Terminal", "Python scripting",
                    "Linux (Arch, Ubuntu)", "MS Word", "MS Excel", "PowerPoint", "AI tools"]),
-    ("Management and processes", ["Change management", "Value stream mapping", "Kaizen", "GRC", "Target operating model",
+    ("DevOps", ["Change management", "Value stream mapping", "Kaizen", "GRC", "Target operating model",
                 "Transformational leadership", "Agile"]),
 ]
 
@@ -1121,7 +1121,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
         "image": image,
         "logo": f"{base}/images/seviath-logo.png",
         "sameAs": [site["linkedin"], site["github"], "https://petalsofiron.github.io/Seviath/", "https://x.com/SMadNa5", "https://www.etsy.com/shop/Seviath", "https://petalsofiron.gumroad.com/", "https://petalsofiron.itch.io/seviathseo", "https://www.youtube.com/@PetalsOfIron"],
-        "knowsAbout": ["Graphic design", "Twitch design", "Illustration", "Learning software development"],
+        "knowsAbout": ["Graphic design", "Twitch design", "Illustration", "DevOps", "Learning software development"],
     }
     graph = [person, {
         "@type": "WebSite", "@id": f"{base}/#website", "url": f"{base}/",
@@ -1465,11 +1465,11 @@ def main():
             site, filename="index.html",
             title=f"Seviath is {name} - Graphic Designer, Twitch Designer & Illustrator",
             description=(f"Seviath is {name}, a graphic designer, Twitch designer and illustrator from Latvia. Official portfolio: graphic design, Twitch design (logos, banners, overlays), "
-                         "character illustration and software projects. Designs graphics for Twitch streamers, is not a streamer herself."),
+                         "character illustration and software projects. Designs graphics for Twitch streamers, is not a streamer herself. Also learning DevOps."),
             keywords=(f"{name}, {name} portfolio, {name} designer, {name} illustrator, Seviath, Santa Neilande, Madara Neilande, portfolio, graphic designer, twitch design, "
                       "twitch logo, twitch banner, twitch overlay, stream design, illustrator, character design, "
                       "fantasy illustration, Unity, brochure design, poster design, logo design, "
-                      "Latvia"),
+                      "DevOps, Latvia"),
             body=port_body,
             extra_ld=[{"@type": "CollectionPage", "name": f"{name} - Portfolio", "url": f"{base}/",
                        "about": {"@id": f"{base}/#person"},

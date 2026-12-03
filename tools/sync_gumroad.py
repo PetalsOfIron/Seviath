@@ -112,6 +112,7 @@ def fetch(token):
     seen, out = set(), []
     for page in range(1, 30):
         data = fetch_page(token, page)
+        print(f"  page {page}: keys={sorted(data.keys())}, products={len(data.get('products', []))}")
         new = [p for p in data.get("products", []) if p.get("id") not in seen]
         if not new:
             break
@@ -179,6 +180,7 @@ def main():
     kept = matched
     removed = [x["title"] for k, x in old.items() if k not in kept]
     if old and len(removed) > max(3, len(old) // 2) and "--force" not in sys.argv and not dry:
+        print("  usable:", ", ".join(sorted(a for _, _, al in live for a in list(al)[:1])))
         print(f"API returned {len(products)} products, {len(live)} usable.")
         sys.exit(f"Refusing to remove {len(removed)} of {len(old)} listings at once (looks wrong). "
                  "Nothing changed. Run with --force if this is really intended.")

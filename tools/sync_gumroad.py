@@ -90,9 +90,11 @@ def get_image(p, s, dry):
         return ""
 
 
-def fetch(token):
-    req = urllib.request.Request(API + "?" + urllib.parse.urlencode({"access_token": token}),
-                                 headers={"User-Agent": "seviath-site-sync"})
+def fetch_page(token, page):
+    q = {"access_token": token}
+    if page > 1:
+        q["page"] = page
+    req = urllib.request.Request(API + "?" + urllib.parse.urlencode(q), headers={"User-Agent": "seviath-site-sync"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.load(r)
@@ -102,7 +104,23 @@ def fetch(token):
         sys.exit(f"Gumroad API request failed ({type(e).__name__}). Nothing changed.")
     if not data.get("success"):
         sys.exit("Gumroad API did not return success. Nothing changed.")
-    return data.get("products", [])
+    return data
+
+
+def fetch(token):
+    """All products, following pages until a page brings nothing new."""
+    seen, out = set(), []
+    for page in range(1, 30):
+        data = fetch_page(token, page)
+        new = [p for p in data.get("products", []) if p.get("id") not in seen]
+        if not new:
+            break
+        for p in new:
+            seen.add(p.get("id"))
+        out += new
+        if not data.get("next_page_url") and page > 1 and len(new) < 2:
+            break
+    return out
 
 
 def main():

@@ -70,6 +70,26 @@ def price(p):
     return p.get("formatted_price") or (f"{cents / 100:.2f} {str(p.get('currency', '')).upper()}".strip() if cents is not None else "")
 
 
+def get_image(p, s, dry):
+    """Download the product cover from Gumroad as a 600px jpg. Returns the repo path or ''."""
+    u = p.get("preview_url") or p.get("thumbnail_url") or ""
+    if not u or dry:
+        return ""
+    try:
+        from PIL import Image
+        import io
+        raw = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "seviath-site-sync"}), timeout=30).read()
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        im.thumbnail((600, 600))
+        rel = f"images/shops/gumroad/{s}.jpg"
+        (ROOT / "images" / "shops" / "gumroad").mkdir(parents=True, exist_ok=True)
+        im.save(ROOT / rel, quality=85)
+        return rel
+    except Exception as e:
+        print(f"  (no image for {s}: {type(e).__name__})")
+        return ""
+
+
 def fetch(token):
     req = urllib.request.Request(API + "?" + urllib.parse.urlencode({"access_token": token}),
                                  headers={"User-Agent": "seviath-site-sync"})
@@ -122,9 +142,11 @@ def main():
             if new_price != item.get("price"):
                 repriced.append(f'{item["title"]}: {item.get("price")} -> {new_price}')
             item["price"], item["url"] = new_price, url
+            if not item.get("image"):
+                item["image"] = get_image(p, s, dry)
         else:
             item = {"title": p["name"], "price": price(p), "description": short(p.get("description")),
-                    "license": DEFAULT_LICENSE, "url": url, "image": ""}
+                    "license": DEFAULT_LICENSE, "url": url, "image": get_image(p, s, dry)}
             added.append(p["name"])
         key = item["title"].strip().lower()
         if key in seen_titles:

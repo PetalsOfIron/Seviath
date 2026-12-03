@@ -1158,7 +1158,7 @@ def tools_body(site):
 
 # --------------------------------------------------------------------- page
 
-NAV = [("index.html", "About"), ("design.html", "Design"), ("programming.html", "Programming"), ("art.html", "Art"), ("contacts.html", "Contacts"), ("cv.html", "CV"), ("shops.html", "Shops"), ("apps.html", "Apps"), ("videos.html", "Videos")]
+NAV = [("index.html", "About"), ("cv.html", "CV"), ("art.html", "Art"), ("design.html", "Design"), ("programming.html", "Programming"), ("apps.html", "Apps"), ("videos.html", "Videos"), ("contacts.html", "Contacts"), ("shops.html", "Shops")]
 
 
 def layout(site, *, filename, title, description, body, keywords, extra_ld=None, og_type="website", robots="index, follow, max-image-preview:large"):

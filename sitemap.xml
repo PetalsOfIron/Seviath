@@ -3,6 +3,10 @@
   <url>
     <loc>https://seviath.art/</loc>
     <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://seviath.art/design.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <image:image><image:loc>https://seviath.art/images/elven.png</image:loc><image:title>Elfen lady illustration</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/redhead1.png</image:loc><image:title>Red head illustration</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/bottlepirate.png</image:loc><image:title>Pirate illustration</image:title></image:image>
@@ -130,6 +134,14 @@
     <image:image><image:loc>https://seviath.art/images/design/Tessel/tessel_envelope.png</image:loc><image:title>Tessel envelope</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/design/Tessel/tessel_invoice.png</image:loc><image:title>Tessel invoice</image:title></image:image>
     <image:image><image:loc>https://seviath.art/images/design/Tessel/tessel_letterhead.png</image:loc><image:title>Tessel letterhead</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://seviath.art/programming.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://seviath.art/art.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://seviath.art/cv.html</loc>

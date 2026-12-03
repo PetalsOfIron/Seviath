@@ -499,50 +499,99 @@ def apps_body(site):
     </section>"""
 
 
+SECTION_PAGES = {
+    "programming": ("programming.html", "Programming", "programming-grid", "Programming"),
+    "design": ("design.html", "Design", "design-grid", "Design"),
+    "illustration": ("art.html", "Art", "illustration-grid", "Art"),
+}
+
+SKILLS_HTML = (
+    '<p><strong>Design and graphics:</strong> Photoshop, Illustrator, InDesign, Lightroom, Affinity, Canva, Inkscape, Clip Studio Paint, Krita, GIMP, graphic design, branding, graphic design assets, Twitch assets, illustration, digital painting, vector graphics, mockups, print-ready files (CMYK), design fundamentals, photography and photo editing.</p>'
+    '<p><strong>Video and animation:</strong> Premiere, After Effects, DaVinci Resolve, VEGAS Pro, Movavi Video Editor, video editing, 2D animation, Live2D Cubism, Inochi Creator, VBridger, VTuber characters, VRoid Studio, Blender, Unity, Unity UI, Processing, Audacity, Ableton.</p>'
+    '<p><strong>Marketing and web:</strong> SEO, Google Analytics, Google Ads, WordPress, Framer, Dreamweaver, website design, web development, keyword research, product listing, brand management, online sales, online shop management (Etsy, Gumroad), selling digital products, sales analysis, email marketing, campaign creation, SEO copywriting, SEO audits, Google Search Console, social media content, content creation, blogging, client communication, customer service, data analysis, data entry.</p>'
+    '<p><strong>Technical:</strong> Python, C# / C++ / Java basics, Git / GitHub, Jenkins (basics), terminal, Python scripting, HTML, automation, Visual Studio Code, Linux (Arch, Ubuntu), MS Word, MS Excel, PowerPoint, AI tools, game addon and app development with Claude Code.</p>'
+    '<p><strong>DevOps:</strong> Change management, value stream mapping, Kaizen, GRC, target operating model, '
+    'transformational leadership, Agile.</p>')
+
+ABOUT_REDIRECT = ('<script>(function(){var m={"#design":"design.html","#programming":"programming.html","#illustration":"art.html"};'
+                  'var t=m[location.hash];if(t){location.replace(t);}})();</script>')
+
+
 def portfolio_body(site, projects):
-    parts = ['<header class="hero">\n        <h1 class="hero-name">Santa Madara Neilande</h1>\n'
-             '        <p class="hero-tagline">Graphic designer, Twitch designer &amp; illustrator</p>\n'
-             '    </header>',
-             '<section class="section" id="about"><div class="card"><img class="about-logo" src="images/seviath-logo.png" width="180" height="180" alt="Seviath logo: a sleeping black cat with a crescent moon" decoding="async"><h2 class="section-title">About Santa Madara Neilande</h2>'
-             '<p><strong>Seviath is Santa Madara Neilande</strong>, a graphic designer and illustrator from Latvia. '
-             'She holds a Bachelor&rsquo;s degree in Arts and Humanities from Liepāja University and a Digital Media Practitioner certificate '
-             'from Baltic Computer Academy. Her work is graphic design: vector graphics, logos, posters, brochures, brand kits and Twitch / VTuber '
-             'graphics such as banners, overlays and emotes, as well as digital character illustration.</p>'
-             '<p>She works in Adobe Photoshop, Illustrator, InDesign, After Effects and Premiere, Clip Studio Paint, Inkscape and Blender. '
-             'Alongside design she is learning DevOps and has made a digital painting app (Seviathstudio) and World of Warcraft addons (SeviathsUsefultools).</p>'
-             '<h3 class="card-sub">Skills</h3>'
-             '<p><strong>Design and graphics:</strong> Photoshop, Illustrator, InDesign, Lightroom, Affinity, Canva, Inkscape, Clip Studio Paint, Krita, GIMP, graphic design, branding, graphic design assets, Twitch assets, illustration, digital painting, vector graphics, mockups, print-ready files (CMYK), design fundamentals, photography and photo editing.</p>'
-             '<p><strong>Video and animation:</strong> Premiere, After Effects, DaVinci Resolve, VEGAS Pro, Movavi Video Editor, video editing, 2D animation, Live2D Cubism, Inochi Creator, VBridger, VTuber characters, VRoid Studio, Blender, Unity, Unity UI, Processing, Audacity, Ableton.</p>'
-             '<p><strong>Marketing and web:</strong> SEO, Google Analytics, Google Ads, WordPress, Framer, Dreamweaver, website design, web development, keyword research, product listing, brand management, online sales, online shop management (Etsy, Gumroad), selling digital products, sales analysis, email marketing, campaign creation, SEO copywriting, SEO audits, Google Search Console, social media content, content creation, blogging, client communication, customer service, data analysis, data entry.</p>'
-             '<p><strong>Technical:</strong> Python, C# / C++ / Java basics, Git / GitHub, Jenkins (basics), terminal, Python scripting, HTML, automation, Visual Studio Code, Linux (Arch, Ubuntu), MS Word, MS Excel, PowerPoint, AI tools, game addon and app development with Claude Code.</p>'
-             '<p><strong>DevOps:</strong> Change management, value stream mapping, Kaizen, GRC, target operating model, '
-             'transformational leadership, Agile.</p>'
-             '</div></section>']
-    lds = []
-    for key, title, sid, *kind in SECTIONS:
-        items = [p for p in projects if p.get("section") == key
-                 and (not kind or (p.get("type", "image") == "video") == (kind[0] == "video"))]
-        topic, intro = SECTION_INFO[sid]
-        anchor = sid.replace("-grid", "")
-        extra = ""
-        ld_items = items
-        if sid == "design-grid":
-            extra, ld_items = design_by_type(items)
-            extra = "\n" + extra
-            items = []
-        lds.append(section_ld(site, topic, sid, ld_items))
-        plain = [p for p in items if not p.get("group")]
-        grouped = ""
-        for g in dict.fromkeys(p["group"] for p in items if p.get("group")):
-            grouped += (f'\n        <h3 class="gallery-title">{esc(g)}</h3>\n'
-                        f'        {render_section([p for p in items if p.get("group") == g], sid + "-" + re.sub(r"[^a-z0-9]+", "-", g.lower()))}')
-        parts.append(
-            f'    <section class="section" id="{anchor}" aria-labelledby="{anchor}-title">\n'
-            f'        <h2 class="section-title" id="{anchor}-title">{esc(title)}</h2>\n'
-            f'        <p class="section-intro">{esc(intro)}</p>\n'
+    """About page: one long page about Seviath with links to Design, Programming and Art."""
+    hero = ('<header class="hero">\n        <h1 class="hero-name">Santa Madara Neilande</h1>\n'
+            '        <p class="hero-tagline">Graphic designer, Twitch designer &amp; illustrator</p>\n'
+            '    </header>')
+    about = (
+        '<section class="section" id="about"><div class="card"><img class="about-logo" src="images/seviath-logo.png" width="180" height="180" alt="Seviath logo: a sleeping black cat with a crescent moon" decoding="async">'
+        '<h2 class="section-title">About Santa Madara Neilande</h2>'
+        '<p><strong>Seviath is Santa Madara Neilande</strong>, a graphic designer and illustrator from Latvia. '
+        'She holds a Bachelor&rsquo;s degree in Arts and Humanities from Liepāja University and a Digital Media Practitioner certificate '
+        'from Baltic Computer Academy. Her work is graphic design: vector graphics, logos, posters, brochures, brand kits and Twitch / VTuber '
+        'graphics such as banners, overlays and emotes, as well as digital character illustration.</p>'
+        '<p>She works in Adobe Photoshop, Illustrator, InDesign, After Effects and Premiere, Clip Studio Paint, Inkscape and Blender. '
+        'Alongside design she is learning DevOps and has made a digital painting app (Seviathstudio) and World of Warcraft addons (SeviathsUsefultools).</p>'
+        '<div class="btn-grid">'
+        '<a class="proj-btn" href="design.html">Design</a> <a class="proj-btn" href="programming.html">Programming</a> '
+        '<a class="proj-btn" href="art.html">Art</a> <a class="proj-btn" href="videos.html">Videos</a> '
+        '<a class="proj-btn" href="shops.html">Shops</a></div>'
+        '</div></section>'
+        '<section class="section" id="what-i-do"><div class="card">'
+        '<h2 class="section-title">What I do</h2>'
+        '<h3 class="card-sub">2D art and illustration</h3>'
+        '<p>I draw digital characters and fantasy illustrations: elves, pirates, warriors and portraits. I paint in Clip Studio Paint, Krita and Photoshop, '
+        'and I use vector tools such as Illustrator and Inkscape when a piece has to stay sharp at any size, for example logos and emblems. '
+        'My finished pieces are in <a href="art.html">Art</a>.</p>'
+        '<h3 class="card-sub">3D</h3>'
+        '<p>I build 3D scenes and characters in Blender and Unity, including environments and game scenes, and I design interfaces in Unity UI. '
+        'Some of these projects can be seen as videos on the <a href="videos.html">Videos</a> page.</p>'
+        '<h3 class="card-sub">VTubers</h3>'
+        '<p>I make VTuber characters: the artwork, the rigging in Live2D Cubism or Inochi Creator, face tracking with VBridger, and 3D avatars in VRoid Studio. '
+        'I also design the stream graphics around them, such as overlays, panels and emotes.</p>'
+        '<h3 class="card-sub">Graphic and Twitch design</h3>'
+        '<p>Logos, banners, panels, stream screens, emotes, posters, brochures, business cards and full brand kits. I design for streamers and small brands; '
+        'I am not a streamer myself. The collection is on the <a href="design.html">Design</a> page, and ready-made packs are in my <a href="shops.html">shops</a>.</p>'
+        '<h3 class="card-sub">Programming and apps</h3>'
+        '<p>I write tools that make my own work easier: a digital painting app, a VRM character maker, a website checker and World of Warcraft addons. '
+        'I work in Python and use Git, GitHub and Jenkins, and I build with Claude Code. See <a href="programming.html">Programming</a> and <a href="apps.html">Apps</a>.</p>'
+        '<h3 class="card-sub">Marketing and web</h3>'
+        '<p>I run my own online shops on Etsy and Gumroad, write product listings, and handle SEO, analytics and campaigns, so a design is not only made but also found and sold.</p>'
+        '</div></section>'
+        '<section class="section" id="skills"><div class="card">'
+        '<h2 class="section-title">Skills</h2>' + SKILLS_HTML +
+        '</div></section>' + ABOUT_REDIRECT)
+    ld = {"@type": "ItemList", "name": f'Portfolio pages - {site["name"]}', "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "url": abs_url(site, f)}
+        for i, (n, f) in enumerate([("Design", "design.html"), ("Programming", "programming.html"), ("Art", "art.html")], 1)]}
+    return hero + "\n\n" + about, [ld]
+
+
+def section_page(site, projects, key):
+    """Design, Programming and Art pages: one section per page."""
+    fname, title, sid, _nav = SECTION_PAGES[key]
+    kind = ("image",) if key == "illustration" else ()
+    items = [p for p in projects if p.get("section") == key
+             and (not kind or (p.get("type", "image") == "video") == (kind[0] == "video"))]
+    topic, intro = SECTION_INFO[sid]
+    extra = ""
+    ld_items = items
+    if sid == "design-grid":
+        extra, ld_items = design_by_type(items)
+        extra = "\n" + extra
+        items = []
+    ld = section_ld(site, topic, sid, ld_items)
+    plain = [p for p in items if not p.get("group")]
+    grouped = ""
+    for g in dict.fromkeys(p["group"] for p in items if p.get("group")):
+        grouped += (f'\n        <h3 class="gallery-title">{esc(g)}</h3>\n'
+                    f'        {render_section([p for p in items if p.get("group") == g], sid + "-" + re.sub(r"[^a-z0-9]+", "-", g.lower()))}')
+    body = (f'<header class="hero">\n        <h1 class="hero-name">{esc(title)}</h1>\n'
+            f'        <p class="hero-tagline">{esc(intro)}</p>\n    </header>\n\n'
+            f'    <section class="section" id="{key}" aria-labelledby="{key}-title">\n'
+            f'        <h2 class="section-title" id="{key}-title">{esc(topic)}</h2>\n'
             f'        {render_section(plain, sid)}{grouped}{extra}\n'
             f'    </section>')
-    return "\n\n".join(parts), lds
+    return body, [ld]
 
 
 # ----------------------------------------------------------------- contacts
@@ -1080,7 +1129,7 @@ def tools_body(site):
 
 # --------------------------------------------------------------------- page
 
-NAV = [("index.html", "Portfolio"), ("contacts.html", "Contacts"), ("cv.html", "CV"), ("shops.html", "Shops"), ("apps.html", "Apps"), ("videos.html", "Videos")]
+NAV = [("index.html", "About"), ("design.html", "Design"), ("programming.html", "Programming"), ("art.html", "Art"), ("contacts.html", "Contacts"), ("cv.html", "CV"), ("shops.html", "Shops"), ("apps.html", "Apps"), ("videos.html", "Videos")]
 
 
 def layout(site, *, filename, title, description, body, keywords, extra_ld=None, og_type="website", robots="index, follow, max-image-preview:large"):
@@ -1445,6 +1494,9 @@ def main():
     s = site["seviathstudio"]
 
     port_body, port_lds = portfolio_body(site, projects)
+    design_body, design_lds = section_page(site, projects, "design")
+    prog_body, prog_lds = section_page(site, projects, "programming")
+    art_body, art_lds = section_page(site, projects, "illustration")
     pages = {
         "index.html": layout(
             site, filename="index.html",
@@ -1460,6 +1512,30 @@ def main():
                        "about": {"@id": f"{base}/#person"},
                        "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": f"{base}/images/seviath-logo.png",
                                               "url": f"{base}/images/seviath-logo.png", "name": "Seviath logo"}}] + port_lds),
+        "design.html": layout(
+            site, filename="design.html",
+            title=f"Design - {name} (Seviath) | Logos, banners, Twitch design, brand kits",
+            description=f"Graphic design and Twitch design by {name} (Seviath): logos, banners, panels, stream screens, brochures, business cards, posters and brand kits.",
+            keywords=f"{name}, Seviath, graphic design, twitch design, logo design, banner design, twitch panels, brand kit, brochure design, poster design",
+            body=design_body,
+            extra_ld=[{"@type": "CollectionPage", "name": f"Design - {name}", "url": f"{base}/design.html",
+                       "about": {"@id": f"{base}/#person"}}] + design_lds),
+        "programming.html": layout(
+            site, filename="programming.html",
+            title=f"Programming - {name} (Seviath) | Apps, addons and DevOps projects",
+            description=f"Software and DevOps projects by {name} (Seviath): World of Warcraft addons, a digital painting app, provisioning scripts and CI demos on GitHub.",
+            keywords=f"{name}, Seviath, programming, DevOps, WoW addon, Python, GitHub, Jenkins",
+            body=prog_body,
+            extra_ld=[{"@type": "CollectionPage", "name": f"Programming - {name}", "url": f"{base}/programming.html",
+                       "about": {"@id": f"{base}/#person"}}] + prog_lds),
+        "art.html": layout(
+            site, filename="art.html",
+            title=f"Art - {name} (Seviath) | Illustration and character design",
+            description=f"Digital illustration and character design by {name} (Seviath): elves, pirates, warriors and fantasy portraits.",
+            keywords=f"{name}, Seviath, illustration, character design, fantasy art, digital painting, elf, pirate",
+            body=art_body,
+            extra_ld=[{"@type": "CollectionPage", "name": f"Art - {name}", "url": f"{base}/art.html",
+                       "about": {"@id": f"{base}/#person"}}] + art_lds),
         "contacts.html": layout(
             site, filename="contacts.html", robots="noindex, nofollow",
             title=f"Contacts - {name} (Seviath) | Designer & Illustrator",
@@ -1578,7 +1654,7 @@ def main():
         (ROOT / fname).write_text(content, encoding="utf-8")
         print(f"Generated: {fname}")
 
-    urls = [f"{base}/", f"{base}/cv.html", f"{base}/shops.html", f"{base}/apps.html", f"{base}/license.html", f"{base}/videos.html", f"{base}/seviathstudio.html", f"{base}/usefultools.html"]
+    urls = [f"{base}/", f"{base}/design.html", f"{base}/programming.html", f"{base}/art.html", f"{base}/cv.html", f"{base}/shops.html", f"{base}/apps.html", f"{base}/license.html", f"{base}/videos.html", f"{base}/seviathstudio.html", f"{base}/usefultools.html"]
     # image entries help Google Images find the illustrations and designs
     img_xml = "".join(
         f"    <image:image><image:loc>{esc(abs_url(site, p['href']))}</image:loc>"
@@ -1587,7 +1663,7 @@ def main():
         + [{"title": a["label"] + " - Twitch design", "href": a["href"]} for a in twitch_assets()]
         + [{"title": a["label"], "href": a["href"]} for a in design_assets() if a["href"].lower().endswith((".png", ".jpg", ".jpeg", ".webp"))])
     entries = "".join(
-        f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{datetime.date.today().isoformat()}</lastmod>\n{img_xml if u == f'{base}/' else ''}  </url>\n" for u in urls)
+        f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{datetime.date.today().isoformat()}</lastmod>\n{img_xml if u == f'{base}/design.html' else ''}  </url>\n" for u in urls)
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + entries + "</urlset>\n")

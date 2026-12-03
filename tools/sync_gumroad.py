@@ -90,10 +90,10 @@ def get_image(p, s, dry):
         return ""
 
 
-def fetch_page(token, page):
+def fetch_page(token, key):
     q = {"access_token": token}
-    if page > 1:
-        q["page"] = page
+    if key:
+        q["page_key"] = key
     req = urllib.request.Request(API + "?" + urllib.parse.urlencode(q), headers={"User-Agent": "seviath-site-sync"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -108,18 +108,16 @@ def fetch_page(token, page):
 
 
 def fetch(token):
-    """All products, following pages until a page brings nothing new."""
-    seen, out = set(), []
-    for page in range(1, 30):
-        data = fetch_page(token, page)
-        print(f"  page {page}: keys={sorted(data.keys())}, products={len(data.get('products', []))}")
+    """All products, following next_page_key until there are no more pages."""
+    seen, out, key = set(), [], None
+    for _ in range(40):
+        data = fetch_page(token, key)
         new = [p for p in data.get("products", []) if p.get("id") not in seen]
-        if not new:
-            break
         for p in new:
             seen.add(p.get("id"))
         out += new
-        if not data.get("next_page_url") and page > 1 and len(new) < 2:
+        key = data.get("next_page_key")
+        if not key or not new:
             break
     return out
 

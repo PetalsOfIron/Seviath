@@ -839,18 +839,18 @@ CV_PROFILE = ("Creative and detail-oriented digital artist and designer with a B
               "independently and with people.")
 
 CV_SKILL_GROUPS = [
-    ("Design and graphics", ["Photoshop", "Illustrator", "InDesign", "Lightroom", "Canva", "Inkscape", "Clip Studio Paint", "Graphic design",
+    ("Design and graphics", ["Photoshop", "Illustrator", "InDesign", "Lightroom", "Canva", "Inkscape", "Clip Studio Paint", "Affinity", "Krita", "Graphic design",
                              "Logos and branding", "Brand kits", "Business cards and letterheads", "Social media graphics", "Posters",
                              "Ad banners and assets", "Twitch assets", "YouTube thumbnails", "Illustration", "Digital painting",
                              "Vector graphics", "Mockups", "Brand guidelines", "Print-ready files (CMYK)", "Design fundamentals",
                              "Photography and photo editing"]),
-    ("Video and animation", ["Premiere", "After Effects", "Video editing", "2D animation", "Live2D Cubism", "VTuber characters",
-                             "VRoid textures", "Animation", "Blender", "Unity", "Unity UI", "Processing"]),
+    ("Video and animation", ["Premiere", "After Effects", "DaVinci Resolve", "Movavi Video Editor", "Video editing", "2D animation", "Live2D Cubism", "VTuber characters",
+                             "VRoid textures", "VRoid Studio", "VBridger", "Inochi Creator", "Animation", "Blender", "Unity", "Unity UI", "Processing"]),
     ("Marketing and web", ["SEO", "Google Analytics", "Google Ads", "WordPress", "Framer", "Website design", "Keyword research",
                            "Product listing", "Brand management", "Online sales", "Selling digital products", "SEO copywriting",
                            "SEO audits", "Google Search Console", "Social media content", "Client communication", "Data analysis",
                            "Data entry"]),
-    ("Technical", ["Python", "C# / C++ / Java basics", "Git / GitHub", "Jenkins (basics)", "Terminal", "Python scripting",
+    ("Technical", ["Python", "C# / C++ / Java basics", "Git / GitHub", "Jenkins (basics)", "Terminal", "Visual Studio Code", "Python scripting",
                    "Linux (Arch, Ubuntu)", "MS Word", "MS Excel", "PowerPoint", "AI tools"]),
     ("DevOps", ["Change management", "Value stream mapping", "Kaizen", "GRC", "Target operating model",
                 "Transformational leadership", "Agile"]),

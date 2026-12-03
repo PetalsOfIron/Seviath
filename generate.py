@@ -956,9 +956,7 @@ CV_PROJECTS = [
     ("SeviathSEO", "Windows app that checks a website for SEO problems, edits page titles and descriptions and researches keywords; published on itch.io.", "https://petalsofiron.itch.io/seviathseo"),
     ("SeviathsUsefultools – Retail (Midnight)", "World of Warcraft addon with farming, codex, dungeon and raid and guild tools for the Retail client, published with a download page and releases.", "usefultools.html"),
     ("SeviathsUsefultools – WoW Forever", "World of Warcraft addon edition for the WoW Forever client, published with a download page and releases.", "usefultools.html"),
-    ("Dota Item Creator", "private tool in development that generates Dota 2 hero cosmetic items from text prompts (not published).", None),
     ("provisioning-scripts and jenkins-ci-demo", "DevOps practice projects on GitHub: provisioning scripts and a Jenkins CI demo.", "https://github.com/PetalsOfIron/provisioning-scripts"),
-    ("Portfolio website", "self-built portfolio (seviath.art) with design, programming and art pages, shops, apps and videos.", None),
 ]
 
 CV_ACHIEVEMENTS = [

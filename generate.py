@@ -1436,6 +1436,7 @@ main > .hero:first-child { margin-top: 14vh; }
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 16px;
 }
+.btn-grid + .btn-grid { margin-top: 16px; }
 
 .work-img { display: block; max-width: 100%; height: auto; margin: 0 auto 18px; border-radius: 10px; }
 .proj-btn {

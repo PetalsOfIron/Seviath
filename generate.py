@@ -157,24 +157,50 @@ def video_thing(site, p):
             "creator": {"@id": site["url"].rstrip("/") + "/#person"}}
 
 
+def video_slug(v):
+    base = re.sub(r"[^a-z0-9]+", "-", v["title"].lower()).strip("-")[:50] or "video"
+    return f"{base}-{yt_id(v['href'])[:6].lower()}"
+
+
+def video_slug(v):
+    base = re.sub(r"[^a-z0-9]+", "-", v["title"].lower()).strip("-")[:50] or "video"
+    return f"{base}-{yt_id(v['href'])[:6].lower()}"
+
+
 def videos_body(site, videos):
-    cards = "\n".join(
-        f"""            <div class="card">
-                <h2 class="section-title">{esc(v["title"])}</h2>
-                <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{yt_id(v["href"])}" title="{esc(v["title"])}" loading="lazy" allowfullscreen></iframe></div>
-                <p>{esc(v.get("description") or v["title"] + " - a video by Seviath.")}</p>
-            </div>""" for v in videos)
+    """Compact grid: one button per video, each opens its own page (video/<name>.html)."""
+    buttons = "\n            ".join(
+        f'<a class="proj-btn" href="video/{video_slug(v)}.html" title="{esc(v.get("description") or v["title"])}">🎬 {esc(v["title"])}</a>'
+        for v in videos)
     return f"""<header class="hero">
         <h1 class="hero-name">Videos</h1>
         <p class="hero-tagline">Seviath &ndash; animation, 3D and game projects</p>
     </header>
 
     <section class="section">
-{cards}
+        <div class="btn-grid" id="video-grid">
+            {buttons}
+        </div>
         <div class="btn-grid">
             <a class="proj-btn" href="https://www.youtube.com/@PetalsOfIron" target="_blank" rel="me noopener">Seviath on YouTube</a>
         </div>
     </section>"""
+
+
+def video_page_body(site, v):
+    t = esc(v["title"])
+    return f"""<header class="hero">
+        <h1 class="hero-name">{t}</h1>
+        <p class="hero-tagline">By Seviath &ndash; Videos</p>
+    </header>
+
+    <section class="section"><div class="card">
+        <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{yt_id(v["href"])}" title="{t}" loading="lazy" allowfullscreen></iframe></div>
+        <p>{esc(v.get("description") or v["title"] + " - a video by Seviath.")}</p>
+        <p>&copy; Seviath. All rights reserved. License: <a href="license.html">license.html</a>.</p>
+        <div class="btn-grid"><a class="proj-btn" href="videos.html">&larr; Back to Videos</a>
+        <a class="proj-btn" href="{esc(v["href"])}" target="_blank" rel="noopener">Watch on YouTube</a></div>
+    </div></section>"""
 
 
 def section_ld(site, topic, sid, items):
@@ -1229,7 +1255,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
     if filename not in ("index.html", "404.html"):
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": site["name"], "item": f"{base}/"},
-            {"@type": "ListItem", "position": 2, "name": dict(NAV).get(filename, title if filename.startswith("work/") else filename), "item": url}]})
+            {"@type": "ListItem", "position": 2, "name": dict(NAV).get(filename, title if filename.startswith(("work/", "video/")) else filename), "item": url}]})
     if extra_ld:
         graph.extend(extra_ld if isinstance(extra_ld, list) else [extra_ld])
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
@@ -1716,6 +1742,34 @@ def main():
 <body><a href="index.html">Portfolio</a></body></html>
 """,
     }
+    vids = [v for v in projects if v.get("type") == "video"]
+    (ROOT / "video").mkdir(exist_ok=True)
+    for old_page in (ROOT / "video").glob("*.html"):
+        old_page.unlink()
+    for v in vids:
+        vp = video_thing(site, v)
+        vp["url"] = f'{base}/video/{video_slug(v)}.html'
+        pages[f'video/{video_slug(v)}.html'] = layout(
+            site, filename=f'video/{video_slug(v)}.html', base_tag=True,
+            og_image=f'https://i.ytimg.com/vi/{yt_id(v["href"])}/hqdefault.jpg',
+            title=f'{v["title"]} - {name} (Seviath) | Video',
+            description=v.get("description") or f'{v["title"]} - a video by {name} (Seviath).',
+            keywords=f'{v["title"]}, Seviath, video, {name}',
+            body=video_page_body(site, v), og_type="video.other", extra_ld=vp)
+    vids = [v for v in projects if v.get("type") == "video"]
+    (ROOT / "video").mkdir(exist_ok=True)
+    for old_page in (ROOT / "video").glob("*.html"):
+        old_page.unlink()
+    for v in vids:
+        vp = video_thing(site, v)
+        vp["url"] = f'{base}/video/{video_slug(v)}.html'
+        pages[f'video/{video_slug(v)}.html'] = layout(
+            site, filename=f'video/{video_slug(v)}.html', base_tag=True,
+            og_image=f'https://i.ytimg.com/vi/{yt_id(v["href"])}/hqdefault.jpg',
+            title=f'{v["title"]} - {name} (Seviath) | Video',
+            description=v.get("description") or f'{v["title"]} - a video by {name} (Seviath).',
+            keywords=f'{v["title"]}, Seviath, video, {name}',
+            body=video_page_body(site, v), og_type="video.other", extra_ld=vp)
     (ROOT / "work").mkdir(exist_ok=True)
     for old_page in (ROOT / "work").glob("*.html"):
         old_page.unlink()
@@ -1732,7 +1786,7 @@ def main():
                       "license": site.get("license", LICENSE_URL)})
     for fname, content in pages.items():
         (ROOT / fname).write_text(content, encoding="utf-8")
-        if not fname.startswith("work/"):
+        if not fname.startswith(("work/", "video/")):
             print(f"Generated: {fname}")
     print(f"Generated: {len(WORK_PAGES)} work pages")
 
@@ -1745,6 +1799,8 @@ def main():
         + [{"title": a["label"] + " - Twitch design", "href": a["href"]} for a in twitch_assets()]
         + [{"title": a["label"], "href": a["href"]} for a in design_assets() if a["href"].lower().endswith((".png", ".jpg", ".jpeg", ".webp"))])
     urls += [f'{base}/work/{w["slug"]}.html' for w in WORK_PAGES.values()]
+    urls += [f'{base}/video/{video_slug(v)}.html' for v in vids]
+    urls += [f'{base}/video/{video_slug(v)}.html' for v in vids]
     entries = "".join(
         f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{datetime.date.today().isoformat()}</lastmod>\n{img_xml if u == f'{base}/design.html' else ''}  </url>\n" for u in urls)
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'

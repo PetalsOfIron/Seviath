@@ -957,10 +957,6 @@ CV_PROJECTS = [
     ("SeviathsUsefultools", "World of Warcraft addons in Retail and WoW Forever editions, published with download pages and releases.", "usefultools.html"),
     ("Dota Item Creator", "private tool in development that generates Dota 2 hero cosmetic items from text prompts (not published).", None),
     ("provisioning-scripts and jenkins-ci-demo", "DevOps practice projects on GitHub: provisioning scripts and a Jenkins CI demo.", "https://github.com/PetalsOfIron/provisioning-scripts"),
-    ("Twitch design", "complete streaming sets (alerts, panels, emotes, badges, overlays, logos).", "design.html"),
-    ("Brand kits", "Tessel, Perfum, Northbeam and Strikeline company kits with logos, posters, banners, business cards, letterheads and invoices.", "design.html"),
-    ("Event design", "posters and graphics for the Urban Dictionary student exhibition.", "design.html"),
-    ("Shops on Gumroad and Etsy", "exclusive logos, banners and wallpapers, Twitch packs and Clip Studio Paint brush packs sold as digital downloads.", "shops.html"),
     ("Portfolio website", "self-built portfolio (seviath.art) with design, programming and art pages, shops, apps and videos.", None),
 ]
 
@@ -969,7 +965,7 @@ CV_ACHIEVEMENTS = [
     "Digital Media Practitioner certificate, Baltic Computer Academy (2020).",
     "DevOps Implementation and Change Management certificate, Vidzeme University of Applied Sciences (2026, LQF 6).",
     "Completed the DevOps Prerequisite, Git Basics and Jenkins for Beginners courses (Coursera, KodeKloud).",
-    "Published free and open source apps on GitHub and itch.io, and sell exclusive designs in own Gumroad and Etsy shops.",
+    "Published free and open source apps on GitHub and itch.io.",
 ]
 
 

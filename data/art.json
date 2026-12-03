@@ -1,0 +1,94 @@
+{
+ "projects": [
+  {
+   "title": "Elfen lady illustration",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/elven.png"
+  },
+  {
+   "title": "Red head illustration",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/redhead1.png"
+  },
+  {
+   "title": "Pirate illustration",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/bottlepirate.png"
+  },
+  {
+   "title": "Pigman illustration",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/cukcilvekspabeigtaversija.png"
+  },
+  {
+   "title": "Warrior lady Illustration",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/characterdesign.jpg"
+  },
+  {
+   "title": "Character design illustration Beija",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/Beija.png"
+  },
+  {
+   "title": "FleshRobot",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/cilveks-skelets.png"
+  },
+  {
+   "title": "Floral Wallpaper",
+   "group": "Wallpapers",
+   "type": "image",
+   "href": "images/twitch/OtherDesignWorks/Banner/FloralWallpaper.png"
+  },
+  {
+   "title": "Snake Wallpaper",
+   "group": "Wallpapers",
+   "type": "image",
+   "href": "images/twitch/OtherDesignWorks/Banner/Snake and rosesgreen.png"
+  },
+  {
+   "title": "Skull and chains Wallpaper",
+   "group": "Wallpapers",
+   "type": "image",
+   "href": "images/twitch/OtherDesignWorks/Banner/Skullblue.png"
+  },
+  {
+   "title": "Monster",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/Illustration/Monster.png"
+  },
+  {
+   "title": "Elf warrior",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/Illustration/girl.png"
+  },
+  {
+   "title": "Wolf girl illustration",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/catgirl.png"
+  },
+  {
+   "title": "Pirate with bottle illustration",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/pirate.png"
+  },
+  {
+   "title": "Scale woman illustration",
+   "group": "Illustration",
+   "type": "image",
+   "href": "images/Scalewoman.png"
+  }
+ ]
+}

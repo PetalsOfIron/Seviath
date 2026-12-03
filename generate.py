@@ -557,7 +557,6 @@ def portfolio_body(site, projects):
         '<h3 class="card-sub">Marketing and web</h3>'
         '<p>I run my own online shops on Etsy and Gumroad, write product listings, and handle SEO, analytics and campaigns, so a design is not only made but also found and sold.</p>'
         '</div></section>'
-        '<section class="section" id="selected-projects"><h2 class="section-title">Selected projects</h2>' + selected_projects_html() + '</section>'
         '<section class="section" id="skills"><div class="card">'
         '<h2 class="section-title">Skills</h2>' + SKILLS_HTML +
         '</div></section>' + ABOUT_REDIRECT)

@@ -1616,7 +1616,7 @@ function doNode(n,lv){
   if(store.has(n)) return;
   var r=tr(n.data); if(r===null) return;
   var lead=n.data.match(/^\s*/)[0], trail=n.data.match(/\s*$/)[0];
-  store.set(n,n.data); n.data=lead+r+trail;
+  if(/^[,.;:!?]/.test(r)) lead=""; store.set(n,n.data); n.data=lead+r+trail;
 }
 function doAttrs(el,lv){
   ATTRS.forEach(function(a){

@@ -22,6 +22,7 @@ function tr(t){
     parts.push(cur);
     var hit=false, out=parts.map(function(p){
       var dot=/\.$/.test(p)?".":""; var pp=dot?p.slice(0,-1):p;
+      if(pp.toLowerCase()==="illustrator") return p;
       var r=LC[pp.toLowerCase()];
       if(r===undefined) return p;
       hit=true; p=pp;

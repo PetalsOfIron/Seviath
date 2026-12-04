@@ -1703,6 +1703,17 @@ def apply_overrides(page_html, overrides):
     body_at = page_html.find("<body")
     if body_at < 0:
         return page_html
+    exact = {_norm(k): v for k, v in overrides.items()}
+
+    def head_attr(m):  # page title and meta descriptions: replaced only when the whole text matches
+        new = exact.get(_norm(html.unescape(m.group(2))))
+        return m.group(1) + html.escape(new, quote=True) + m.group(3) if new else m.group(0)
+
+    head = page_html[:body_at]
+    head = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description|og:title|twitter:title)" content=")([^"]*)(")', head_attr, head)
+    head = re.sub(r"(<title>)([^<]*)(</title>)", head_attr, head)
+    page_html = head + page_html[body_at:]
+    body_at = len(head)
     parts = re.split(r"(<[^>]+>)", page_html[body_at:])
     skip = 0
     for i, part in enumerate(parts):

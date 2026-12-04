@@ -973,7 +973,7 @@ CV_PROFILE = ("Creative and detail-oriented digital artist and designer with a B
               "independently and with people.")
 
 CV_SKILL_GROUPS = [
-    ("Design and graphics", ["Photoshop", "Illustrator", "InDesign", "Lightroom", "Affinity", "Canva", "Inkscape", "Clip Studio Paint", "Krita", "GIMP", "Graphic design", "Branding", "Graphic design assets", "Illustration", "Digital painting", "Vector graphics", "Mockups", "Print-ready files (CMYK)", "Design fundamentals", "Photography and photo editing"]),
+    ("Design and graphics", ["Photoshop", "Illustrator", "InDesign", "Lightroom", "Affinity", "Canva", "Inkscape", "Clip Studio Paint", "Krita", "GIMP", "Graphic design", "Branding", "Graphic design assets", "Illustration", "Digital painting", "Vector graphics", "Mockups", "Print-ready files (CMYK)", "Design fundamentals", "Photography and photo editing", "UI/UX design", "Figma"]),
     ("Video and animation", ["Premiere", "After Effects", "DaVinci Resolve", "VEGAS Pro", "Movavi Video Editor", "Video editing", "2D animation", "Live2D Cubism", "Inochi Creator", "VBridger", "VTuber characters", "VRoid Studio", "Blender", "Unity", "Unity UI", "Processing", "Audacity", "Ableton"]),
     ("Marketing and web", ["SEO", "Google Analytics", "Google Ads", "WordPress", "Framer", "Dreamweaver", "Website design", "Web development", "Keyword research", "Product listing", "Brand management", "Online sales", "Online shop management (Etsy, Gumroad)", "Selling digital products", "Sales analysis", "Email marketing", "Campaign creation", "SEO copywriting", "SEO audits", "Google Search Console", "Social media content", "Content creation", "Blogging", "Client communication", "Customer service", "Data analysis", "Data entry"]),
     ("Technical", ["Python", "C# / C++ / Java basics", "Git / GitHub", "Jenkins (basics)", "Terminal", "Python scripting", "HTML", "Automation", "Visual Studio Code", "Linux (Arch, Ubuntu)", "MS Word", "MS Excel", "PowerPoint", "AI tools", "Game addon and app development with Claude Code"]),
@@ -1098,6 +1098,7 @@ def cv_body(site):
                 <div><span>Gender</span>Female</div>
                 <div><span>Languages</span>Latvian (mother tongue), English B2</div>
                 <div><span>Email</span>{email_button(site, "cv-email")}</div>
+                <div><span>LinkedIn</span><a href="{esc(site["linkedin"])}" target="_blank" rel="me noopener">LinkedIn profile</a></div>
             </div>
         </div>
     </section>

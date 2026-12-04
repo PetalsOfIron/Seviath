@@ -717,8 +717,6 @@ def contacts_body(site):
     <section class="section">
         <div class="card">
             <h2 class="section-title">{esc(site["name"])}</h2>
-            <p>Graphic designer, Twitch designer and illustrator. I design graphics for streamers, I am not a streamer myself. I am just starting out and learning to become a developer.
-            I make logos, banners and stream overlays, character illustrations, and I am learning by building small tools and apps.</p>
             <h3 class="card-sub">What I am</h3>
             <ul class="tag-list">{roles}</ul>
             <h3 class="card-sub">Get in touch</h3>

@@ -1095,7 +1095,6 @@ def cv_body(site):
     <section class="section">
         <div class="card">
             <h2 class="section-title">Profile</h2>
-            <p>{esc(CV_PROFILE)}</p>
             <div class="cv-facts">
                 <div><span>Nationality</span>Latvian</div>
                 <div><span>Gender</span>Female</div>

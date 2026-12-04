@@ -58,7 +58,7 @@ def render_button(project):
     title = esc(project.get("title", "Untitled"))
     href = esc(project.get("href", "#"))
     tip = esc(f'{project.get("title", "Untitled")} - {project.get("copyright") or "(c) Seviath"}. License: {LICENSE_URL}')
-    link = work_link(project.get("title", "Untitled"), project.get("href", ""))
+    link = work_link(project.get("title", "Untitled"), project.get("href", ""), project)
     if link and project.get("type", "image") != "video":
         return f'<a class="proj-btn" href="{esc(link)}" title="{tip}">{title}</a>'
     if project.get("type", "image") == "video":
@@ -109,23 +109,29 @@ CURRENT_SECTION = ["index.html", "About"]
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp")
 
 
-def work_link(title, href):
+def work_link(title, href, project=None):
     """Return the link a button should use: the work page for a picture, the plain link for anything else."""
     if href.startswith("http") or not href.lower().endswith(IMAGE_EXT):
         return None
     if href not in WORK_PAGES:
         base = re.sub(r"[^a-z0-9]+", "-", str(title).lower()).strip("-")[:50] or "work"
         slug = f"{base}-{hashlib.md5(href.encode('utf-8')).hexdigest()[:6]}"
-        WORK_PAGES[href] = {"slug": slug, "title": str(title), "back": CURRENT_SECTION[0], "back_label": CURRENT_SECTION[1]}
+        WORK_PAGES[href] = {"slug": slug, "title": str(title), "back": CURRENT_SECTION[0], "back_label": CURRENT_SECTION[1],
+                            "description": str((project or {}).get("description") or "").strip(),
+                            "license": str((project or {}).get("license") or "").strip()}
     return f'work/{WORK_PAGES[href]["slug"]}.html'
 
 
 def work_page_body(site, href, w):
     t = esc(w["title"])
+    desc = f'        <p>{esc(w["description"])}</p>\n' if w.get("description") else ""
+    lic = w.get("license", "")
+    lic = (f'        <p>License: <a href="{esc(lic)}">{esc(lic)}</a></p>\n' if lic.startswith("http") else f'        <p>License: {esc(lic)}</p>\n') if lic else ""
     return (f'<header class="hero">\n        <h1 class="hero-name">{t}</h1>\n'
             f'        <p class="hero-tagline">By Seviath &ndash; {esc(w["back_label"])}</p>\n    </header>\n\n'
             f'    <section class="section"><div class="card">\n'
             f'        <a href="{esc(asset_url(href))}"><img class="work-img" src="{esc(asset_url(href))}" alt="{t} by Seviath" decoding="async"></a>\n'
+            f'{desc}{lic}'
             f'        <p>&copy; Seviath. All rights reserved. Showcase preview. License: <a href="license.html">license.html</a>. '
             f'To use or buy a design, see the <a href="shops.html">shops</a> or <a href="commissions.html">commissions</a>.</p>\n'
             f'        <div class="btn-grid"><a class="proj-btn" href="{w["back"]}">&larr; Back to {esc(w["back_label"])}</a></div>\n'

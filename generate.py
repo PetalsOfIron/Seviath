@@ -1312,10 +1312,11 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
 </script>
 <script data-goatcounter="https://sevaith.goatcounter.com/count" async src="count.js"></script>
 <script defer src="track.js"></script>
+<script defer src="lang.js?v={LANG_VERSION}"></script>
 </head>
 <body>
 
-    <nav class="nav" aria-label="Main">{nav}</nav>
+    <nav class="nav" aria-label="Main">{nav}<span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="lv" aria-pressed="false">LV</button></span></nav>
 
     <main>
     {body}
@@ -1394,6 +1395,10 @@ a { color: var(--burgundy); }
     border: 1px solid var(--burgundy);
     transition: background 0.15s ease, color 0.15s ease;
 }
+.lang { display: inline-flex; margin-left: 28px; border: 1px solid var(--burgundy); border-radius: 999px; overflow: hidden; }
+.lang button { background: transparent; color: var(--burgundy-dark); font: inherit; font-weight: 600; font-size: 0.9em; padding: 6px 12px; border: 0; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--burgundy); color: #12081a; }
+.lang button:hover { background: var(--burgundy); color: #12081a; }
 .nav a:hover { background: var(--burgundy); color: #12081a; }
 .nav a[aria-current="page"] { background: var(--burgundy); color: #12081a; }
 
@@ -1577,6 +1582,72 @@ code { background: rgba(201, 166, 232, 0.12); padding: 1px 6px; border-radius: 4
     .footer { margin: 16px 12px 16px; }
 }
 """
+
+LANG_FILE = ROOT / "data" / "lang_lv.json"
+LANG_JS = r"""(function(){
+var D=__DICT__;
+var VAT=/^(.*?) incl\. VAT$/;
+var store=new WeakMap(), attrStore=new WeakMap();
+var ATTRS=["placeholder","title","aria-label"];
+function norm(t){return t.replace(/\s+/g," ").trim();}
+function tr(t){
+  var k=norm(t); if(!k) return null;
+  if(Object.prototype.hasOwnProperty.call(D,k)) return D[k];
+  var m=VAT.exec(k); if(m) return m[1]+" ar PVN";
+  return null;
+}
+function doNode(n,lv){
+  if(!lv){ if(store.has(n)){ n.data=store.get(n); store.delete(n);} return; }
+  if(store.has(n)) return;
+  var r=tr(n.data); if(r===null) return;
+  var lead=n.data.match(/^\s*/)[0], trail=n.data.match(/\s*$/)[0];
+  store.set(n,n.data); n.data=lead+r+trail;
+}
+function doAttrs(el,lv){
+  ATTRS.forEach(function(a){
+    if(!el.hasAttribute||!el.hasAttribute(a)) return;
+    var m=attrStore.get(el)||{}; 
+    if(!lv){ if(m[a]!==undefined){ el.setAttribute(a,m[a]); delete m[a]; } return; }
+    if(m[a]!==undefined) return;
+    var r=tr(el.getAttribute(a)); if(r===null) return;
+    m[a]=el.getAttribute(a); attrStore.set(el,m); el.setAttribute(a,r);
+  });
+}
+function walk(root,lv){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentNode&&n.parentNode.nodeName; return (p==="SCRIPT"||p==="STYLE"||p==="NOSCRIPT")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+  var list=[],n; while((n=w.nextNode())) list.push(n);
+  list.forEach(function(t){doNode(t,lv);});
+  if(root.querySelectorAll){ root.querySelectorAll("[placeholder],[title],[aria-label]").forEach(function(e){doAttrs(e,lv);}); }
+}
+var cur="en", busy=false;
+function setLang(l,save){
+  cur=l; busy=true;
+  document.documentElement.lang=l;
+  walk(document.body,l==="lv");
+  var tb=document.querySelectorAll(".lang button");
+  tb.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l?"true":"false");});
+  busy=false;
+  if(save){ try{localStorage.setItem("lang",l);}catch(e){} }
+}
+function init(){
+  var l="en";
+  try{ var q=new URLSearchParams(location.search).get("lang"); if(q==="lv"||q==="en"){l=q;localStorage.setItem("lang",q);} else { var s=localStorage.getItem("lang"); if(s==="lv"||s==="en") l=s; else if((navigator.language||"").toLowerCase().indexOf("lv")===0) l="lv"; } }catch(e){}
+  document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click",function(){ setLang(b.getAttribute("data-lang"),true); }); });
+  if(l==="lv") setLang("lv",false);
+  new MutationObserver(function(ms){
+    if(busy||cur!=="lv") return; busy=true;
+    ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===3) doNode(n,true); else if(n.nodeType===1) walk(n,true); }); });
+    busy=false;
+  }).observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})();
+"""
+def build_lang_js():
+    d = json.loads(LANG_FILE.read_text(encoding="utf-8")) if LANG_FILE.exists() else {}
+    return LANG_JS.replace("__DICT__", json.dumps(d, ensure_ascii=False))
+LANG_VERSION = hashlib.md5((build_lang_js() if LANG_FILE.exists() else "").encode("utf-8")).hexdigest()[:8]
 
 CSS_VERSION = hashlib.md5(CSS.encode("utf-8")).hexdigest()[:8]
 # Changes whenever the generator or data change. Page links carry it so a browser that cached an
@@ -1825,6 +1896,7 @@ def main():
               f"Sitemap: {base}/sitemap.xml\n")
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
     (ROOT / "style.css").write_text(CSS, encoding="utf-8")
+    (ROOT / "lang.js").write_text(build_lang_js(), encoding="utf-8", newline="\n")
     print("Generated: sitemap.xml, robots.txt, style.css")
 
     # coverage check: every picture under images/ must be linked on some page

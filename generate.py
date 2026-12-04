@@ -1602,10 +1602,11 @@ function tr(t){
       if(c===","&&depth===0&&k[i+1]===" "){parts.push(cur);cur="";i++;} else cur+=c;}
     parts.push(cur);
     var hit=false, out=parts.map(function(p){
-      var r=LC[p.toLowerCase()];
+      var dot=/\.$/.test(p)?".":""; var pp=dot?p.slice(0,-1):p;
+      var r=LC[pp.toLowerCase()];
       if(r===undefined) return p;
-      hit=true;
-      return (p.charAt(0)===p.charAt(0).toLowerCase()&&p.charAt(0)!==p.charAt(0).toUpperCase())? r.charAt(0).toLowerCase()+r.slice(1) : r;
+      hit=true; p=pp;
+      return (p.charAt(0)===p.charAt(0).toLowerCase()&&p.charAt(0)!==p.charAt(0).toUpperCase())? (r.charAt(0).toLowerCase()+r.slice(1)+dot) : r+dot;
     });
     if(hit) return out.join(", ");
   }

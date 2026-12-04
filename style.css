@@ -71,6 +71,12 @@ a { color: var(--burgundy); }
 .nav a:hover { background: var(--burgundy); color: #12081a; }
 .nav a[aria-current="page"] { background: var(--burgundy); color: #12081a; }
 
+/* Fraunces draws Latvian macrons on the wrong letters, so Latvian headings use Playfair Display */
+html[lang="lv"] .hero-name, html[lang="lv"] .hero-tagline, html[lang="lv"] .section-title, html[lang="lv"] .card-sub,
+html[lang="lv"] .c-title, html[lang="lv"] .gallery-title, html[lang="lv"] .cv-title, html[lang="lv"] h1, html[lang="lv"] h2, html[lang="lv"] h3 {
+    font-family: 'Playfair Display', 'Fraunces', serif;
+}
+
 /* content blocks float over the banner as cream panels */
 .hero, .section {
     max-width: 1100px;

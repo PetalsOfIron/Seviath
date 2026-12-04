@@ -1307,7 +1307,7 @@ def layout(site, *, filename, title, description, body, keywords, extra_ld=None,
 <meta name="twitter:image" content="{esc(image)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,900;1,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,900;1,500&family=Playfair+Display:wght@600;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={CSS_VERSION}">
 <script type="application/ld+json">
 {ld}
@@ -1403,6 +1403,12 @@ a { color: var(--burgundy); }
 .lang button:hover { background: var(--burgundy); color: #12081a; }
 .nav a:hover { background: var(--burgundy); color: #12081a; }
 .nav a[aria-current="page"] { background: var(--burgundy); color: #12081a; }
+
+/* Fraunces draws Latvian macrons on the wrong letters, so Latvian headings use Playfair Display */
+html[lang="lv"] .hero-name, html[lang="lv"] .hero-tagline, html[lang="lv"] .section-title, html[lang="lv"] .card-sub,
+html[lang="lv"] .c-title, html[lang="lv"] .gallery-title, html[lang="lv"] .cv-title, html[lang="lv"] h1, html[lang="lv"] h2, html[lang="lv"] h3 {
+    font-family: 'Playfair Display', 'Fraunces', serif;
+}
 
 /* content blocks float over the banner as cream panels */
 .hero, .section {

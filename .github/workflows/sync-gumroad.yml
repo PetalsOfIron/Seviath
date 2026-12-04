@@ -26,10 +26,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- data/shops.json && [ -z "$(git status --porcelain images/shops/gumroad)" ]; then echo "No changes"; exit 0; fi
+          if git diff --quiet -- data/shops.json data/lang_lv.json && [ -z "$(git status --porcelain images/shops/gumroad)" ]; then echo "No changes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/shops.json images/shops/gumroad
+          git add data/shops.json data/lang_lv.json images/shops/gumroad
           git commit -m "Sync Gumroad listings"
           git pull --rebase
           git push

@@ -90,6 +90,48 @@ def get_image(p, s, dry):
         return ""
 
 
+LANG = ROOT / "data" / "lang_lv.json"
+GLOSSARY = [("reklāmkarogus", "bannerus"), ("reklāmkarogu", "banneru"), ("reklāmkarogi", "banneri"), ("reklāmkarogs", "banneris"),
+            ("reklāmkarog", "banner"), ("tapetes", "ekrāna banneri"), ("tapete", "ekrāna banneris")]
+
+
+def translate_lv(text):
+    """English -> Latvian with Google Translate (public text only). Returns '' on any failure."""
+    url = "https://translate.googleapis.com/translate_a/single?" + urllib.parse.urlencode(
+        {"client": "gtx", "sl": "en", "tl": "lv", "dt": "t", "q": text})
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = json.load(r)
+        out = "".join(part[0] for part in data[0] if part and part[0]).strip()
+    except Exception as e:
+        print(f"  (translation failed: {type(e).__name__})")
+        return ""
+    for a, b in GLOSSARY:
+        out = out.replace(a, b)
+    return out
+
+
+def add_translations(listings):
+    """Add a Latvian translation to data/lang_lv.json for every description that has none. Never overwrites."""
+    d = json.loads(LANG.read_text(encoding="utf-8")) if LANG.exists() else {}
+    have = {" ".join(k.split()) for k in d}
+    added = []
+    for it in listings:
+        t = " ".join((it.get("description") or "").split())
+        if not t or t in have:
+            continue
+        lv = translate_lv(t)
+        if lv:
+            d[t] = lv
+            have.add(t)
+            added.append(t)
+    if added:
+        LANG.write_text(json.dumps(d, ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
+        print(f"lang_lv.json: {len(added)} new Latvian descriptions")
+    return added
+
+
 def fetch_page(token, key):
     q = {"access_token": token}
     if key:
@@ -194,6 +236,7 @@ def main():
         print("Dry run: nothing written.")
         return
     data["gumroad"] = out
+    add_translations(out)
     text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
     if text != SHOPS.read_text(encoding="utf-8"):
         SHOPS.write_text(text, encoding="utf-8", newline="\n")

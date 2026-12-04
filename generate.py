@@ -1680,8 +1680,59 @@ function init(){
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
 """
+OVERRIDES_FILE = ROOT / "data" / "text_overrides.json"
+
+
+def load_overrides():
+    """English text edits made in the local editor: {original text: new text}, applied to the visible page text."""
+    if not OVERRIDES_FILE.exists():
+        return {}
+    d = json.loads(OVERRIDES_FILE.read_text(encoding="utf-8"))
+    return {k: v for k, v in d.items() if isinstance(k, str) and isinstance(v, str) and k.strip() and k != v}
+
+
+def _norm(t):
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def apply_overrides(page_html, overrides):
+    """Replace visible text (not tags, scripts, styles or <head>) with the edited English text."""
+    if not overrides:
+        return page_html
+    items = sorted(((_norm(k), v) for k, v in overrides.items()), key=lambda kv: -len(kv[0]))
+    body_at = page_html.find("<body")
+    if body_at < 0:
+        return page_html
+    parts = re.split(r"(<[^>]+>)", page_html[body_at:])
+    skip = 0
+    for i, part in enumerate(parts):
+        if part.startswith("<"):
+            m = re.match(r"</?\s*(script|style)", part, re.I)
+            if m:
+                skip += -1 if part.startswith("</") else 1
+            continue
+        if skip or not part.strip():
+            continue
+        text = html.unescape(part)
+        new = text
+        for old, rep_text in items:
+            if _norm(new) == old:
+                lead = new[:len(new) - len(new.lstrip())]
+                trail = new[len(new.rstrip()):]
+                new = lead + rep_text + trail
+                continue
+            pat = (r"(?<!\w)" if old[0].isalnum() else "") + re.escape(old) + (r"(?!\w)" if old[-1].isalnum() else "")
+            new = re.sub(pat, lambda _m, r=rep_text: r, new)
+        if new != text:
+            parts[i] = html.escape(new, quote=False)
+    return page_html[:body_at] + "".join(parts)
+
+
 def build_lang_js():
     d = json.loads(LANG_FILE.read_text(encoding="utf-8")) if LANG_FILE.exists() else {}
+    for old, new in load_overrides().items():  # an edited English text keeps the Latvian translation of the original
+        if old in d and new not in d:
+            d[new] = d[old]
     return LANG_JS.replace("__DICT__", json.dumps(d, ensure_ascii=False))
 LANG_VERSION = hashlib.md5((build_lang_js() if LANG_FILE.exists() else "").encode("utf-8")).hexdigest()[:8]
 
@@ -1689,6 +1740,9 @@ CSS_VERSION = hashlib.md5(CSS.encode("utf-8")).hexdigest()[:8]
 # Changes whenever the generator or data change. Page links carry it so a browser that cached an
 # older copy of a page (GitHub Pages allows 10 minutes) fetches the fresh one after a deploy.
 BUILD = hashlib.md5(b"".join(p.read_bytes() for p in (Path(__file__), SITE_FILE, *[f for _, f in WORK_FILES]))).hexdigest()[:8]
+
+
+OVERRIDES = load_overrides()
 
 
 def main():
@@ -1901,7 +1955,7 @@ def main():
                       "copyrightNotice": site.get("copyright", "(c) Seviath. All rights reserved."),
                       "license": site.get("license", LICENSE_URL)})
     for fname, content in pages.items():
-        (ROOT / fname).write_text(content, encoding="utf-8")
+        (ROOT / fname).write_text(apply_overrides(content, OVERRIDES) if fname.endswith(".html") else content, encoding="utf-8")
         if not fname.startswith(("work/", "video/")):
             print(f"Generated: {fname}")
     print(f"Generated: {len(WORK_PAGES)} work pages")

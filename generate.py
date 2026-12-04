@@ -708,7 +708,7 @@ def email_button(site, cls="proj-btn"):
 
 
 def contacts_body(site):
-    roles = "".join(f"<li>{esc(r)}</li>" for r in site["roles"])
+    roles = "".join(f"<li>{esc(r)}</li>" for r in site["roles"] if not r.lower().startswith("learning"))  # only what she does
     return f"""<header class="hero">
         <h1 class="hero-name">Contacts</h1>
         <p class="hero-tagline">Let's work together</p>

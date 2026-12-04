@@ -630,15 +630,17 @@ def portfolio_body(site, projects):
         'I also design the stream graphics around them, such as overlays, panels and emotes.</p>'
         '<h3 class="card-sub">Graphic and Twitch design</h3>'
         '<p>Logos, banners, panels, stream screens, emotes, posters, brochures, business cards and full brand kits. I design for streamers and small brands; '
-        'I am not a streamer myself. The collection is on the <a href="design.html">Design</a> page, and ready-made packs are in my <a href="shops.html">shops</a>.</p>'
+        'I am not a streamer myself. I work in Photoshop, Illustrator, InDesign, Lightroom, Affinity, Canva and GIMP, and I prepare print-ready files (CMYK), mockups and photo editing. '
+        'The collection is on the <a href="design.html">Design</a> page, and ready-made packs are in my <a href="shops.html">shops</a>.</p>'
+        '<h3 class="card-sub">Video and animation</h3>'
+        '<p>I edit video in Premiere, After Effects, DaVinci Resolve, VEGAS Pro and Movavi Video Editor, make 2D animation, and use Audacity, Ableton and Processing for sound and code-based visuals.</p>'
         '<h3 class="card-sub">Programming and apps</h3>'
         '<p>I write tools and apps: a digital painting app, a VRM character maker, an SEO website checker and helper, and World of Warcraft addons. '
-        'I work in Python and use Git, GitHub and Jenkins, and I build with Claude Code. See <a href="programming.html">Programming</a> and <a href="apps.html">Apps</a>.</p>'
+        'I work in Python and use Git, GitHub and Jenkins, with C# / C++ / Java basics, HTML, Linux (Arch, Ubuntu), Visual Studio Code and AI tools, and I build with Claude Code. See <a href="programming.html">Programming</a> and <a href="apps.html">Apps</a>.</p>'
         '<h3 class="card-sub">Marketing and web</h3>'
-        '<p>I run my own online shops on Etsy and Gumroad, write product listings, and handle SEO, analytics and campaigns, so a design is not only made but also found and sold.</p>'
-        '</div></section>'
-        '<section class="section" id="skills"><div class="card">'
-        '<h2 class="section-title">Skills</h2>' + SKILLS_HTML +
+        '<p>I run my own online shops on Etsy and Gumroad, write product listings, and handle SEO, analytics and campaigns, so a design is not only made but also found and sold. I work with Google Analytics, Google Ads, Google Search Console, WordPress, Framer and Dreamweaver, and do keyword research, SEO copywriting and SEO audits.</p>'
+        '<h3 class="card-sub">DevOps</h3>'
+        '<p>I am learning DevOps: change management, value stream mapping, Kaizen, GRC, target operating models, transformational leadership and Agile. The courses are listed in my <a href="cv.html">CV</a>.</p>'
         '</div></section>' + ABOUT_REDIRECT)
     ld = {"@type": "ItemList", "name": f'Portfolio pages - {site["name"]}', "itemListElement": [
         {"@type": "ListItem", "position": i, "name": n, "url": abs_url(site, f)}

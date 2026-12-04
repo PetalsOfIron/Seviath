@@ -1588,12 +1588,27 @@ LANG_JS = r"""(function(){
 var D=__DICT__;
 var VAT=/^(.*?) incl\. VAT$/;
 var store=new WeakMap(), attrStore=new WeakMap();
+var LC={}; Object.keys(D).forEach(function(k){ if(k.length<60) LC[k.toLowerCase()]=D[k]; });
 var ATTRS=["placeholder","title","aria-label"];
 function norm(t){return t.replace(/\s+/g," ").trim();}
 function tr(t){
   var k=norm(t); if(!k) return null;
   if(Object.prototype.hasOwnProperty.call(D,k)) return D[k];
   var m=VAT.exec(k); if(m) return m[1]+" ar PVN";
+  if(k.indexOf(", ")>0){
+    var parts=[],depth=0,cur="";
+    for(var i=0;i<k.length;i++){var c=k[i];
+      if(c==="(")depth++; if(c===")")depth--;
+      if(c===","&&depth===0&&k[i+1]===" "){parts.push(cur);cur="";i++;} else cur+=c;}
+    parts.push(cur);
+    var hit=false, out=parts.map(function(p){
+      var r=LC[p.toLowerCase()];
+      if(r===undefined) return p;
+      hit=true;
+      return (p.charAt(0)===p.charAt(0).toLowerCase()&&p.charAt(0)!==p.charAt(0).toUpperCase())? r.charAt(0).toLowerCase()+r.slice(1) : r;
+    });
+    if(hit) return out.join(", ");
+  }
   return null;
 }
 function doNode(n,lv){

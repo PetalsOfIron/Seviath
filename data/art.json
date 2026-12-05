@@ -89,6 +89,12 @@
    "group": "Illustration",
    "type": "image",
    "href": "images/Scalewoman.png"
+  },
+  {
+   "title": "Dancing girl",
+   "group": "Gifs",
+   "type": "image",
+   "href": "images/Dancinggirl.gif"
   }
  ]
 }

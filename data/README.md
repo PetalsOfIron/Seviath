@@ -47,3 +47,8 @@ entry at the end of the list. You never need to edit generate.py or any .html fi
 Every picture in these files also gets its own page, `work/<name>.html`, built automatically
 (site icon, title, license line, back link). The buttons on Design, Art and the other pages open that page.
 You do not need to create it: add the entry, run the publish script.
+
+## Work descriptions
+
+Every work page shows a short description. Write it in `data/descriptions.json` as `"images/path.png": "text"`,
+or put a `"description"` field in the entry itself (that one wins). It also becomes the page's meta description.

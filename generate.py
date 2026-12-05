@@ -1951,7 +1951,8 @@ def main():
         old_page.unlink()
     for href, w in WORK_PAGES.items():
         pages[f'work/{w["slug"]}.html'] = layout(
-            site, filename=f'work/{w["slug"]}.html', base_tag=True, og_image=abs_url(site, href),
+            site, filename=f'work/{w["slug"]}.html', base_tag=True,
+            og_image=abs_url(site, (lambda pv: pv if (ROOT / pv).exists() else href)("images/previews/" + Path(href).stem + ".png") if href.lower().endswith(".gif") else href),   # a GIF is too big and still for link cards: use its still preview picture
             title=f'{w["title"]} - {name} (Seviath)',
             description=(w["description"] + " Showcase preview, all rights reserved.") if w.get("description") else f'{w["title"]} by {name} (Seviath), from the {w["back_label"]} section of the portfolio. Showcase preview, all rights reserved.',
             keywords=f'{w["title"]}, Seviath, {w["back_label"].lower()}, {name}',

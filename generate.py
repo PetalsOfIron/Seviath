@@ -529,6 +529,7 @@ def design_by_type(items):
 
 
 ITCH_SEO_URL = "https://petalsofiron.itch.io/seviathseo"
+ITCH_GIFLOOP_URL = "https://petalsofiron.itch.io/gifloop"
 
 
 def apps_body(site):
@@ -571,6 +572,19 @@ def apps_body(site):
             Free to use for Windows 10 and 11. It may not be resold, copied or redistributed.</p>
             <div class="btn-grid">
                 <a class="proj-btn" href="{ITCH_SEO_URL}" target="_blank" rel="noopener">SeviathSEO on itch.io</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="card">
+            <h2 class="section-title">Gifloop</h2>
+            <p class="card-by">Created by &middot; {esc(site["name"])} &middot; Seviath</p>
+            <p>Gifloop makes a GIF loop smoothly forever, resizes it (also to fit under a size limit such as 15 MB for X) and adds your own text watermark,
+            with a preview that plays the original and the result side by side. Your original file is never changed. For Windows 10 and 11, made with AI assistance.
+            All rights reserved: for your own use, not to be copied, resold or modified.</p>
+            <div class="btn-grid">
+                <a class="proj-btn" href="{ITCH_GIFLOOP_URL}" target="_blank" rel="noopener">Gifloop on itch.io</a>
             </div>
         </div>
     </section>
@@ -1046,6 +1060,7 @@ CV_PROJECTS = [
     ("Seviath Studio", "her own digital painting application written in Rust, with a brush designer, gradients, layers, filters and tablet support.", "seviathstudio.html"),
     ("SeviathVRM", "open source tool that turns a prompt or a picture into a rigged anime character as a VRM file for VTubers (in development).", "https://github.com/PetalsOfIron/SeviathVRM"),
     ("SeviathSEO", "Windows app that checks a website for SEO problems, edits page titles and descriptions and researches keywords; published on itch.io.", "https://petalsofiron.itch.io/seviathseo"),
+    ("Gifloop", "Windows app that makes a GIF loop smoothly, resizes it and adds a text watermark; published on itch.io.", "https://petalsofiron.itch.io/gifloop"),
     ("SeviathsUsefultools – Retail (Midnight)", "World of Warcraft addon with farming, codex, dungeon and raid and guild tools for the Retail client, published with a download page and releases.", "usefultools.html"),
     ("SeviathsUsefultools – WoW Forever", "World of Warcraft addon edition for the WoW Forever client, published with a download page and releases.", "usefultools.html"),
     ("provisioning-scripts and jenkins-ci-demo", "DevOps practice projects on GitHub: provisioning scripts and a Jenkins CI demo.", "https://github.com/PetalsOfIron/provisioning-scripts"),
@@ -1842,10 +1857,10 @@ def main():
                           {"@type": "ListItem", "position": 2, "name": "Seviath on Etsy", "description": "Hand-drawn fantasy illustrations, exclusive gothic logos and emblems, floral channel banners, stream offline screens and Clip Studio Paint brushes.", "url": "https://www.etsy.com/shop/Seviath"}]}}),
         "apps.html": layout(
             site, filename="apps.html",
-            title=f"Apps by {name} (Seviath) - Seviathstudio, SeviathVRM, SeviathSEO, SeviathsUsefultools",
-            description=(f"Free apps by {name} (Seviath): the Seviathstudio digital painting app, the SeviathVRM VRM character maker, the SeviathSEO website checker and the "
+            title=f"Apps by {name} (Seviath) - Seviathstudio, SeviathVRM, SeviathSEO, Gifloop, SeviathsUsefultools",
+            description=(f"Free apps by {name} (Seviath): the Seviathstudio digital painting app, the SeviathVRM VRM character maker, the SeviathSEO website checker, the Gifloop GIF loop maker and the "
                          "SeviathsUsefultools World of Warcraft addons."),
-            keywords=f"Seviath apps, Seviathstudio, SeviathVRM, SeviathSEO, SeviathsUsefultools, {name}, free apps, itch.io",
+            keywords=f"Seviath apps, Seviathstudio, SeviathVRM, SeviathSEO, Gifloop, SeviathsUsefultools, {name}, free apps, GIF loop maker, itch.io",
             body=apps_body(site),
             extra_ld={"@type": "CollectionPage", "name": f"Apps by {name} (Seviath)", "url": f"{base}/apps.html",
                       "about": {"@id": f"{base}/#person"},
@@ -1853,7 +1868,8 @@ def main():
                           {"@type": "ListItem", "position": 1, "name": "Seviathstudio", "url": f"{base}/seviathstudio.html"},
                           {"@type": "ListItem", "position": 2, "name": "SeviathVRM", "url": "https://github.com/PetalsOfIron/SeviathVRM"},
                           {"@type": "ListItem", "position": 3, "name": "SeviathSEO", "url": ITCH_SEO_URL},
-                          {"@type": "ListItem", "position": 4, "name": "SeviathsUsefultools", "url": f"{base}/usefultools.html"}]}}),
+                          {"@type": "ListItem", "position": 4, "name": "Gifloop", "url": ITCH_GIFLOOP_URL},
+                          {"@type": "ListItem", "position": 5, "name": "SeviathsUsefultools", "url": f"{base}/usefultools.html"}]}}),
         **commission_pages(site, name, base),
         "cv.html": layout(
             site, filename="cv.html",

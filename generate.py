@@ -25,6 +25,7 @@ WORK_FILES = [("programming", ROOT / "data" / "programming.json"), ("design", RO
               ("illustration", ROOT / "data" / "art.json"), ("video", ROOT / "data" / "videos.json")]
 PROJECTS_FILE = WORK_FILES[0][1]  # kept for older references
 SITE_FILE = ROOT / "data" / "site.json"
+DESCRIPTIONS_FILE = ROOT / "data" / "descriptions.json"   # picture path -> text shown on that work's own page
 
 
 def load(path):
@@ -104,6 +105,7 @@ def asset_url(href):
 # ------------------------------------------------------------- work pages
 # Every picture gets its own small page (work/<name>.html) so the browser tab shows the site icon
 # instead of the picture's thumbnail. Buttons on the section pages open these pages.
+WORK_DESCRIPTIONS = json.loads(DESCRIPTIONS_FILE.read_text(encoding="utf-8")) if DESCRIPTIONS_FILE.exists() else {}
 WORK_PAGES = {}   # picture path -> {"slug", "title", "back", "back_label"}
 CURRENT_SECTION = ["index.html", "About"]
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp")
@@ -117,7 +119,7 @@ def work_link(title, href, project=None):
         base = re.sub(r"[^a-z0-9]+", "-", str(title).lower()).strip("-")[:50] or "work"
         slug = f"{base}-{hashlib.md5(href.encode('utf-8')).hexdigest()[:6]}"
         WORK_PAGES[href] = {"slug": slug, "title": str(title), "back": CURRENT_SECTION[0], "back_label": CURRENT_SECTION[1],
-                            "description": str((project or {}).get("description") or "").strip(),
+                            "description": str((project or {}).get("description") or WORK_DESCRIPTIONS.get(href, "")).strip(),
                             "license": str((project or {}).get("license") or "").strip()}
     return f'work/{WORK_PAGES[href]["slug"]}.html'
 
@@ -1951,7 +1953,7 @@ def main():
         pages[f'work/{w["slug"]}.html'] = layout(
             site, filename=f'work/{w["slug"]}.html', base_tag=True, og_image=abs_url(site, href),
             title=f'{w["title"]} - {name} (Seviath)',
-            description=f'{w["title"]} by {name} (Seviath), from the {w["back_label"]} section of the portfolio. Showcase preview, all rights reserved.',
+            description=(w["description"] + " Showcase preview, all rights reserved.") if w.get("description") else f'{w["title"]} by {name} (Seviath), from the {w["back_label"]} section of the portfolio. Showcase preview, all rights reserved.',
             keywords=f'{w["title"]}, Seviath, {w["back_label"].lower()}, {name}',
             body=work_page_body(site, href, w),
             extra_ld={"@type": "ImageObject", "name": w["title"], "contentUrl": abs_url(site, href),

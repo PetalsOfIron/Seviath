@@ -1754,6 +1754,8 @@ def build_lang_js():
     for old, new in load_overrides().items():  # an edited English text keeps the Latvian translation of the original
         if old in d and new not in d:
             d[new] = d[old]
+    # lang.js looks texts up with collapsed whitespace, so keys with double spaces would never match
+    d = {re.sub(r"\s+", " ", k).strip(): v for k, v in d.items()}
     return LANG_JS.replace("__DICT__", json.dumps(d, ensure_ascii=False))
 LANG_VERSION = hashlib.md5((build_lang_js() if LANG_FILE.exists() else "").encode("utf-8")).hexdigest()[:8]
 

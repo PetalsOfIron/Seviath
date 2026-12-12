@@ -640,7 +640,7 @@ def portfolio_body(site, projects):
         '<h3 class="card-sub">Video and animation</h3>'
         '<p>I edit video in Premiere, After Effects, DaVinci Resolve, VEGAS Pro and Movavi Video Editor, make 2D animation, and use Audacity, Ableton and Processing for sound and code-based visuals.</p>'
         '<h3 class="card-sub">Programming and apps</h3>'
-        '<p>I write tools and apps: a digital painting app, a VRM character maker, an SEO website checker and helper, and World of Warcraft addons. '
+        '<p>I write tools and apps: a digital painting app, an SEO website checker and helper, and World of Warcraft addons. '
         'I work in Python and use Git, GitHub and Jenkins, with C# / C++ / Java basics, HTML, Linux (Arch, Ubuntu), Visual Studio Code and AI tools, and I build with Claude Code. See <a href="programming.html">Programming</a> and <a href="apps.html">Apps</a>.</p>'
         '<h3 class="card-sub">Marketing and web</h3>'
         '<p>I run my own online shops on Etsy and Gumroad, write product listings, and handle SEO, analytics and campaigns, so a design is not only made but also found and sold. I work with Google Analytics, Google Ads, Google Search Console, WordPress, Framer and Dreamweaver, and do keyword research, SEO copywriting and SEO audits.</p>'

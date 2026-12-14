@@ -535,7 +535,7 @@ ITCH_GIFLOOP_URL = "https://petalsofiron.itch.io/gifloop"
 def apps_body(site):
     return f"""<header class="hero">
         <h1 class="hero-name">Apps</h1>
-        <p class="hero-tagline">Free apps by Seviath &ndash; Santa Madara Neilande</p>
+        <p class="hero-tagline">Apps by Seviath &ndash; Santa Madara Neilande</p>
     </header>
 
     <section class="section">
@@ -1848,9 +1848,9 @@ def main():
         "apps.html": layout(
             site, filename="apps.html",
             title=f"Apps by {name} (Seviath) - Seviathstudio, SeviathSEO, Gifloop, SeviathsUsefultools",
-            description=(f"Free apps by {name} (Seviath): the Seviathstudio digital painting app, the SeviathSEO website checker, the Gifloop GIF loop maker and the "
+            description=(f"Apps by {name} (Seviath): the Seviathstudio digital painting app, the SeviathSEO website checker, the Gifloop GIF loop maker and the "
                          "SeviathsUsefultools World of Warcraft addons."),
-            keywords=f"Seviath apps, Seviathstudio, SeviathSEO, Gifloop, SeviathsUsefultools, {name}, free apps, GIF loop maker, itch.io",
+            keywords=f"Seviath apps, Seviathstudio, SeviathSEO, Gifloop, SeviathsUsefultools, {name}, apps, GIF loop maker, itch.io",
             body=apps_body(site),
             extra_ld={"@type": "CollectionPage", "name": f"Apps by {name} (Seviath)", "url": f"{base}/apps.html",
                       "about": {"@id": f"{base}/#person"},

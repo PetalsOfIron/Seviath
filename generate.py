@@ -1009,8 +1009,8 @@ CV_EDU = [
     ("DevOps Mastery (specialization)", "Coursera, courses by KodeKloud",
      "03/11/2026 – present", "Remote, Latvia",
      ["DevOps Prerequisite Course (completed 06/11/2026)", "Git Basics for DevOps (completed 22/11/2026)",
-      "Jenkins for Beginners (completed 28/11/2026)", "Docker Basics for DevOps (in progress)",
-      "Kubernetes Basics for DevOps (in progress)", "Ansible for the Absolute Beginners (in progress)",
+      "Jenkins for Beginners (completed 28/11/2026)", "Docker Basics for DevOps (completed 06/12/2026)",
+      "Kubernetes Basics for DevOps (completed 14/12/2026)", "Ansible for the Absolute Beginners (in progress)",
       "Terraform for the Absolute Beginner with Hands-on Labs (in progress)", "Python for the Absolute Beginner (in progress)"],
      "coursera.org/organizations/latviannva/specializations/devops-mastery", None),
     ("DevOps Implementation and Change Management: Theory and Practice", "Vidzeme University of Applied Sciences (lifelong learning project)",
@@ -1061,6 +1061,8 @@ def selected_projects_html():
     return (f'<div class="card"><ul class="feature-list">{projects}</ul></div>')
 
 CV_CERTS = [
+    ("Coursera-KodeKloud-Kubernetes-Basics-for-DevOps-Certificate.pdf", "Kubernetes Basics for DevOps (Dec 2026)", "Coursera / KodeKloud"),
+    ("Coursera-KodeKloud-Docker-Basics-for-DevOps-Certificate.pdf", "Docker Basics for DevOps (Dec 2026)", "Coursera / KodeKloud"),
     ("Coursera-KodeKloud-Jenkins-for-Beginners-Certificate.pdf", "Jenkins for Beginners (Nov 2026)", "Coursera / KodeKloud"),
     ("Vidzeme-University-DevOps-Certificate.pdf", "DevOps Implementation and Change Management", "Vidzeme University of Applied Sciences"),
     ("Coursera-KodeKloud-Git-Basics-for-DevOps-Certificate.pdf", "Git Basics for DevOps (Nov 2026)", "Coursera / KodeKloud"),
@@ -1605,8 +1607,8 @@ function tr(t){
   var k=norm(t); if(!k) return null;
   if(Object.prototype.hasOwnProperty.call(D,k)) return D[k];
   var m=VAT.exec(k); if(m) return m[1]+" ar PVN";
-  var pm=/^(.*?)\s*\((completed (\d\d\/\d\d\/\d{4})|in progress|Nov 2026)\)$/.exec(k);
-  if(pm){ var base=LC[pm[1].toLowerCase()]; if(base!==undefined){ var st=pm[2]==="in progress"?"procesā":pm[2]==="Nov 2026"?"2026. gada novembris":"pabeigts "+pm[3]; return base+" ("+st+")"; } }
+  var pm=/^(.*?)\s*\((completed (\d\d\/\d\d\/\d{4})|in progress|Nov 2026|Dec 2026)\)$/.exec(k);
+  if(pm){ var base=LC[pm[1].toLowerCase()]; if(base!==undefined){ var st=pm[2]==="in progress"?"procesā":pm[2]==="Nov 2026"?"2026. gada novembris":pm[2]==="Dec 2026"?"2026. gada decembris":"pabeigts "+pm[3]; return base+" ("+st+")"; } }
   if(/^\d\d\/\d\d\/\d{4}/.test(k) && /(present|Latvia|Remote)/.test(k)){
     return k.replace(/present/,"pašlaik").replace(/Remote, Latvia/,"attālināti, Latvija").replace(/Latvia/,"Latvija");
   }

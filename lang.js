@@ -9,8 +9,8 @@ function tr(t){
   var k=norm(t); if(!k) return null;
   if(Object.prototype.hasOwnProperty.call(D,k)) return D[k];
   var m=VAT.exec(k); if(m) return m[1]+" ar PVN";
-  var pm=/^(.*?)\s*\((completed (\d\d\/\d\d\/\d{4})|in progress|Nov 2026)\)$/.exec(k);
-  if(pm){ var base=LC[pm[1].toLowerCase()]; if(base!==undefined){ var st=pm[2]==="in progress"?"procesā":pm[2]==="Nov 2026"?"2026. gada novembris":"pabeigts "+pm[3]; return base+" ("+st+")"; } }
+  var pm=/^(.*?)\s*\((completed (\d\d\/\d\d\/\d{4})|in progress|Nov 2026|Dec 2026)\)$/.exec(k);
+  if(pm){ var base=LC[pm[1].toLowerCase()]; if(base!==undefined){ var st=pm[2]==="in progress"?"procesā":pm[2]==="Nov 2026"?"2026. gada novembris":pm[2]==="Dec 2026"?"2026. gada decembris":"pabeigts "+pm[3]; return base+" ("+st+")"; } }
   if(/^\d\d\/\d\d\/\d{4}/.test(k) && /(present|Latvia|Remote)/.test(k)){
     return k.replace(/present/,"pašlaik").replace(/Remote, Latvia/,"attālināti, Latvija").replace(/Latvia/,"Latvija");
   }

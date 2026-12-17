@@ -1010,8 +1010,8 @@ CV_EDU = [
      "03/11/2026 – present", "Remote, Latvia",
      ["DevOps Prerequisite Course (completed 06/11/2026)", "Git Basics for DevOps (completed 22/11/2026)",
       "Jenkins for Beginners (completed 28/11/2026)", "Docker Basics for DevOps (completed 06/12/2026)",
-      "Kubernetes Basics for DevOps (completed 14/12/2026)", "Ansible for the Absolute Beginners (in progress)",
-      "Terraform for the Absolute Beginner with Hands-on Labs (in progress)", "Python for the Absolute Beginner (in progress)"],
+      "Kubernetes Basics for DevOps (completed 14/12/2026)", "Ansible for the Absolute Beginners (completed 16/12/2026)",
+      "Terraform for the Absolute Beginner with Hands-on Labs (completed 17/12/2026)", "Python for the Absolute Beginner (in progress)"],
      "coursera.org/organizations/latviannva/specializations/devops-mastery", None),
     ("DevOps Implementation and Change Management: Theory and Practice", "Vidzeme University of Applied Sciences (lifelong learning project)",
      "01/09/2026 – 29/10/2026", "Remote, Latvia",
@@ -1061,6 +1061,8 @@ def selected_projects_html():
     return (f'<div class="card"><ul class="feature-list">{projects}</ul></div>')
 
 CV_CERTS = [
+    ("Coursera-KodeKloud-Terraform-for-the-Absolute-Beginner-Certificate.pdf", "Terraform for the Absolute Beginner with Hands-on Labs (Dec 2026)", "Coursera / KodeKloud"),
+    ("Coursera-KodeKloud-Ansible-for-the-Absolute-Beginners-Certificate.pdf", "Ansible for the Absolute Beginners (Dec 2026)", "Coursera / KodeKloud"),
     ("Coursera-KodeKloud-Kubernetes-Basics-for-DevOps-Certificate.pdf", "Kubernetes Basics for DevOps (Dec 2026)", "Coursera / KodeKloud"),
     ("Coursera-KodeKloud-Docker-Basics-for-DevOps-Certificate.pdf", "Docker Basics for DevOps (Dec 2026)", "Coursera / KodeKloud"),
     ("Coursera-KodeKloud-Jenkins-for-Beginners-Certificate.pdf", "Jenkins for Beginners (Nov 2026)", "Coursera / KodeKloud"),

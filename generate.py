@@ -1007,12 +1007,13 @@ CV_WORK = [
 
 CV_EDU = [
     ("DevOps Mastery (specialization)", "Coursera, courses by KodeKloud",
-     "03/11/2026 – present", "Remote, Latvia",
+     "03/11/2026 – 18/12/2026", "Remote, Latvia",
      ["DevOps Prerequisite Course (completed 06/11/2026)", "Git Basics for DevOps (completed 22/11/2026)",
       "Jenkins for Beginners (completed 28/11/2026)", "Docker Basics for DevOps (completed 06/12/2026)",
       "Kubernetes Basics for DevOps (completed 14/12/2026)", "Ansible for the Absolute Beginners (completed 16/12/2026)",
-      "Terraform for the Absolute Beginner with Hands-on Labs (completed 17/12/2026)", "Python for the Absolute Beginner (in progress)"],
-     "coursera.org/organizations/latviannva/specializations/devops-mastery", None),
+      "Terraform for the Absolute Beginner with Hands-on Labs (completed 17/12/2026)", "Python for the Absolute Beginner (completed 18/12/2026)"],
+     "coursera.org/organizations/latviannva/specializations/devops-mastery",
+     ("Coursera-KodeKloud-DevOps-Mastery-Specialization-Certificate.pdf", "Open certificate")),
     ("DevOps Implementation and Change Management: Theory and Practice", "Vidzeme University of Applied Sciences (lifelong learning project)",
      "01/09/2026 – 29/10/2026", "Remote, Latvia",
      ["Modern definitions of DevOps and how they have evolved", "Benefits of DevOps for organizational efficiency",
@@ -1061,6 +1062,7 @@ def selected_projects_html():
     return (f'<div class="card"><ul class="feature-list">{projects}</ul></div>')
 
 CV_CERTS = [
+    ("Coursera-KodeKloud-DevOps-Mastery-Specialization-Certificate.pdf", "DevOps Mastery (specialization) (Dec 2026)", "Coursera / KodeKloud"),
     ("Coursera-KodeKloud-Terraform-for-the-Absolute-Beginner-Certificate.pdf", "Terraform for the Absolute Beginner with Hands-on Labs (Dec 2026)", "Coursera / KodeKloud"),
     ("Coursera-KodeKloud-Ansible-for-the-Absolute-Beginners-Certificate.pdf", "Ansible for the Absolute Beginners (Dec 2026)", "Coursera / KodeKloud"),
     ("Coursera-KodeKloud-Kubernetes-Basics-for-DevOps-Certificate.pdf", "Kubernetes Basics for DevOps (Dec 2026)", "Coursera / KodeKloud"),
